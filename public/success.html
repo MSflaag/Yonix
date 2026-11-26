@@ -908,6 +908,7 @@ main {
   function resolveProductLogo(nameOrId, fallback) {
     if (fallback && String(fallback).startsWith('/logos/')) return fallback;
     const q = String(nameOrId || '').toLowerCase();
+    if (q.includes('gta')) return '/logos/gta6.png';
     if (q.includes('basic') || q.includes('fit')) return '/logos/basicfit.png';
     if (q.includes('photoshop') || q.includes('adobe')) return '/logos/adobe.png';
     if (q.includes('tacos')) return '/logos/otacos.png';
@@ -936,6 +937,7 @@ main {
 
   function resolveProductCategory(nameOrId) {
     const q = String(nameOrId || '').toLowerCase();
+    if (q.includes('gta')) return 'Jeu PS5 · Profil PSN Secondaire';
     if (q.includes('gemini-pro') || q.includes('gemini pro')) return 'Services · Gemini Pro+';
     if (q.includes('jailbreak')) return 'IA · Jailbreak';
     return 'Service Premium YONIX';
@@ -1151,7 +1153,7 @@ main {
             ` : ''}
             ${stripeFeeCents > 0 ? `
               <div class="breakdown-row">
-                <span>TVA &amp; Frais de transaction Stripe CB (2,9% + 0,25€)</span>
+                <span>${prodName.toLowerCase().includes('gta') ? 'TVA incluse' : 'TVA &amp; Frais de transaction Stripe CB (2,9% + 0,25€)'}</span>
                 <strong>+${esc(formatEur(stripeFeeCents))}</strong>
               </div>
             ` : ''}

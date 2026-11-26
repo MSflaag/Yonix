@@ -162,6 +162,7 @@ export default async function handler(req, res) {
     promoCode,
     discountCents: reqDiscountCents,
     stripeFeeCents: reqStripeFeeCents,
+    feeLabel: reqFeeLabel,
     downloadFile,
     items,
     paymentMode,
@@ -463,7 +464,7 @@ export default async function handler(req, res) {
         price_data: {
           currency: 'eur',
           product_data: {
-            name: 'TVA & Frais de transaction Stripe (2,9% + 0,25€)',
+            name: String(reqFeeLabel || '').trim() || 'TVA & Frais de transaction Stripe (2,9% + 0,25€)',
           },
           unit_amount: feeCentsNum,
         },

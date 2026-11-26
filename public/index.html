@@ -1880,6 +1880,16 @@ html[data-theme="dark"] .nav.scrolled .nav-in {
   height: 104px;
 }
 
+.pcard[data-id="gta-6"] .pcard-img {
+  background: radial-gradient(circle at 50% 52%, rgba(236, 72, 153, 0.25), rgba(78, 124, 255, 0.16) 46%, transparent 74%), #131826;
+}
+
+.pcard[data-id="gta-6"] .pcard-logo-img {
+  width: 132px;
+  height: 110px;
+  filter: drop-shadow(0 6px 16px rgba(236, 72, 153, 0.28));
+}
+
 .pcard[data-id="otacos"] .pcard-logo-img {
   width: 114px;
   height: 114px;
@@ -3752,7 +3762,8 @@ dialog[open] .dlg-vis svg {
   margin: 0 0 8px;
   color: var(--ink-secondary);
   font-size: 13px;
-  line-height: 1.45;
+  line-height: 1.48;
+  white-space: pre-line;
 }
 
 .dlg-ticket-pill {
@@ -6221,6 +6232,259 @@ html[data-theme="dark"] .pcard-stock-pill.is-available {
     justify-content: center;
   }
 }
+
+/* ===== GTA 6 PROMO POP-UP (#gta6PromoModal) ===== */
+#gta6PromoModal {
+  width: min(520px, calc(100vw - 28px));
+  max-height: calc(100dvh - 28px);
+  overflow-y: auto;
+  border-radius: 24px;
+  border: var(--glass-border);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  color: var(--ink);
+  box-shadow: 0 28px 64px -12px rgba(15, 23, 42, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.08) inset;
+  padding: 0;
+  margin: auto;
+}
+
+#gta6PromoModal[open] {
+  animation: dlgPopIn 0.34s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+#gta6PromoModal.is-closing {
+  animation: dlgPopOut 0.18s ease-in forwards;
+  pointer-events: none;
+}
+
+#gta6PromoModal .dlg-close {
+  top: 12px;
+  right: 12px;
+  background: rgba(15, 23, 42, 0.65);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+#gta6PromoModal .dlg-close:hover {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #FFFFFF;
+}
+
+.gta6-pop-banner {
+  position: relative;
+  width: 100%;
+  height: 215px;
+  overflow: hidden;
+  border-radius: 24px 24px 0 0;
+  background: #0B0F19;
+}
+
+.gta6-pop-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 28%;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#gta6PromoModal[open]:hover .gta6-pop-banner img {
+  transform: scale(1.03);
+}
+
+.gta6-pop-banner-fade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10, 14, 23, 0.22) 0%, transparent 45%, rgba(10, 14, 23, 0.88) 100%);
+  pointer-events: none;
+}
+
+.gta6-pop-ps5-pill {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(78, 124, 255, 0.55);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.32);
+}
+
+.gta6-pop-ps5-pill i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #4E7CFF;
+  box-shadow: 0 0 8px #4E7CFF;
+}
+
+.gta6-pop-hero-meta {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 12px;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.gta6-pop-title-lock {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.gta6-pop-mini-logo {
+  width: 48px;
+  height: 48px;
+  border-radius: 13px;
+  background: rgba(15, 23, 42, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  padding: 5px;
+  object-fit: contain;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  flex-shrink: 0;
+}
+
+.gta6-pop-title {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+  line-height: 1.1;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.gta6-pop-sub {
+  margin: 3px 0 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #CBD5E1;
+}
+
+.gta6-pop-body {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.gta6-pop-hook {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.45;
+}
+
+.gta6-pop-pricing {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: var(--glass-bg-subtle);
+  border: var(--glass-border-subtle);
+  box-shadow: var(--glass-inset);
+}
+
+.gta6-pop-price-left {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.gta6-pop-old {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--gray-light);
+  text-decoration: line-through;
+}
+
+.gta6-pop-ht {
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  color: var(--blue);
+  line-height: 1;
+}
+
+.gta6-pop-ht-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+
+.gta6-pop-ttc-pill {
+  padding: 6px 11px;
+  border-radius: 10px;
+  background: var(--blue-soft);
+  border: 1px solid var(--blue-border);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.gta6-pop-notice {
+  padding: 11px 14px;
+  border-radius: 14px;
+  background: rgba(245, 158, 11, 0.08);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  font-size: 12px;
+  line-height: 1.48;
+  color: var(--ink-secondary);
+}
+
+.gta6-pop-notice b {
+  display: block;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 3px;
+}
+
+.gta6-pop-actions {
+  display: grid;
+  grid-template-columns: 1.35fr 0.85fr;
+  gap: 10px;
+}
+
+@media (max-width: 560px) {
+  #gta6PromoModal {
+    width: calc(100vw - 18px);
+    border-radius: 20px;
+  }
+  .gta6-pop-banner {
+    height: 170px;
+    border-radius: 20px 20px 0 0;
+  }
+  .gta6-pop-body {
+    padding: 14px 15px 16px;
+  }
+  .gta6-pop-actions {
+    grid-template-columns: 1fr;
+  }
+}
 </style>
 </head>
 <body>
@@ -6246,7 +6510,7 @@ html[data-theme="dark"] .pcard-stock-pill.is-available {
         <b id="cartDiscountVal"></b>
       </div>
       <div style="display:flex;justify-content:space-between">
-        <span>TVA &amp; Frais Stripe CB (2,9% + 0,25€)</span>
+        <span id="cartFeeLabelText">TVA &amp; Frais Stripe CB</span>
         <b id="cartStripeFeeVal" style="color:var(--ink)">0,00 €</b>
       </div>
     </div>
@@ -6401,7 +6665,7 @@ html[data-theme="dark"] .pcard-stock-pill.is-available {
 
     <div class="hero-stats rv">
       <div class="stat"><b>4 700+</b><span>Clients actifs</span></div>
-      <div class="stat"><b>11</b><span>Services en stock</span></div>
+      <div class="stat"><b>12</b><span>Services en stock</span></div>
       <div class="stat"><b>&lt;2 min</b><span>Livraison instantanée</span></div>
       <div class="stat"><b>4.9/5</b><span>+200 avis vérifiés</span></div>
     </div>
@@ -6484,7 +6748,7 @@ html[data-theme="dark"] .pcard-stock-pill.is-available {
     <!-- SEARCH BAR BELOW BUNDLE OFFER -->
     <div class="search-wrap rv" style="margin: 0 auto 36px;">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-      <input id="searchInput" type="search" placeholder="Rechercher un service… (Gemini, Photoshop, Spotify, Netflix…)" autocomplete="off">
+      <input id="searchInput" type="search" placeholder="Rechercher un service… (GTA 6, Gemini, Photoshop, Spotify…)" autocomplete="off">
       <button class="search-btn" onclick="applySearch()">Rechercher</button>
     </div>
 
@@ -6866,6 +7130,56 @@ html[data-theme="dark"] .pcard-stock-pill.is-available {
   </div>
 </footer>
 
+<!-- GTA 6 PS5 LAUNCH POP-UP MODAL -->
+<dialog id="gta6PromoModal" aria-labelledby="gta6PopTitle">
+  <div class="gta6-pop-banner">
+    <span class="gta6-pop-ps5-pill"><i></i><span>PS5 uniquement</span></span>
+    <button class="dlg-close" data-close aria-label="Fermer">×</button>
+    <img src="/logos/gta6-banner.jpg" alt="GTA 6 PS5">
+    <div class="gta6-pop-banner-fade"></div>
+    <div class="gta6-pop-hero-meta">
+      <div class="gta6-pop-title-lock">
+        <img class="gta6-pop-mini-logo" src="/logos/gta6.png" alt="Logo GTA 6">
+        <div>
+          <h3 class="gta6-pop-title" id="gta6PopTitle">GTA 6 — Édition PS5</h3>
+          <p class="gta6-pop-sub">Accès complet · Livraison rapide Discord</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="gta6-pop-body">
+    <p class="gta6-pop-hook">Découvre Vice City sur PS5 pour seulement 30€.</p>
+
+    <div class="gta6-pop-pricing">
+      <div class="gta6-pop-price-left">
+        <del class="gta6-pop-old">79,99€</del>
+        <b class="gta6-pop-ht">30,00€</b>
+        <span class="gta6-pop-ht-label">HT</span>
+      </div>
+      <span class="gta6-pop-ttc-pill">40,00€ TTC avec TVA</span>
+    </div>
+
+    <div class="gta6-pop-notice">
+      <b>Important — PS5 uniquement :</b>
+      Vous achetez un accès via un profil PSN secondaire, et non une clé de jeu ou une licence pour votre compte PSN personnel.<br>
+      Vous devez jouer en utilisant le profil fourni, et non votre propre profil PSN.<br>
+      PS5 uniquement — non compatible avec la PS4, la Xbox ou le PC.
+    </div>
+
+    <div class="gta6-pop-actions">
+      <button type="button" class="dlg-buy" id="gta6PopBuyBtn">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        <span>Acheter à 30€ HT</span>
+      </button>
+      <button type="button" class="dlg-cart-btn" id="gta6PopCartBtn">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1.5"/><circle cx="19" cy="21" r="1.5"/><path d="M2.5 3h3l2.4 12.1a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 1.9-1.5L22.5 7H6.2"/></svg>
+        <span>Mettre au panier</span>
+      </button>
+    </div>
+  </div>
+</dialog>
+
 <!-- PRODUCT MODAL -->
 <dialog id="pdModal" aria-labelledby="pdName">
   <button class="dlg-close" data-close aria-label="Fermer">×</button>
@@ -6996,7 +7310,7 @@ html[data-theme="dark"] .pcard-stock-pill.is-available {
             <b id="cbDiscountVal"></b>
           </div>
           <div style="display:flex;justify-content:space-between">
-            <span>TVA &amp; Frais Stripe CB (2,9% + 0,25€)</span>
+            <span id="cbFeeLabelText">TVA &amp; Frais Stripe CB (2,9% + 0,25€)</span>
             <b id="cbStripeFeeVal" style="color:var(--ink)">+0,98 €</b>
           </div>
         </div>
@@ -7223,6 +7537,7 @@ const SPOOFER_SVG = `<svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3
 
 /* Populate brand and hero logos from RES_IMGS */
 RES_IMGS.Yonix = '/logos/Yonix.png?v=2';
+RES_IMGS.gta6 = '/logos/gta6.png';
 $$('.js-yonix-logo').forEach(el => { el.src = RES_IMGS.Yonix; });
 $$('.js-cs2-logo').forEach(el => { el.src = RES_IMGS.csgo; });
 $$('.js-cheat-preview').forEach(el => { el.src = RES_IMGS.cheat_preview; });
@@ -7231,6 +7546,26 @@ if (fav && RES_IMGS.Yonix) fav.href = RES_IMGS.Yonix;
 
 /* ===== PRODUCTS (Streamlined & Concise Official Services) ===== */
 const PRODUCTS = [
+  {
+    id: 'gta-6',
+    img: RES_IMGS.gta6,
+    cat: 'services',
+    name: 'GTA 6 — PS5',
+    sub: 'Profil PSN Secondaire · PS5 Uniquement',
+    badge: 'PS5 Exclusif',
+    accent: 'purple',
+    desc: "Vous achetez un accès via un profil PSN secondaire, et non une clé de jeu ou une licence pour votre compte PSN personnel.\nVous devez jouer en utilisant le profil fourni, et non votre propre profil PSN.\nPS5 uniquement — non compatible avec la PS4, la Xbox ou le PC.\n\nPour recevoir ton produit, crée un ticket sur notre Discord.",
+    feat: [
+      "Jeu complet GTA 6 sur PlayStation 5",
+      "Profil PSN secondaire fourni",
+      "30€ hors TVA · 40€ TTC avec TVA",
+      "Livraison rapide sur ticket Discord"
+    ],
+    tiers: [
+      { dur: 'PS5 · Profil PSN', price: '30€', oldPrice: '79,99€', note: '30€ HT · 40€ TTC avec TVA', best: true }
+    ],
+    svg: ''
+  },
   {
     id: 'gemini-pro-18m',
     img: RES_IMGS.gemini,
@@ -7886,6 +8221,55 @@ window.closeDialogSmooth = function closeDialogSmooth(dlg) {
     return (Math.max(0, cents) / 100).toFixed(2).replace('.', ',') + ' €';
   }
 
+  function computeOrderFeeDetails(ord, afterDiscCents) {
+    if (!ord) return { feeCents: Math.round(afterDiscCents * 0.029) + 25, label: 'TVA & Frais Stripe CB (2,9% + 0,25€)', shortLabel: 'TVA & Frais Stripe CB' };
+    if (Array.isArray(ord.items) && ord.items.length > 0) {
+      let gtaQty = 0;
+      let otherSub = 0;
+      const isPromo = typeof window.isPromoYonix10Active === 'function' && window.isPromoYonix10Active();
+      ord.items.forEach(it => {
+        const q = clampQtyVal(it.quantity || 1);
+        if (String(it.productId || '') === 'gta-6') {
+          gtaQty += q;
+        } else {
+          otherSub += parseCentsHelper(it.unitPriceRaw || it.priceRaw || it.price || '0') * q;
+        }
+      });
+      const gtaTax = gtaQty * 1000;
+      let otherFee = 0;
+      if (otherSub > 0) {
+        const otherDisc = isPromo ? Math.round(otherSub * 0.10) : 0;
+        otherFee = Math.round(Math.max(50, otherSub - otherDisc) * 0.029) + 25;
+      }
+      if (gtaQty > 0 && otherSub === 0) {
+        return {
+          feeCents: gtaTax,
+          label: `TVA (${gtaQty > 1 ? gtaQty + ' × ' : ''}10,00€)`,
+          shortLabel: 'TVA incluse'
+        };
+      }
+      return {
+        feeCents: gtaTax + otherFee,
+        label: gtaQty > 0 ? 'TVA (GTA 6) & Frais Stripe CB' : 'TVA & Frais Stripe CB (2,9% + 0,25€)',
+        shortLabel: 'TVA & Frais Stripe CB'
+      };
+    }
+    if (String(ord.productId || '') === 'gta-6') {
+      const q = clampQtyVal(ord.quantity || 1);
+      return {
+        feeCents: 1000 * q,
+        label: `TVA (${q > 1 ? q + ' × ' : ''}10,00€)`,
+        shortLabel: 'TVA incluse'
+      };
+    }
+    return {
+      feeCents: Math.round(afterDiscCents * 0.029) + 25,
+      label: 'TVA & Frais Stripe CB (2,9% + 0,25€)',
+      shortLabel: 'TVA & Frais Stripe CB'
+    };
+  }
+  window.computeYonixFeeDetails = computeOrderFeeDetails;
+
   window.syncCbModalPricing = function() {
     if (!pendingOrder) return;
     const baseRaw = pendingOrder.basePriceRaw || pendingOrder.priceRaw || '0€';
@@ -7893,7 +8277,8 @@ window.closeDialogSmooth = function closeDialogSmooth(dlg) {
     const isPromo = typeof window.isPromoYonix10Active === 'function' && window.isPromoYonix10Active();
     const discountCents = isPromo ? Math.round(baseCents * 0.10) : 0;
     const afterDiscCents = Math.max(50, baseCents - discountCents);
-    const stripeFeeCents = Math.round(afterDiscCents * 0.029) + 25;
+    const feeInfo = computeOrderFeeDetails(pendingOrder, afterDiscCents);
+    const stripeFeeCents = feeInfo.feeCents;
     const totalCents = afterDiscCents + stripeFeeCents;
     const totalFormatted = formatEurHelper(totalCents);
 
@@ -7902,10 +8287,12 @@ window.closeDialogSmooth = function closeDialogSmooth(dlg) {
     pendingOrder.promoCode = isPromo ? 'YONIX10' : '';
     pendingOrder.discountCents = discountCents;
     pendingOrder.stripeFeeCents = stripeFeeCents;
+    pendingOrder.feeLabel = feeInfo.shortLabel;
 
     const subEl = $('#cbSubtotalVal');
     const discRow = $('#cbDiscountRow');
     const discVal = $('#cbDiscountVal');
+    const feeLbl = $('#cbFeeLabelText');
     const feeEl = $('#cbStripeFeeVal');
     const totEl = $('#cbOrderTotalPrice');
     const payLbl = $('#cbSubmitPayLabel');
@@ -7915,6 +8302,7 @@ window.closeDialogSmooth = function closeDialogSmooth(dlg) {
     if (subEl) subEl.textContent = formatEurHelper(baseCents);
     if (discRow) discRow.style.display = isPromo ? 'flex' : 'none';
     if (discVal) discVal.textContent = '-' + formatEurHelper(discountCents);
+    if (feeLbl) feeLbl.textContent = feeInfo.label;
     if (feeEl) feeEl.textContent = '+' + formatEurHelper(stripeFeeCents);
     if (totEl) totEl.textContent = totalFormatted;
     if (payLbl && !$('#cbSubmitPayBtn')?.disabled) {
@@ -7932,6 +8320,7 @@ window.closeDialogSmooth = function closeDialogSmooth(dlg) {
     if (!window.CURRENT_USER_EMAIL && typeof window.requireAuthForOrder === 'function') {
       if ($('#pdModal')?.open) $('#pdModal').close();
       if ($('#jbModal')?.open) $('#jbModal').close();
+      if ($('#gta6PromoModal')?.open) $('#gta6PromoModal').close();
       if (window.closeCart) window.closeCart();
       window.requireAuthForOrder(() => window.openDirectCardCheckout(orderPayload, onSuccessCleanup, initialMethod));
       return;
@@ -7945,6 +8334,7 @@ window.closeDialogSmooth = function closeDialogSmooth(dlg) {
 
     if ($('#pdModal')?.open) $('#pdModal').close();
     if ($('#jbModal')?.open) $('#jbModal').close();
+    if ($('#gta6PromoModal')?.open) $('#gta6PromoModal').close();
     if (window.closeCart) window.closeCart();
 
     const qty = clampQtyVal(orderPayload.quantity || 1);
@@ -8905,9 +9295,17 @@ function updateModalPriceComparison() {
   }
   const brk = $('#pdLivePriceBreakdown');
   if (brk) {
-    brk.textContent = 'Inclus au paiement';
-    brk.style.color = '';
-    brk.style.fontWeight = '600';
+    if (curProd.id === 'gta-6') {
+      const tvaTotal = 10 * selQty;
+      const ttcTotal = baseTotal + tvaTotal;
+      brk.textContent = `+${fmtE(tvaTotal)} TVA → ${fmtE(ttcTotal)} TTC`;
+      brk.style.color = 'var(--blue)';
+      brk.style.fontWeight = '700';
+    } else {
+      brk.textContent = 'Inclus au paiement';
+      brk.style.color = '';
+      brk.style.fontWeight = '600';
+    }
   }
 }
 window.updateModalPriceComparison = updateModalPriceComparison;
@@ -10457,12 +10855,14 @@ window.toast = toast;
 
   function computeCartBreakdown() {
     const sub = subtotalCents();
-    if (!sub) return { sub: 0, disc: 0, fee: 0, total: 0 };
+    if (!sub) return { sub: 0, disc: 0, fee: 0, total: 0, feeLabel: 'TVA & Frais Stripe CB' };
     const isPromo = typeof window.isPromoYonix10Active === 'function' && window.isPromoYonix10Active();
     const disc = isPromo ? Math.round(sub * 0.10) : 0;
     const afterDisc = Math.max(50, sub - disc);
-    const fee = Math.round(afterDisc * 0.029) + 25;
-    return { sub, disc, fee, total: afterDisc + fee };
+    const feeInfo = typeof window.computeYonixFeeDetails === 'function'
+      ? window.computeYonixFeeDetails({ items: cart }, afterDisc)
+      : { feeCents: Math.round(afterDisc * 0.029) + 25, label: 'TVA & Frais Stripe CB (2,9% + 0,25€)' };
+    return { sub, disc, fee: feeInfo.feeCents, total: afterDisc + feeInfo.feeCents, feeLabel: feeInfo.label };
   }
 
   function formatPrice(cents) {
@@ -10528,6 +10928,8 @@ window.toast = toast;
     }).join('');
 
     const bk = computeCartBreakdown();
+    const feeLblEl = document.getElementById('cartFeeLabelText');
+    if (feeLblEl) feeLblEl.textContent = bk.feeLabel || 'TVA & Frais Stripe CB';
     if (subEl) subEl.textContent = formatPrice(bk.sub);
     if (discRow) discRow.style.display = bk.disc > 0 ? 'flex' : 'none';
     if (discVal) discVal.textContent = '-' + formatPrice(bk.disc);
@@ -10888,6 +11290,76 @@ window.toggleTheme = function() {
     window.toast(next === 'dark' ? 'Mode sombre activé' : 'Mode clair activé');
   }
 };
+
+/* ===== GTA 6 PS5 LAUNCH POP-UP CONTROLLER ===== */
+(function initGta6PromoModal() {
+  const gtaModal = document.getElementById('gta6PromoModal');
+  if (!gtaModal) return;
+
+  window.openGta6Promo = function() {
+    gtaModal.classList.remove('is-closing');
+    if (!gtaModal.open) gtaModal.showModal();
+  };
+
+  const gtaBuyBtn = document.getElementById('gta6PopBuyBtn');
+  if (gtaBuyBtn) {
+    gtaBuyBtn.addEventListener('click', () => {
+      if (typeof window.closeDialogSmooth === 'function') window.closeDialogSmooth(gtaModal);
+      else gtaModal.close();
+      if (typeof window.openDirectCardCheckout === 'function') {
+        window.openDirectCardCheckout({
+          productId: 'gta-6',
+          tierId: 0,
+          productName: 'GTA 6 — PS5',
+          tierName: 'PS5 · Profil PSN Secondaire',
+          unitPriceRaw: '30,00€',
+          basePriceRaw: '30,00€',
+          priceRaw: '30,00€',
+          quantity: 1,
+          img: '/logos/gta6.png',
+          feeLabel: 'TVA incluse'
+        });
+      }
+    });
+  }
+
+  const gtaCartBtn = document.getElementById('gta6PopCartBtn');
+  if (gtaCartBtn) {
+    gtaCartBtn.addEventListener('click', () => {
+      if (typeof window.animateBubbleToCart === 'function') {
+        window.animateBubbleToCart(gtaCartBtn);
+      }
+      if (typeof window.addToCart === 'function') {
+        window.addToCart({
+          name: 'GTA 6 — PS5',
+          tier: 'PS5 · Profil PSN Secondaire',
+          price: '30€',
+          img: '/logos/gta6.png',
+          productId: 'gta-6',
+          tierId: 0,
+          quantity: 1
+        });
+      }
+      if (typeof window.closeDialogSmooth === 'function') window.closeDialogSmooth(gtaModal);
+      else gtaModal.close();
+      if (typeof toast === 'function') toast('GTA 6 (PS5) ajouté au panier ✓');
+    });
+  }
+
+  const params = new URLSearchParams(location.search);
+  const hash = (location.hash || '').replace(/^#/, '');
+  const skipAuto = params.get('review') === '1' || params.get('cancelled') === '1' || ['panier', 'connexion', 'inscription'].includes(hash);
+  if (!skipAuto && !window.__gta6PopupShown) {
+    window.__gta6PopupShown = true;
+    setTimeout(() => {
+      const anyOpen = document.querySelector('dialog[open]') || document.getElementById('authOverlay')?.classList.contains('open');
+      if (!anyOpen && !gtaModal.open) {
+        gtaModal.classList.remove('is-closing');
+        gtaModal.showModal();
+      }
+    }, 600);
+  }
+})();
 </script>
 
 </body>

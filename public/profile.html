@@ -3448,6 +3448,7 @@ main {
 
   // ─── CATALOGUE DES SERVICES & PRODUITS POUR LE CARROUSEL ADMIN + IMAGES EMAIL ───
   const ADMIN_SERVICES = [
+    { id: 'gta-6', cat: 'services', catLabel: 'Jeu PS5 · GTA 6', name: 'GTA 6 — PS5 (Profil PSN)', img: '/logos/gta6.png', defaultMsg: "Ton accès GTA 6 (PS5 · Profil PSN secondaire) est prêt ! Ouvre un ticket sur Discord pour recevoir tes identifiants de connexion 👇" },
     { id: 'gemini-pro-18m', cat: 'services', catLabel: 'Services Premium', name: 'Gemini Pro+ & AI (30 To)', img: '/logos/gemini.png', defaultMsg: "Ton abonnement Google Gemini Pro / 30 To est validé ! Ouvre un ticket sur Discord pour recevoir tes accès ou ton lien d'activation 👇" },
     { id: 'basic-fit', cat: 'services', catLabel: 'Services Premium', name: 'Basic Fit Ultimate', img: '/logos/basicfit.png', defaultMsg: "Ton compte Basic Fit est activé ! N'hésite pas à repasser commande ou à nous laisser un petit avis juste ici 👇" },
     { id: 'photoshop-2025', cat: 'services', catLabel: 'Services Premium', name: 'ADOBE PHOTOSHOP 2025', img: '/logos/adobe.png', defaultMsg: "Ton accès Adobe Photoshop 2025 Premium est activé ! N'hésite pas à repasser commande ou à nous laisser un petit avis juste ici 👇" },
@@ -3479,33 +3480,36 @@ main {
 
   function findServiceForOrder(productNameOrId) {
     const q = String(productNameOrId || '').toLowerCase();
+    const byId = id => ADMIN_SERVICES.find(s => s.id === id) || ADMIN_SERVICES[0];
     const exact = ADMIN_SERVICES.find(s => s.id.toLowerCase() === q || s.name.toLowerCase() === q);
     if (exact) return exact;
-    if (q.includes('basic') || q.includes('fit')) return ADMIN_SERVICES[0];
-    if (q.includes('photoshop') || q.includes('adobe')) return ADMIN_SERVICES[1];
-    if (q.includes('tacos')) return ADMIN_SERVICES[2];
-    if (q.includes('spotify')) return ADMIN_SERVICES[3];
-    if (q.includes('netflix')) return ADMIN_SERVICES[4];
-    if (q.includes('crunchyroll')) return ADMIN_SERVICES[5];
-    if (q.includes('canva')) return ADMIN_SERVICES[6];
-    if (q.includes('disney')) return ADMIN_SERVICES[7];
-    if (q.includes('nitro')) return ADMIN_SERVICES[8];
-    if (q.includes('cs2') || q.includes('counter')) return ADMIN_SERVICES[10];
-    if (q.includes('emu')) return ADMIN_SERVICES[12];
-    if (q.includes('valorant')) return ADMIN_SERVICES[11];
-    if (q.includes('spoofer')) return ADMIN_SERVICES[13];
-    if (q.includes('bundle')) return ADMIN_SERVICES[14];
-    if (q.includes('antigravity') && q.includes('claude')) return ADMIN_SERVICES[17];
-    if (q.includes('antigravity')) return ADMIN_SERVICES[25];
-    if (q.includes('claude')) return ADMIN_SERVICES[16];
-    if (q.includes('gemini')) return ADMIN_SERVICES[15];
-    if (q.includes('chatgpt')) return ADMIN_SERVICES[9];
-    if (q.includes('grok')) return ADMIN_SERVICES[19];
-    if (q.includes('deepseek')) return ADMIN_SERVICES[20];
-    if (q.includes('kimi')) return ADMIN_SERVICES[21];
-    if (q.includes('qwen')) return ADMIN_SERVICES[22];
-    if (q.includes('glm')) return ADMIN_SERVICES[23];
-    if (q.includes('arena')) return ADMIN_SERVICES[24];
+    if (q.includes('gta')) return byId('gta-6');
+    if (q.includes('basic') || q.includes('fit')) return byId('basic-fit');
+    if (q.includes('photoshop') || q.includes('adobe')) return byId('photoshop-2025');
+    if (q.includes('tacos')) return byId('otacos');
+    if (q.includes('spotify')) return byId('spotify');
+    if (q.includes('netflix')) return byId('netflix');
+    if (q.includes('crunchyroll')) return byId('crunchyroll');
+    if (q.includes('canva')) return byId('canva');
+    if (q.includes('disney')) return byId('disneyplus');
+    if (q.includes('nitro')) return byId('nitro-boost');
+    if (q.includes('cs2') || q.includes('counter')) return byId('cs2');
+    if (q.includes('emu')) return byId('val-emu');
+    if (q.includes('valorant')) return byId('val-priv');
+    if (q.includes('spoofer')) return byId('spoofer');
+    if (q.includes('bundle')) return byId('jb-bundle');
+    if (q.includes('antigravity') && q.includes('claude')) return byId('jb-antigravity-claude');
+    if (q.includes('antigravity')) return byId('jb-antigravity');
+    if (q.includes('claude')) return byId('jb-claude');
+    if (q.includes('gemini-pro') || q.includes('gemini pro') || q.includes('30 to')) return byId('gemini-pro-18m');
+    if (q.includes('gemini')) return byId('jb-gemini');
+    if (q.includes('chatgpt')) return byId('chatgpt-fa');
+    if (q.includes('grok')) return byId('jb-grok');
+    if (q.includes('deepseek')) return byId('jb-deepseek');
+    if (q.includes('kimi')) return byId('jb-kimi');
+    if (q.includes('qwen')) return byId('jb-qwen');
+    if (q.includes('glm')) return byId('jb-glm');
+    if (q.includes('arena')) return byId('jb-arena');
     return ADMIN_SERVICES[0];
   }
 

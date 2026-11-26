@@ -6260,17 +6260,17 @@ html[data-theme="dark"] .pcard-stock-pill.is-available {
 
 #gta6PromoModal .dlg-close {
   position: absolute;
-  top: 14px;
-  right: 16px;
+  top: 18px;
+  right: 18px;
   z-index: 40;
   width: 32px;
   height: 32px;
   border-radius: 999px;
-  background: rgba(15, 23, 42, 0.65);
+  background: rgba(15, 23, 42, 0.72);
   color: #FFFFFF;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -6278,7 +6278,7 @@ html[data-theme="dark"] .pcard-stock-pill.is-available {
   margin: 0;
   cursor: pointer;
   outline: none !important;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
   transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
   -webkit-tap-highlight-color: transparent;
 }
@@ -6286,7 +6286,7 @@ html[data-theme="dark"] .pcard-stock-pill.is-available {
 #gta6PromoModal .dlg-close:focus,
 #gta6PromoModal .dlg-close:focus-visible {
   outline: none !important;
-  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.35), 0 4px 14px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.35), 0 4px 14px rgba(0, 0, 0, 0.4);
 }
 
 #gta6PromoModal .dlg-close:hover {
@@ -6304,20 +6304,22 @@ html[data-theme="dark"] .pcard-stock-pill.is-available {
 .gta6-liquid-stage {
   position: relative;
   width: 100%;
-  min-height: 480px;
+  min-height: 500px;
   aspect-ratio: 16 / 9;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: flex-end;
   background: #060911;
   overflow: hidden;
+  padding: 24px;
 }
 
 .gta6-stage-bg {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  top: -4%;
+  left: -4%;
+  width: 108%;
+  height: 108%;
   object-fit: cover;
   object-position: center center;
   display: block;
@@ -6332,8 +6334,8 @@ html[data-theme="dark"] .pcard-stock-pill.is-available {
 .gta6-stage-vignette {
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 75% 50%, rgba(6, 9, 17, 0.42) 0%, rgba(6, 9, 17, 0.15) 55%, transparent 100%),
-              linear-gradient(90deg, rgba(6, 9, 17, 0.1) 0%, rgba(6, 9, 17, 0.45) 100%);
+  background: radial-gradient(circle at 75% 60%, rgba(6, 9, 17, 0.4) 0%, rgba(6, 9, 17, 0.12) 55%, transparent 100%),
+              linear-gradient(90deg, rgba(6, 9, 17, 0.08) 0%, rgba(6, 9, 17, 0.4) 100%);
   pointer-events: none;
 }
 
@@ -6341,7 +6343,7 @@ html[data-theme="dark"] .pcard-stock-pill.is-available {
 .gta6-glass-card {
   position: relative;
   z-index: 10;
-  margin-right: 24px;
+  margin: 0;
   width: min(340px, calc(100% - 48px));
   border-radius: 22px;
   background: rgba(15, 23, 42, 0.58);
@@ -6536,21 +6538,30 @@ html[data-theme="dark"] .pcard-stock-pill.is-available {
     aspect-ratio: auto;
     flex-direction: column;
     justify-content: flex-start;
+    align-items: stretch;
+    padding: 0;
   }
   .gta6-stage-bg {
     position: relative;
+    top: 0;
+    left: 0;
     width: 100%;
     aspect-ratio: 16 / 9;
     height: auto;
+    transform: scale(1.06);
   }
   .gta6-stage-vignette {
     display: none;
   }
   .gta6-glass-card {
-    margin: -36px 12px 14px;
+    margin: -32px 12px 14px;
     width: calc(100% - 24px);
     padding: 16px 14px;
     gap: 12px;
+  }
+  #gta6PromoModal .dlg-close {
+    top: 12px;
+    right: 12px;
   }
 }
 </style>

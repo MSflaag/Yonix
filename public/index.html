@@ -6233,24 +6233,24 @@ html[data-theme="dark"] .pcard-stock-pill.is-available {
   }
 }
 
-/* ===== GTA 6 PROMO POP-UP (#gta6PromoModal) ===== */
+/* ===== GTA 6 PROMO POP-UP (#gta6PromoModal) — APPLE LIQUID GLASS ===== */
 #gta6PromoModal {
-  width: min(520px, calc(100vw - 28px));
-  max-height: calc(100dvh - 28px);
-  overflow-y: auto;
-  border-radius: 24px;
-  border: var(--glass-border);
-  background: var(--glass-bg);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  color: var(--ink);
-  box-shadow: 0 28px 64px -12px rgba(15, 23, 42, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.08) inset;
+  width: min(880px, calc(100vw - 24px));
+  max-width: 880px;
+  max-height: calc(100dvh - 24px);
+  border-radius: 26px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: #060911;
+  color: #FFFFFF;
+  box-shadow: 0 32px 80px -10px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.1) inset;
   padding: 0;
   margin: auto;
+  overflow: hidden;
+  position: relative;
 }
 
 #gta6PromoModal[open] {
-  animation: dlgPopIn 0.34s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: dlgPopIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 #gta6PromoModal.is-closing {
@@ -6259,230 +6259,282 @@ html[data-theme="dark"] .pcard-stock-pill.is-available {
 }
 
 #gta6PromoModal .dlg-close {
-  top: 12px;
-  right: 12px;
-  background: rgba(15, 23, 42, 0.65);
+  top: 14px;
+  right: 14px;
+  z-index: 30;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.72);
   color: #FFFFFF;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  cursor: pointer;
+  transition: all 0.2s ease;
 }
 
 #gta6PromoModal .dlg-close:hover {
-  background: var(--blue);
-  border-color: var(--blue);
+  background: #2563EB;
+  border-color: #60A5FA;
   color: #FFFFFF;
+  transform: scale(1.08);
 }
 
-.gta6-pop-banner {
+.gta6-liquid-stage {
   position: relative;
   width: 100%;
-  height: 215px;
+  min-height: 480px;
+  aspect-ratio: 16 / 9;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  background: #060911;
   overflow: hidden;
-  border-radius: 24px 24px 0 0;
-  background: #0B0F19;
 }
 
-.gta6-pop-banner img {
+.gta6-stage-bg {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 28%;
+  object-position: center center;
   display: block;
-  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-#gta6PromoModal[open]:hover .gta6-pop-banner img {
-  transform: scale(1.03);
+#gta6PromoModal[open]:hover .gta6-stage-bg {
+  transform: scale(1.02);
 }
 
-.gta6-pop-banner-fade {
+.gta6-stage-vignette {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(10, 14, 23, 0.22) 0%, transparent 45%, rgba(10, 14, 23, 0.88) 100%);
+  background: radial-gradient(circle at 75% 50%, rgba(6, 9, 17, 0.42) 0%, rgba(6, 9, 17, 0.15) 55%, transparent 100%),
+              linear-gradient(90deg, rgba(6, 9, 17, 0.1) 0%, rgba(6, 9, 17, 0.45) 100%);
   pointer-events: none;
 }
 
-.gta6-pop-ps5-pill {
-  position: absolute;
-  top: 12px;
-  left: 14px;
-  z-index: 2;
+/* Apple Liquid Glass Overlay Card */
+.gta6-glass-card {
+  position: relative;
+  z-index: 10;
+  margin-right: 24px;
+  width: min(340px, calc(100% - 48px));
+  border-radius: 22px;
+  background: rgba(15, 23, 42, 0.58);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  backdrop-filter: blur(28px) saturate(190%);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  box-shadow: 0 24px 50px -10px rgba(0, 0, 0, 0.65),
+              0 0 0 1px rgba(255, 255, 255, 0.14) inset,
+              0 1px 2px 0 rgba(255, 255, 255, 0.3) inset;
+  padding: 22px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  color: #FFFFFF;
+}
+
+.gta6-glass-header {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.gta6-glass-ps5-badge {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   padding: 5px 12px;
   border-radius: 999px;
-  background: rgba(15, 23, 42, 0.72);
-  border: 1px solid rgba(78, 124, 255, 0.55);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.28);
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.32);
+  color: #FFFFFF;
+  backdrop-filter: blur(10px);
 }
 
-.gta6-pop-ps5-pill i {
+.gta6-glass-ps5-badge i {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #4E7CFF;
-  box-shadow: 0 0 8px #4E7CFF;
+  background: #38BDF8;
+  box-shadow: 0 0 8px #38BDF8;
 }
 
-.gta6-pop-hero-meta {
-  position: absolute;
-  left: 18px;
-  right: 18px;
-  bottom: 12px;
-  z-index: 2;
+.gta6-glass-hero {
   display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
+  align-items: center;
   gap: 12px;
 }
 
-.gta6-pop-title-lock {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-}
-
-.gta6-pop-mini-logo {
-  width: 48px;
-  height: 48px;
-  border-radius: 13px;
-  background: rgba(15, 23, 42, 0.78);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  padding: 5px;
+.gta6-glass-logo {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 4px;
   object-fit: contain;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
   flex-shrink: 0;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
 }
 
-.gta6-pop-title {
+.gta6-glass-titles {
+  display: flex;
+  flex-direction: column;
+}
+
+.gta6-glass-title {
   margin: 0;
   font-size: 21px;
   font-weight: 800;
   letter-spacing: -0.02em;
   color: #FFFFFF;
-  line-height: 1.1;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+  line-height: 1.15;
 }
 
-.gta6-pop-sub {
-  margin: 3px 0 0;
-  font-size: 12.5px;
+.gta6-glass-sub {
+  margin: 2px 0 0;
+  font-size: 12px;
   font-weight: 600;
-  color: #CBD5E1;
+  color: #94A3B8;
 }
 
-.gta6-pop-body {
-  padding: 18px 20px 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.gta6-pop-hook {
-  margin: 0;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--ink);
-  line-height: 1.45;
-}
-
-.gta6-pop-pricing {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 12px 16px;
-  border-radius: 16px;
-  background: var(--glass-bg-subtle);
-  border: var(--glass-border-subtle);
-  box-shadow: var(--glass-inset);
-}
-
-.gta6-pop-price-left {
+.gta6-glass-pricing {
   display: flex;
   align-items: baseline;
-  gap: 8px;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
 }
 
-.gta6-pop-old {
+.gta6-glass-old {
   font-size: 14px;
   font-weight: 600;
-  color: var(--gray-light);
+  color: #64748B;
   text-decoration: line-through;
 }
 
-.gta6-pop-ht {
-  font-size: 28px;
+.gta6-glass-price {
+  font-size: 32px;
   font-weight: 900;
   letter-spacing: -0.03em;
-  color: var(--blue);
+  color: #FFFFFF;
   line-height: 1;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
 }
 
-.gta6-pop-ht-label {
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--ink-secondary);
+.gta6-glass-notice {
+  padding: 11px 13px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: #CBD5E1;
 }
 
-.gta6-pop-ttc-pill {
-  padding: 6px 11px;
-  border-radius: 10px;
-  background: var(--blue-soft);
-  border: 1px solid var(--blue-border);
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--ink);
-  white-space: nowrap;
-}
-
-.gta6-pop-notice {
-  padding: 11px 14px;
-  border-radius: 14px;
-  background: rgba(245, 158, 11, 0.08);
-  border: 1px solid rgba(245, 158, 11, 0.3);
-  font-size: 12px;
-  line-height: 1.48;
-  color: var(--ink-secondary);
-}
-
-.gta6-pop-notice b {
+.gta6-glass-notice b {
   display: block;
-  color: var(--ink);
-  font-size: 12px;
+  color: #FFFFFF;
   font-weight: 700;
   margin-bottom: 3px;
 }
 
-.gta6-pop-actions {
-  display: grid;
-  grid-template-columns: 1.35fr 0.85fr;
-  gap: 10px;
+.gta6-glass-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 2px;
 }
 
-@media (max-width: 560px) {
+.gta6-glass-buy-btn {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #FFFFFF;
+  font-size: 14.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: 0 8px 24px -4px rgba(37, 99, 235, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition: all 0.2s ease;
+}
+
+.gta6-glass-buy-btn:hover {
+  background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 28px -4px rgba(37, 99, 235, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.gta6-glass-cart-btn {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #F1F5F9;
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: all 0.2s ease;
+}
+
+.gta6-glass-cart-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.32);
+  color: #FFFFFF;
+}
+
+@media (max-width: 768px) {
   #gta6PromoModal {
-    width: calc(100vw - 18px);
-    border-radius: 20px;
+    width: calc(100vw - 20px);
+    max-height: calc(100dvh - 20px);
+    overflow-y: auto;
   }
-  .gta6-pop-banner {
-    height: 170px;
-    border-radius: 20px 20px 0 0;
+  .gta6-liquid-stage {
+    min-height: unset;
+    aspect-ratio: auto;
+    flex-direction: column;
+    justify-content: flex-start;
   }
-  .gta6-pop-body {
-    padding: 14px 15px 16px;
+  .gta6-stage-bg {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    height: auto;
   }
-  .gta6-pop-actions {
-    grid-template-columns: 1fr;
+  .gta6-stage-vignette {
+    display: none;
+  }
+  .gta6-glass-card {
+    margin: -36px 12px 14px;
+    width: calc(100% - 24px);
+    padding: 16px 14px;
+    gap: 12px;
   }
 }
 </style>
@@ -7130,52 +7182,46 @@ html[data-theme="dark"] .pcard-stock-pill.is-available {
   </div>
 </footer>
 
-<!-- GTA 6 PS5 LAUNCH POP-UP MODAL -->
+<!-- GTA 6 PS5 LAUNCH POP-UP MODAL (LIQUID GLASS REDESIGN) -->
 <dialog id="gta6PromoModal" aria-labelledby="gta6PopTitle">
-  <div class="gta6-pop-banner">
-    <span class="gta6-pop-ps5-pill"><i></i><span>PS5 uniquement</span></span>
-    <button class="dlg-close" data-close aria-label="Fermer">×</button>
-    <img src="/logos/gta6-banner.jpg" alt="GTA 6 PS5">
-    <div class="gta6-pop-banner-fade"></div>
-    <div class="gta6-pop-hero-meta">
-      <div class="gta6-pop-title-lock">
-        <img class="gta6-pop-mini-logo" src="/logos/gta6.png" alt="Logo GTA 6">
-        <div>
-          <h3 class="gta6-pop-title" id="gta6PopTitle">GTA 6 — Édition PS5</h3>
-          <p class="gta6-pop-sub">Accès complet · Livraison rapide Discord</p>
+  <button class="dlg-close" data-close aria-label="Fermer">×</button>
+  <div class="gta6-liquid-stage">
+    <img class="gta6-stage-bg" src="/logos/gta6-banner.jpg" alt="GTA 6 Artwork PS5">
+    <div class="gta6-stage-vignette"></div>
+
+    <div class="gta6-glass-card">
+      <div class="gta6-glass-header">
+        <span class="gta6-glass-ps5-badge"><i></i><span>PS5 uniquement</span></span>
+      </div>
+
+      <div class="gta6-glass-hero">
+        <img class="gta6-glass-logo" src="/logos/gta6.png" alt="Logo GTA 6">
+        <div class="gta6-glass-titles">
+          <h3 class="gta6-glass-title" id="gta6PopTitle">GTA 6</h3>
+          <p class="gta6-glass-sub">Édition PlayStation 5</p>
         </div>
       </div>
-    </div>
-  </div>
 
-  <div class="gta6-pop-body">
-    <p class="gta6-pop-hook">Découvre Vice City sur PS5 pour seulement 30€.</p>
-
-    <div class="gta6-pop-pricing">
-      <div class="gta6-pop-price-left">
-        <del class="gta6-pop-old">79,99€</del>
-        <b class="gta6-pop-ht">30,00€</b>
-        <span class="gta6-pop-ht-label">HT</span>
+      <div class="gta6-glass-pricing">
+        <del class="gta6-glass-old">80€</del>
+        <span class="gta6-glass-price">30€</span>
       </div>
-      <span class="gta6-pop-ttc-pill">40,00€ TTC avec TVA</span>
-    </div>
 
-    <div class="gta6-pop-notice">
-      <b>Important — PS5 uniquement :</b>
-      Vous achetez un accès via un profil PSN secondaire, et non une clé de jeu ou une licence pour votre compte PSN personnel.<br>
-      Vous devez jouer en utilisant le profil fourni, et non votre propre profil PSN.<br>
-      PS5 uniquement — non compatible avec la PS4, la Xbox ou le PC.
-    </div>
+      <div class="gta6-glass-notice">
+        <b>Profil PSN secondaire fourni</b>
+        Vous devez jouer en utilisant le profil fourni (non compatible PS4, Xbox ou PC).
+      </div>
 
-    <div class="gta6-pop-actions">
-      <button type="button" class="dlg-buy" id="gta6PopBuyBtn">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-        <span>Acheter à 30€ HT</span>
-      </button>
-      <button type="button" class="dlg-cart-btn" id="gta6PopCartBtn">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1.5"/><circle cx="19" cy="21" r="1.5"/><path d="M2.5 3h3l2.4 12.1a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 1.9-1.5L22.5 7H6.2"/></svg>
-        <span>Mettre au panier</span>
-      </button>
+      <div class="gta6-glass-actions">
+        <button type="button" class="gta6-glass-buy-btn" id="gta6PopBuyBtn">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          <span>Acheter — 30€</span>
+        </button>
+        <button type="button" class="gta6-glass-cart-btn" id="gta6PopCartBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1.5"/><circle cx="19" cy="21" r="1.5"/><path d="M2.5 3h3l2.4 12.1a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 1.9-1.5L22.5 7H6.2"/></svg>
+          <span>Ajouter au panier</span>
+        </button>
+      </div>
     </div>
   </div>
 </dialog>

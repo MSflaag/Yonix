@@ -127,6 +127,42 @@ input::placeholder{color:var(--dim)}
 .btn:active{transform:scale(.98)}
 .btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
 
+.btn-discord{
+  width:100%;padding:13px 20px;
+  background:#5865F2;border-radius:11px;
+  font-size:15px;font-weight:700;color:#fff;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  box-shadow:0 6px 20px rgba(88,101,242,.35);
+  transition:all .2s ease;
+  margin-bottom:18px;text-decoration:none;
+}
+.btn-discord:hover{background:#4752C4;transform:translateY(-1px);box-shadow:0 8px 24px rgba(88,101,242,.45)}
+
+.auth-divider{
+  display:flex;align-items:center;text-align:center;
+  margin:18px 0;color:var(--dim);font-size:11px;font-weight:700;letter-spacing:.08em;
+}
+.auth-divider::before,.auth-divider::after{
+  content:'';flex:1;border-bottom:1px solid var(--line);
+}
+.auth-divider span{padding:0 12px}
+
+.remember-row{
+  display:flex;align-items:center;gap:9px;
+  margin-top:14px;font-size:13.5px;color:var(--dim);
+  cursor:pointer;user-select:none;
+}
+.remember-row input[type=checkbox]{
+  width:17px;height:17px;accent-color:var(--blue2);cursor:pointer;
+}
+
+.already-banner{
+  background:rgba(0,200,255,.08);border:1px solid rgba(0,200,255,.25);
+  border-radius:12px;padding:12px 14px;margin-bottom:18px;
+  font-size:13.5px;display:none;color:#d0ecfc;
+}
+.already-banner a{color:#00e5ff;font-weight:700;text-decoration:underline;margin-left:6px}
+
 .msg{
   margin-top:14px;padding:12px 15px;border-radius:10px;
   font-size:13.5px;display:none;line-height:1.45;
@@ -189,6 +225,22 @@ input::placeholder{color:var(--dim)}
     </div>
 
     <div class="panels">
+      <!-- ALREADY LOGGED IN NOTICE -->
+      <div class="already-banner" id="alreadyLoggedInNotice">
+        <span>Connecté en tant que <strong id="alreadyLoggedEmail"></strong>.</span>
+        <a href="/" id="alreadyLoggedLink">Entrer sur le site →</a>
+      </div>
+
+      <!-- DISCORD QUICK LOGIN (OAUTH / LIAISON) -->
+      <a href="/api/auth/discord/login" class="btn-discord" id="discordOAuthBtn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+        <span>Se connecter avec Discord</span>
+      </a>
+
+      <div class="auth-divider">
+        <span>OU PAR EMAIL</span>
+      </div>
+
       <!-- LOGIN PANEL -->
       <div class="panel active" id="panel-login">
         <div class="card-icon" aria-hidden="true">
@@ -197,19 +249,24 @@ input::placeholder{color:var(--dim)}
           </svg>
         </div>
         <h1>Connexion</h1>
-        <p class="sub">Connecte-toi avec ton email vérifié et ton mot de passe pour commander et recevoir tes produits directement sur le site.</p>
+        <p class="sub">Connecte-toi avec ton email vérifié et ton mot de passe pour accéder au site et commander.</p>
         <form id="loginForm" novalidate>
           <label class="field-label" for="loginEmail">Adresse email vérifiée</label>
           <input type="email" id="loginEmail" name="email" placeholder="toi@gmail.com" autocomplete="email" required>
           <label class="field-label" for="loginPassword">Mot de passe</label>
           <input type="password" id="loginPassword" name="password" placeholder="Ton mot de passe" autocomplete="current-password" required>
+          
+          <label class="remember-row" for="loginRemember">
+            <input type="checkbox" id="loginRemember" checked>
+            <span>Rester connecté</span>
+          </label>
+
           <button class="btn" type="submit" id="loginBtn">
             <span id="loginBtnText">Se connecter</span>
             <div class="spin" id="loginSpin"></div>
           </button>
         </form>
         <div class="msg" id="loginMsg"></div>
-        <p class="back-link"><a href="/">← Retour à la boutique</a></p>
       </div>
 
       <!-- SIGNUP PANEL -->
@@ -221,7 +278,7 @@ input::placeholder{color:var(--dim)}
           </svg>
         </div>
         <h1>Créer un compte</h1>
-        <p class="sub">Inscription obligatoire pour commander et recevoir tes produits directement dans ton espace sur le site.</p>
+        <p class="sub">Inscription obligatoire pour accéder à la boutique et recevoir tes accès sécurisés.</p>
         <form id="signupForm" novalidate>
           <label class="field-label" for="signupEmail">Adresse email vérifiée</label>
           <input type="email" id="signupEmail" name="email" placeholder="toi@gmail.com" autocomplete="email" required>
@@ -230,13 +287,18 @@ input::placeholder{color:var(--dim)}
           <label class="field-label" for="signupConfirm">Confirmer le mot de passe</label>
           <input type="password" id="signupConfirm" name="confirm" placeholder="Répète ton mot de passe" autocomplete="new-password" required>
           <div class="domain-note">Domaines autorisés : Gmail, Outlook, Hotmail, Live, iCloud, Yahoo, Orange, Free, SFR, La Poste, Proton… Les adresses temporaires (temp-mail) sont bloquées.</div>
+
+          <label class="remember-row" for="signupRemember">
+            <input type="checkbox" id="signupRemember" checked>
+            <span>Rester connecté</span>
+          </label>
+
           <button class="btn" type="submit" id="signupBtn">
             <span id="signupBtnText">Créer mon compte</span>
             <div class="spin" id="signupSpin"></div>
           </button>
         </form>
         <div class="msg" id="signupMsg"></div>
-        <p class="back-link"><a href="/">← Retour à la boutique</a></p>
       </div>
     </div>
   </div>
@@ -275,11 +337,34 @@ input::placeholder{color:var(--dim)}
     });
   });
 
+  // Query parameters: redirect and error messages
+  const urlParams = new URLSearchParams(window.location.search);
+  const targetRedirect = urlParams.get('redirect') || '/';
+  const urlError = urlParams.get('error');
+  if (urlError) {
+    showMsg('loginMsg', decodeURIComponent(urlError), 'err');
+  }
+
+  // Already logged in check
+  try {
+    const savedToken = localStorage.getItem('yonix_token') || sessionStorage.getItem('yonix_token');
+    const savedEmail = localStorage.getItem('yonix_email') || sessionStorage.getItem('yonix_email');
+    if (savedToken && savedEmail) {
+      const banner = document.getElementById('alreadyLoggedInNotice');
+      if (banner) {
+        banner.style.display = 'block';
+        document.getElementById('alreadyLoggedEmail').textContent = savedEmail;
+        document.getElementById('alreadyLoggedLink').href = targetRedirect;
+      }
+    }
+  } catch (e) {}
+
   // Login form
   document.getElementById('loginForm').addEventListener('submit', async function(e) {
     e.preventDefault();
     const email = document.getElementById('loginEmail').value.trim();
     const password = document.getElementById('loginPassword').value;
+    const rememberMe = document.getElementById('loginRemember') ? document.getElementById('loginRemember').checked : true;
     const errDom = checkEmailDomain(email);
     if (errDom) { showMsg('loginMsg', errDom, 'err'); return; }
     if (!password || password.length < 6) { showMsg('loginMsg', 'Entre ton mot de passe (min. 6 caractères).', 'err'); return; }
@@ -290,16 +375,24 @@ input::placeholder{color:var(--dim)}
       const r = await fetch('/api/auth/send-link', {
         method: 'POST',
         headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({ email, password, action: 'login' })
+        body: JSON.stringify({ email, password, action: 'login', rememberMe })
       });
       const data = await r.json();
       if (r.ok && data.ok) {
         try {
-          if (data.token) localStorage.setItem('yonix_token', data.token);
-          if (data.email) localStorage.setItem('yonix_email', data.email);
+          if (rememberMe) {
+            if (data.token) localStorage.setItem('yonix_token', data.token);
+            if (data.email) localStorage.setItem('yonix_email', data.email);
+            localStorage.setItem('yonix_remember', 'true');
+          } else {
+            if (data.token) sessionStorage.setItem('yonix_token', data.token);
+            if (data.email) sessionStorage.setItem('yonix_email', data.email);
+            localStorage.removeItem('yonix_token');
+            localStorage.removeItem('yonix_remember');
+          }
         } catch (e) {}
-        showMsg('loginMsg', 'Connexion réussie ! Redirection vers ton profil…', 'ok');
-        setTimeout(() => { location.href = '/profile'; }, 400);
+        showMsg('loginMsg', 'Connexion réussie ! Accès au site…', 'ok');
+        setTimeout(() => { location.href = targetRedirect; }, 400);
       } else {
         showMsg('loginMsg', data.error || 'Erreur de connexion.', 'err');
       }
@@ -316,6 +409,7 @@ input::placeholder{color:var(--dim)}
     const email = document.getElementById('signupEmail').value.trim();
     const password = document.getElementById('signupPassword').value;
     const confirm = document.getElementById('signupConfirm').value;
+    const rememberMe = document.getElementById('signupRemember') ? document.getElementById('signupRemember').checked : true;
     const errDom = checkEmailDomain(email);
     if (errDom) { showMsg('signupMsg', errDom, 'err'); return; }
     if (!password || password.length < 6) { showMsg('signupMsg', 'Le mot de passe doit contenir au moins 6 caractères.', 'err'); return; }
@@ -327,16 +421,24 @@ input::placeholder{color:var(--dim)}
       const r = await fetch('/api/auth/send-link', {
         method: 'POST',
         headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({ email, password, action: 'register' })
+        body: JSON.stringify({ email, password, action: 'register', rememberMe })
       });
       const data = await r.json();
       if (r.ok && data.ok) {
         try {
-          if (data.token) localStorage.setItem('yonix_token', data.token);
-          if (data.email) localStorage.setItem('yonix_email', data.email);
+          if (rememberMe) {
+            if (data.token) localStorage.setItem('yonix_token', data.token);
+            if (data.email) localStorage.setItem('yonix_email', data.email);
+            localStorage.setItem('yonix_remember', 'true');
+          } else {
+            if (data.token) sessionStorage.setItem('yonix_token', data.token);
+            if (data.email) sessionStorage.setItem('yonix_email', data.email);
+            localStorage.removeItem('yonix_token');
+            localStorage.removeItem('yonix_remember');
+          }
         } catch (e) {}
-        showMsg('signupMsg', 'Compte créé et connecté ! Redirection vers ton profil…', 'ok');
-        setTimeout(() => { location.href = '/profile'; }, 400);
+        showMsg('signupMsg', 'Compte créé avec succès ! Accès au site…', 'ok');
+        setTimeout(() => { location.href = targetRedirect; }, 400);
       } else {
         showMsg('signupMsg', data.error || 'Erreur lors de la création du compte.', 'err');
       }

@@ -208,6 +208,86 @@ export default async function handler(req, res) {
     ...(clientEmail ? { clientEmail: String(clientEmail).slice(0, 320) } : {}),
   };
 
+  // ── PAIEMENT PAR SOLDE / CRÉDITS YONIX ──
+  if (paymentMode === 'wallet' || req.body?.useWallet) {
+    const key = authEmail.toLowerCase().trim();
+    let currentBalance = 0;
+    let stripeCust = null;
+    if (stripe) {
+      try {
+        const acct = await findUserAccount(key);
+        stripeCust = acct?.customer || null;
+      } catch (err) {}
+    }
+    const mem = localProfiles.get(key) || {};
+    const m = stripeCust?.metadata || {};
+    currentBalance = parseFloat(Number(mem.walletBalance !== undefined ? mem.walletBalance : (m.walletBalance || 0)).toFixed(2));
+
+    const totalEuros = amountCents / 100;
+    if (currentBalance < totalEuros) {
+      return res.status(400).json({
+        error: `Solde insuffisant : tu disposes de ${currentBalance.toFixed(2)}€ de crédits, mais la commande coûte ${totalEuros.toFixed(2)}€.`
+      });
+    }
+
+    // Déduction du solde
+    const nextBalance = parseFloat((currentBalance - totalEuros).toFixed(2));
+    localProfiles.set(key, { ...mem, walletBalance: nextBalance });
+
+    if (stripe && stripeCust?.id) {
+      try {
+        await stripe.customers.update(stripeCust.id, {
+          metadata: {
+            ...(stripeCust.metadata || {}),
+            walletBalance: String(nextBalance),
+            updatedAt: new Date().toISOString()
+          }
+        });
+      } catch (err) {}
+    }
+
+    // Création de la session commande locale
+    const sessionId = 'cs_wallet_' + crypto.randomBytes(12).toString('hex');
+    const orderRecord = {
+      id: sessionId,
+      payment_status: 'paid',
+      payment_method: 'Solde Crédits Yonix',
+      amount_total: amountCents,
+      currency: 'eur',
+      customer_details: { email: authEmail, name: authEmail.split('@')[0] },
+      created: Math.floor(Date.now() / 1000),
+      metadata: {
+        ...metadata,
+        paidWithWallet: 'true',
+        walletDeducted: `${totalEuros.toFixed(2)}€`,
+        newWalletBalance: `${nextBalance.toFixed(2)}€`,
+      },
+    };
+    localOrders.set(sessionId, orderRecord);
+
+    // Notification Discord Propriétaire
+    try {
+      const msg = buildOrderMessage({
+        email: authEmail,
+        productName,
+        tierName,
+        priceFormatted: priceRaw,
+        sessionId,
+        paymentMode: 'Solde Crédits Yonix (Portefeuille / Remboursement)',
+        metadata,
+      });
+      await sendOwnerDM(msg);
+    } catch (err) {}
+
+    return res.status(200).json({
+      ok: true,
+      paidWithWallet: true,
+      newBalance: nextBalance,
+      sessionId,
+      url: `/success.html?session_id=${sessionId}`,
+    });
+  }
+
   // Validate card input if provided
   let usedCardInfo = null;
   if (savedCard && savedCard.last4) {

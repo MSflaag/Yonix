@@ -7,7 +7,7 @@ import Stripe from 'stripe';
 import crypto from 'crypto';
 
 const AUTH_SECRET = process.env.AUTH_SECRET || 'changeme-32-chars-secret-key-here';
-const SESSION_MAX_AGE = 30 * 24 * 60 * 60; // 30 jours en secondes
+const SESSION_MAX_AGE = 365 * 24 * 60 * 60; // 365 jours (rester connecté)
 
 const stripeKey = (process.env.STRIPE_SECRET_KEY || '').trim();
 const isRealStripeKey =
@@ -91,8 +91,9 @@ export function hashPassword(password, salt) {
     .toString('hex');
 }
 
-export function buildSessionToken(email) {
-  const expires = Date.now() + SESSION_MAX_AGE * 1000;
+export function buildSessionToken(email, customMaxAge) {
+  const maxAge = (typeof customMaxAge === 'number' && customMaxAge > 0) ? customMaxAge : SESSION_MAX_AGE;
+  const expires = Date.now() + maxAge * 1000;
   const payload = `${email.toLowerCase().trim()}|${expires}`;
   const hmac = crypto
     .createHmac('sha256', AUTH_SECRET)
@@ -233,7 +234,7 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  const { email: rawEmail, password, action = 'login' } = req.body || {};
+  const { email: rawEmail, password, action = 'login', rememberMe = true } = req.body || {};
 
   // 1. Validation stricte de l'email et du domaine (anti temp-mail)
   const check = validateVerifiedEmail(rawEmail);
@@ -287,13 +288,15 @@ export default async function handler(req, res) {
     }
 
     // 3. Création du cookie de session yonix_session + renvoi du token signé
-    const sessionToken = buildSessionToken(normalizedEmail);
+    const effectiveMaxAge = rememberMe ? SESSION_MAX_AGE : 24 * 60 * 60; // 365 jours si rester connecté, 24h sinon
+    const sessionToken = buildSessionToken(normalizedEmail, effectiveMaxAge);
     const isHttps =
       req.headers?.['x-forwarded-proto'] === 'https' ||
       Boolean(req.socket?.encrypted);
 
+    const maxAgeAttr = rememberMe ? ` Max-Age=${SESSION_MAX_AGE};` : '';
     res.setHeader('Set-Cookie', [
-      `yonix_session=${sessionToken}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${SESSION_MAX_AGE}${isHttps ? '; Secure' : ''}`
+      `yonix_session=${sessionToken}; Path=/; HttpOnly; SameSite=Lax;${maxAgeAttr}${isHttps ? ' Secure;' : ''}`
     ]);
 
     return res.status(200).json({

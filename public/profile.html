@@ -805,10 +805,42 @@ main {
 .profile-hero-actions {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 12px;
   flex-wrap: wrap;
   position: relative;
   z-index: 1;
+}
+
+.wallet-hero-pill {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 8px 16px;
+  border-radius: 14px;
+  background: rgba(78, 124, 255, 0.1);
+  border: 1px solid rgba(78, 124, 255, 0.35);
+  box-shadow: 0 4px 14px rgba(78, 124, 255, 0.12);
+}
+.wallet-hero-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--blue);
+}
+.wallet-hero-val {
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: var(--night);
+  line-height: 1.1;
+  margin-top: 2px;
+}
+html[data-theme="dark"] .wallet-hero-val {
+  color: #FFFFFF;
 }
 
 /* ===== BUTTONS ===== */
@@ -2178,6 +2210,13 @@ main {
       </div>
 
       <div class="profile-hero-actions">
+        <div class="wallet-hero-pill" id="walletHeroCard" title="Solde Crédits Yonix utilisable pour tes commandes">
+          <div class="wallet-hero-label">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 18V6"/></svg>
+            <span>Solde Crédits</span>
+          </div>
+          <div class="wallet-hero-val" id="walletHeroValue">0,00 €</div>
+        </div>
         <button class="btn-outline" onclick="openTabByName('edit-profile')">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
           <span>Mon profil</span>
@@ -2503,6 +2542,31 @@ main {
 
           <!-- PROTECTED ADMIN WORKSPACE (ONLY VISIBLE WHEN ADMIN IS AUTHENTICATED) -->
           <div id="adminProtectedZone" hidden>
+            <!-- REFUND & WALLET CREDIT TOOL FOR ADMIN -->
+            <div style="background:var(--bg);border:1.5px solid rgba(22, 163, 74, 0.45);border-radius:18px;padding:22px;margin-bottom:24px;box-shadow:0 8px 24px rgba(22,163,74,0.08)">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px">
+                <div style="display:flex;align-items:center;gap:10px">
+                  <div style="width:38px;height:38px;border-radius:10px;background:rgba(22,163,74,0.15);border:1px solid rgba(22,163,74,0.3);display:flex;align-items:center;justify-content:center;color:#16A34A">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 18V6"/></svg>
+                  </div>
+                  <div>
+                    <div style="font-size:16px;font-weight:800;color:var(--night)">Rembourser / Créditer un client (Crédits Yonix)</div>
+                    <div style="font-size:13px;color:var(--gray)">Crédite instantanément le solde d'un client suite à une demande de remboursement ou un avoir. Utilisable en 1 clic pour commander.</div>
+                  </div>
+                </div>
+                <span class="badge-pill badge-active"><i></i> Monnaie du Site Active</span>
+              </div>
+
+              <div style="display:grid;grid-template-columns:1.8fr 1fr 1.5fr auto;gap:10px;align-items:center;flex-wrap:wrap">
+                <input class="form-input" id="adminWalletEmail" type="email" placeholder="Email du client (ex: client@gmail.com)">
+                <input class="form-input" id="adminWalletAmount" type="number" step="0.5" min="0.5" placeholder="Montant en € (ex: 30)">
+                <input class="form-input" id="adminWalletReason" type="text" placeholder="Motif (ex: Remboursement GTA 6)" value="Remboursement commande">
+                <button type="button" class="btn-blue" id="adminWalletSubmitBtn" onclick="submitAdminWalletCredit()" style="background:#16A34A;border-color:#15803D;white-space:nowrap">
+                  <span>⚡ Créditer le client</span>
+                </button>
+              </div>
+              <div id="adminWalletFeedback" style="margin-top:12px;font-size:13px;font-weight:600;display:none"></div>
+            </div>
             <!-- MASTER CAROUSEL OF CATEGORIES & SERVICES TO GIVE / EMAIL TO ANY CLIENT -->
             <div style="background:var(--bg);border:1.5px solid var(--blue-border);border-radius:18px;padding:20px;margin-bottom:24px">
               <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px">
@@ -2887,6 +2951,11 @@ main {
     document.getElementById('profileBioText').textContent = bio;
     document.getElementById('emailText').textContent = currentEmail;
     document.getElementById('secEmail').textContent = currentEmail;
+
+    // Wallet Balance rendering
+    const walletBalance = Number(currentProfile.walletBalance || 0);
+    const walletEl = document.getElementById('walletHeroValue');
+    if (walletEl) walletEl.textContent = walletBalance.toFixed(2) + ' €';
 
     // Avatar rendering
     const heroAv = document.getElementById('profileAvatar');
@@ -4319,6 +4388,75 @@ main {
       toast('Erreur réseau', false);
       btn.disabled = false;
       btn.innerHTML = oldHtml;
+    }
+  };
+
+  // ─── ADMIN WALLET REFUND ───
+  window.submitAdminWalletCredit = async function() {
+    const emailInput = document.getElementById('adminWalletEmail');
+    const amountInput = document.getElementById('adminWalletAmount');
+    const reasonInput = document.getElementById('adminWalletReason');
+    const feedback = document.getElementById('adminWalletFeedback');
+    const btn = document.getElementById('adminWalletSubmitBtn');
+    const adminKey = (document.getElementById('adminKeyInput')?.value || '').trim() ||
+                     sessionStorage.getItem('yonix_admin_key') || localStorage.getItem('yonix_admin_key') || '';
+
+    const targetEmail = (emailInput?.value || '').trim();
+    const amount = parseFloat(amountInput?.value);
+    const reason = (reasonInput?.value || '').trim() || 'Remboursement commande';
+
+    if (!targetEmail || !targetEmail.includes('@')) {
+      feedback.style.display = 'block';
+      feedback.style.color = '#EF4444';
+      feedback.textContent = 'Indique une adresse email client valide.';
+      return;
+    }
+    if (isNaN(amount) || amount <= 0) {
+      feedback.style.display = 'block';
+      feedback.style.color = '#EF4444';
+      feedback.textContent = 'Entre un montant supérieur à 0€.';
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'Crédit en cours…';
+    feedback.style.display = 'none';
+
+    try {
+      const res = await apiFetch('/api/account/orders', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'admin_credit_wallet',
+          adminKey,
+          targetEmail,
+          amount,
+          reason
+        })
+      });
+      const data = await res.json();
+      if (res.ok && data.ok) {
+        feedback.style.display = 'block';
+        feedback.style.color = '#16A34A';
+        feedback.textContent = `✓ ${data.message}`;
+        amountInput.value = '';
+        if (targetEmail.toLowerCase() === currentEmail.toLowerCase()) {
+          currentProfile.walletBalance = data.newBalance;
+          renderProfileUI();
+        }
+        toast(`Solde de ${targetEmail} crédité de +${amount.toFixed(2)}€ ✓`);
+      } else {
+        feedback.style.display = 'block';
+        feedback.style.color = '#EF4444';
+        feedback.textContent = data.error || 'Erreur lors du crédit.';
+      }
+    } catch (err) {
+      feedback.style.display = 'block';
+      feedback.style.color = '#EF4444';
+      feedback.textContent = 'Erreur réseau.';
+    } finally {
+      btn.disabled = false;
+      btn.textContent = '⚡ Créditer le client';
     }
   };
 

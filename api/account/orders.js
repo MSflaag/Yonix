@@ -374,6 +374,7 @@ async function getOrCreateProfileData(email) {
     phone: mem.phone !== undefined ? mem.phone : (m.phone || stripeCust?.phone || ''),
     phoneVerified: mem.phoneVerified !== undefined ? mem.phoneVerified : (m.phoneVerified === 'true'),
     twoFactorPhone: mem.twoFactorPhone !== undefined ? mem.twoFactorPhone : (m.twoFactorPhone === 'true'),
+    walletBalance: parseFloat(Number(mem.walletBalance !== undefined ? mem.walletBalance : (m.walletBalance || 0)).toFixed(2)),
     updatedAt: mem.updatedAt || m.updatedAt || null,
   };
 
@@ -413,6 +414,7 @@ async function persistProfileData(email, profile, cards, stripeCust = null) {
         phone: String(nextProfile.phone || '').slice(0, 40),
         phoneVerified: nextProfile.phoneVerified ? 'true' : 'false',
         twoFactorPhone: nextProfile.twoFactorPhone ? 'true' : 'false',
+        walletBalance: String(nextProfile.walletBalance !== undefined ? nextProfile.walletBalance : '0'),
         savedCardsJson: cardsJson,
         updatedAt,
         ...avatarChunks,
@@ -922,12 +924,13 @@ export default async function handler(req, res) {
       });
     }
 
-    // 1. Actions d'administration (list_all, deliver, send_service_email, delete_review)
+    // 1. Actions d'administration (list_all, deliver, send_service_email, delete_review, admin_credit_wallet)
     if (
       action === 'list_all' ||
       action === 'deliver' ||
       action === 'send_service_email' ||
-      action === 'delete_review'
+      action === 'delete_review' ||
+      action === 'admin_credit_wallet'
     ) {
       if (!isAuthorizedAdmin(email, adminKey)) {
         return res.status(403).json({ error: 'Code administrateur invalide.' });
@@ -949,6 +952,42 @@ export default async function handler(req, res) {
         }
         const allReviews = await loadGlobalReviews();
         return res.status(200).json({ ok: true, reviews: allReviews.slice(0, 100) });
+      }
+
+      if (action === 'admin_credit_wallet') {
+        const targetEmail = String(body.targetEmail || '').toLowerCase().trim();
+        const amount = parseFloat(body.amount);
+        const reason = String(body.reason || 'Remboursement commande').trim();
+
+        if (!targetEmail || !targetEmail.includes('@')) {
+          return res.status(400).json({ error: 'Adresse email du client invalide.' });
+        }
+        if (isNaN(amount) || amount <= 0) {
+          return res.status(400).json({ error: 'Montant invalide. Entre un montant supérieur à 0€.' });
+        }
+
+        const { profile: targetProfile, cards: targetCards, stripeCust } = await getOrCreateProfileData(targetEmail);
+        const currentBalance = parseFloat(targetProfile.walletBalance || 0);
+        const newBalance = parseFloat((currentBalance + amount).toFixed(2));
+
+        await persistProfileData(targetEmail, {
+          ...targetProfile,
+          walletBalance: newBalance
+        }, targetCards, stripeCust);
+
+        try {
+          await sendOwnerDM({
+            content: `💰 **Remboursement / Crédit Portefeuille Effectué !**\n• Client : \`${targetEmail}\`\n• Montant : **+${amount.toFixed(2)}€**\n• Nouveau Solde : **${newBalance.toFixed(2)}€**\n• Motif : ${reason}`
+          });
+        } catch (err) {}
+
+        return res.status(200).json({
+          ok: true,
+          email: targetEmail,
+          addedAmount: amount,
+          newBalance,
+          message: `Solde crédité avec succès ! Nouveau solde de ${targetEmail} : ${newBalance.toFixed(2)}€`
+        });
       }
 
       if (action === 'list_all') {

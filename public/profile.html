@@ -2077,6 +2077,27 @@ html[data-theme="dark"] .wallet-hero-val {
   border-color: rgba(245, 158, 11, 0.45);
   background: rgba(245, 158, 11, 0.12);
 }
+.profile-hero-mascot {
+  position: absolute;
+  right: 14px;
+  bottom: -6px;
+  width: 96px;
+  height: auto;
+  opacity: 0.24;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 20px rgba(251, 191, 36, 0.35));
+  z-index: 0;
+}
+.profile-hero > *:not(.profile-hero-mascot) {
+  position: relative;
+  z-index: 1;
+}
+@media (max-width: 768px) {
+  .profile-hero-mascot {
+    width: 72px;
+    opacity: 0.16;
+  }
+}
 </style>
 
 <meta property="og:site_name" content="YONIX">
@@ -2181,6 +2202,7 @@ html[data-theme="dark"] .wallet-hero-val {
 
     <!-- PROFILE HERO HEADER (Sleek Identity Card) -->
     <div class="profile-hero" id="profileHeader" hidden>
+      <img src="/logos/miaouss/miaouss-2.png" alt="" class="profile-hero-mascot" aria-hidden="true">
       <div class="profile-hero-left">
         <div class="avatar-wrap" onclick="triggerAvatarUpload()" title="Modifier la photo de profil">
           <div class="profile-avatar" id="profileAvatar">Y</div>
@@ -2212,7 +2234,7 @@ html[data-theme="dark"] .wallet-hero-val {
       <div class="profile-hero-actions">
         <div class="wallet-hero-pill" id="walletHeroCard" title="Solde Crédits Yonix utilisable pour tes commandes">
           <div class="wallet-hero-label">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 18V6"/></svg>
+            <img src="/logos/miaouss/miaouss-4.png" alt="Miaouss" style="width:18px;height:18px;object-fit:contain;">
             <span>Solde Crédits</span>
           </div>
           <div class="wallet-hero-val" id="walletHeroValue">0,00 €</div>

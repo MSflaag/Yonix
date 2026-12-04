@@ -53,20 +53,13 @@ export function resolveProductLogoPath(serviceIdOrName, fallbackPath) {
   const q = String(serviceIdOrName || '').toLowerCase();
   if (q.includes('basic') || q.includes('fit')) return '/logos/basicfit.png';
   if (q.includes('photoshop') || q.includes('adobe')) return '/logos/adobe.png';
-  if (q.includes('tacos')) return '/logos/otacos.png';
   if (q.includes('spotify')) return '/logos/spotify.png';
   if (q.includes('netflix')) return '/logos/netflix.png';
   if (q.includes('crunchyroll')) return '/logos/crunchyroll.png';
   if (q.includes('canva')) return '/logos/canva.png';
   if (q.includes('disney')) return '/logos/disneyplus.png';
   if (q.includes('snapchat') || q.includes('snap')) return '/logos/snapchat.png';
-  if ((q.includes('deban') && q.includes('discord')) || q.includes('discord_deban') || q.includes('discord-deban')) return '/logos/discord_deban.png';
   if (q.includes('nitro') || q.includes('discord')) return '/logos/nitro_boost.png';
-  if (q.includes('cs2') || q.includes('counter')) return '/logos/csgo.png';
-  if (q.includes('valorant') || q.includes('val-')) return '/logos/valorant.png';
-  if (q.includes('spoofer') || q.includes('hwid')) return '/logos/spoofer.png';
-  if (q.includes('antigravity') && q.includes('claude')) return '/logos/claude_antigravity.png';
-  if (q.includes('antigravity') && q.includes('gemini')) return '/logos/gemini_antigravity.png';
   if (q.includes('claude')) return '/logos/claude.png';
   if (q.includes('gemini')) return '/logos/gemini.png';
   if (q.includes('chatgpt') || q.includes('gpt')) return '/logos/chatgpt.png';
@@ -100,14 +93,6 @@ export function buildProductDeliveryEmail({
   const profileUrl = `${site}/profile.html`;
   const defaultMsg = `Ton compte / service ${serviceName || 'YONIX'} est activé ! N'hésite pas à repasser commande ou à nous laisser un petit avis juste ici.`;
   const msgText = (customMessage || defaultMsg).trim();
-  const isCs2Email =
-    String(serviceId || '').toLowerCase() === 'cs2' ||
-    String(deliveredFile || '').toLowerCase() === 'cs2-loader.zip' ||
-    String(deliveredFile || '').includes('drive.proton.me') ||
-    /cs2|cs:go|csgo/i.test(String(serviceName || ''));
-  const cs2ProtonUrl = 'https://drive.proton.me/urls/367277226R#i9SCrjcTxvvb';
-  const cs2ProtonKey = 'YONIX-123';
-
   return `<!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -158,22 +143,6 @@ export function buildProductDeliveryEmail({
             </td>
           </tr>
 
-          ${isCs2Email ? `
-          <tr>
-            <td style="padding:12px 28px 6px;">
-              <div style="background:#0A0E17;border:1px solid rgba(78,124,255,0.45);border-radius:14px;padding:16px 18px;text-align:center;">
-                <div style="font-size:12px;font-weight:800;text-transform:uppercase;color:#60A5FA;margin-bottom:8px;">📥 Téléchargement du Cheat CS:GO / CS2 (Proton Drive)</div>
-                <div style="margin-bottom:12px;">
-                  <a href="${cs2ProtonUrl}" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#4E7CFF;color:#FFFFFF;font-weight:800;font-size:13.5px;text-decoration:none;padding:11px 22px;border-radius:10px;">
-                    Télécharger le Cheat sur Proton Drive →
-                  </a>
-                </div>
-                <div style="font-size:13px;color:#E2E8F0;">
-                  🔑 Clé pour accéder au fichier : <strong style="color:#FFFFFF;background:#161E31;padding:4px 10px;border-radius:6px;border:1px solid #334155;">${cs2ProtonKey}</strong>
-                </div>
-              </div>
-            </td>
-          </tr>` : ''}
 
           <!-- Delivered Credentials / Access Box -->
           ${deliveredProduct ? `
@@ -589,10 +558,6 @@ async function persistReviewToStripe(review) {
   }
 }
 
-const freeCs2ClaimsByIp = globalThis.__yonixFreeCs2Ips || (globalThis.__yonixFreeCs2Ips = new Map());
-const freeCs2ClaimsByEmail = globalThis.__yonixFreeCs2Emails || (globalThis.__yonixFreeCs2Emails = new Map());
-const FREE_CS2_START_MS = globalThis.__yonixFreeCs2StartMs || (globalThis.__yonixFreeCs2StartMs = Date.now());
-const FREE_CS2_EXPIRES_MS = FREE_CS2_START_MS + 7 * 24 * 60 * 60 * 1000; // 7 jours
 
 async function persistCustomOrderToStripe(orderRecord) {
   if (!orderRecord || !orderRecord.id) return;
@@ -663,17 +628,6 @@ async function loadCustomOrdersFromStripe() {
       if (!cur || recDelivered || !curDelivered) {
         localOrders.set(sid, reconstructed);
       }
-      if (String(sid).startsWith('cs_free24h_')) {
-        const claimObj = {
-          sessionId: sid,
-          email: cEmail,
-          ip: m.clientIp || '',
-          claimedAt: createdTs,
-          deliveredKey: ((m.deliveredProduct || '') + (m.deliveredProduct2 || '')).trim() || null,
-        };
-        if (m.clientIp) freeCs2ClaimsByIp.set(m.clientIp, claimObj);
-        if (cEmail) freeCs2ClaimsByEmail.set(cEmail, claimObj);
-      }
     }
   } catch (err) {
     console.warn('[orders:custom] Stripe load warning:', err.message);
@@ -695,28 +649,6 @@ export default async function handler(req, res) {
   const email = getAuthenticatedEmail(req);
   const clientIp = getClientIp(req);
 
-  // ── GET public : Statut de l'offre gratuite 24H CS:GO (1 clé / IP, valable 7 jours) ──
-  if (req.method === 'GET' && req.query?.action === 'free_cs2_status') {
-    await loadCustomOrdersFromStripe();
-    const normEmail = (email || String(req.query?.email || '')).toLowerCase().trim();
-    const byIp = freeCs2ClaimsByIp.get(clientIp);
-    const byEmail = normEmail ? freeCs2ClaimsByEmail.get(normEmail) : null;
-    const claim = byIp || byEmail || null;
-    res.setHeader('Cache-Control', 'no-store, max-age=0');
-    return res.status(200).json({
-      ok: true,
-      alreadyClaimed: Boolean(claim),
-      expiresAt: FREE_CS2_EXPIRES_MS,
-      expired: Date.now() > FREE_CS2_EXPIRES_MS,
-      claim: claim
-        ? {
-            sessionId: claim.sessionId,
-            claimedAt: claim.claimedAt,
-            deliveredKey: claim.deliveredKey || null,
-          }
-        : null,
-    });
-  }
 
   // ── GET public : Liste des avis clients en direct (?action=reviews) ──
   if (req.method === 'GET' && req.query?.action === 'reviews') {
@@ -733,108 +665,6 @@ export default async function handler(req, res) {
     const body = req.body || {};
     const { action, adminKey } = body;
 
-    // 0-A. Action Client : Commander la Clé Gratuite 24H CS:GO (Offre 7 Jours · 1 par personne & par IP)
-    if (action === 'claim_free_cs2_24h') {
-      const targetEmail = (email || String(body.email || '')).toLowerCase().trim();
-      if (!targetEmail || !targetEmail.includes('@')) {
-        return res.status(401).json({
-          requireAuth: true,
-          error: 'Connecte-toi ou crée un compte pour recevoir ta clé gratuite 24H CS:GO.',
-        });
-      }
-
-      if (Date.now() > FREE_CS2_EXPIRES_MS) {
-        return res.status(400).json({
-          error: "Cette offre gratuite de 7 jours est maintenant terminée.",
-        });
-      }
-
-      await loadCustomOrdersFromStripe();
-
-      // Vérification stricte : 1 seule clé 24H par adresse IP et par compte email
-      const existingByIp = freeCs2ClaimsByIp.get(clientIp);
-      const existingByEmail = freeCs2ClaimsByEmail.get(targetEmail);
-
-      // Vérifie également dans Stripe si configuré pour persister la limite IP/Email
-      let stripeDuplicate = false;
-      if (stripe && !existingByIp && !existingByEmail) {
-        try {
-          const sessions = await stripe.checkout.sessions.list({ limit: 60 });
-          stripeDuplicate = sessions.data.some((s) => {
-            const m = s.metadata || {};
-            if (m.productId !== 'free-cs2-24h') return false;
-            return m.clientIp === clientIp || (m.accountEmail || '').toLowerCase() === targetEmail;
-          });
-        } catch {}
-      }
-
-      if (existingByIp || existingByEmail || stripeDuplicate) {
-        const prev = existingByIp || existingByEmail;
-        return res.status(400).json({
-          alreadyClaimed: true,
-          sessionId: prev?.sessionId || null,
-          error: 'Limite atteinte : 1 seule clé gratuite 24H CS:GO est autorisée par personne et par adresse IP.',
-        });
-      }
-
-      const nowTs = Math.floor(Date.now() / 1000);
-      const sid = `cs_free24h_${Date.now()}_${crypto.randomBytes(4).toString('hex')}`;
-
-      const orderRecord = {
-        id: sid,
-        created: nowTs,
-        payment_status: 'paid',
-        amount_total: 0,
-        currency: 'eur',
-        customer_email: targetEmail,
-        customer_details: { email: targetEmail },
-        metadata: {
-          accountEmail: targetEmail,
-          clientEmail: targetEmail,
-          clientIp,
-          productId: 'cs2',
-          productName: 'Cheat CS:GO / CS2 — Clé Gratuite 24H',
-          tierName: 'Offre Gratuite 24H',
-          priceRaw: '0,00€',
-          basePriceRaw: '0,00€',
-          quantity: '1',
-          serviceId: 'cs2',
-          serviceName: 'CS2 Loader (Clé 24H Gratuite)',
-          serviceCategory: 'CS2 & Valorant',
-          serviceImage: '/logos/csgo.png',
-          downloadFile: 'cs2-loader.zip',
-          deliveryStatus: 'pending',
-        },
-      };
-
-      localOrders.set(sid, orderRecord);
-      await persistCustomOrderToStripe(orderRecord);
-
-      const claimObj = {
-        sessionId: sid,
-        email: targetEmail,
-        ip: clientIp,
-        claimedAt: nowTs,
-      };
-      freeCs2ClaimsByIp.set(clientIp, claimObj);
-      freeCs2ClaimsByEmail.set(targetEmail, claimObj);
-
-      sendOwnerDM(
-        `🎁 **COMMANDE CLÉ GRATUITE 24H CS:GO — YONIX**\n` +
-        `👤 **Client :** \`${targetEmail}\`\n` +
-        `🌐 **Adresse IP :** \`${clientIp}\` *(1 clé/IP verrouillée)*\n` +
-        `🔑 **Statut Clé 24H :** En attente de livraison dans le Panneau Admin`
-      ).catch(() => {});
-
-      return res.status(200).json({
-        ok: true,
-        sessionId: sid,
-        autoDelivered: false,
-        clientIp,
-        order: formatSessionOrder(orderRecord),
-        message: 'Ta commande Clé 24H Gratuite CS:GO est validée ! Retrouve-la dans ton espace Mon Profil.',
-      });
-    }
 
     // 0. Action publique / client : Ajouter un avis en direct
     if (action === 'add_review') {
@@ -883,7 +713,7 @@ export default async function handler(req, res) {
         serviceId: rawServiceId,
         productImg,
         productImage: productImg,
-        tag: rawTag || (rawProduct.toLowerCase().includes('basic') ? 'green' : rawProduct.toLowerCase().includes('jailbreak') ? 'jb' : 'purple'),
+        tag: rawTag || (rawProduct.toLowerCase().includes('basic') ? 'green' : 'purple'),
         stars: rawStars,
         av: initials,
         proof: `Avis vérifié en direct · ${rawProduct}`,
@@ -1137,7 +967,7 @@ export default async function handler(req, res) {
           return res.status(400).json({ error: 'Entre le message ou le produit (clé, accès, lien) à envoyer au client.' });
         }
 
-        const isCustomSession = /^cs_(free24h|direct|live)_/.test(String(sessionId));
+        const isCustomSession = /^cs_(direct|live)_/.test(String(sessionId));
         if (!localOrders.has(sessionId) && isCustomSession) {
           await loadCustomOrdersFromStripe();
         }
@@ -1145,7 +975,7 @@ export default async function handler(req, res) {
         const directOrd = localOrders.get(sessionId);
         const fallbackProdName =
           directOrd?.metadata?.productName ||
-          (String(sessionId).startsWith('cs_free24h_') ? 'Cheat CS:GO / CS2 — Clé Gratuite 24H' : 'Service YONIX');
+          'Service YONIX';
         const serviceName = String(rawServiceName || fallbackProdName).trim();
         const serviceId = String(rawServiceId || serviceName).trim();
         const serviceCategory = String(rawServiceCategory || 'Service Activé').trim();
@@ -1197,7 +1027,7 @@ export default async function handler(req, res) {
         }
 
         const saveAndReturnCustomOrder = async (baseOrd) => {
-          const tsMatch = String(sessionId).match(/^cs_(?:free24h|direct|live)_(\d{10,13})_/);
+          const tsMatch = String(sessionId).match(/^cs_(?:direct|live)_(\d{10,13})_/);
           const inferredCreated = tsMatch
             ? (tsMatch[1].length === 13 ? Math.floor(parseInt(tsMatch[1], 10) / 1000) : parseInt(tsMatch[1], 10))
             : nowTs;
@@ -1213,8 +1043,8 @@ export default async function handler(req, res) {
               accountEmail: targetEmail,
               clientEmail: targetEmail,
               productName: fallbackProdName,
-              tierName: String(sessionId).startsWith('cs_free24h_') ? 'Offre Gratuite 24H' : serviceCategory,
-              priceRaw: String(sessionId).startsWith('cs_free24h_') ? '0,00€' : '',
+              tierName: serviceCategory,
+              priceRaw: '',
             },
           };
           ordObj.customer_email = targetEmail || ordObj.customer_email || '';
@@ -1235,20 +1065,6 @@ export default async function handler(req, res) {
           };
           localOrders.set(sessionId, ordObj);
           await persistCustomOrderToStripe(ordObj);
-          if (String(sessionId).startsWith('cs_free24h_') && targetEmail) {
-            const prevClaim = freeCs2ClaimsByEmail.get(targetEmail) || {};
-            const updatedClaim = {
-              ...prevClaim,
-              sessionId,
-              email: targetEmail,
-              claimedAt: ordObj.created || nowTs,
-              deliveredKey: productText || prevClaim.deliveredKey || null,
-            };
-            freeCs2ClaimsByEmail.set(targetEmail, updatedClaim);
-            if (ordObj.metadata?.clientIp) {
-              freeCs2ClaimsByIp.set(ordObj.metadata.clientIp, updatedClaim);
-            }
-          }
           return res.status(200).json({
             ok: true,
             order: formatSessionOrder(ordObj),

@@ -6604,6 +6604,233 @@ html[data-theme="dark"] .pcard-stock-pill.is-available {
     right: 12px;
   }
 }
+
+/* ===== DAILY ROULETTE 24H POP-UP (#yonixRouletteModal) — APPLE LIQUID GLASS ===== */
+.nav-roulette-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--blue-soft);
+  border: 1px solid var(--blue-border);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+.nav-roulette-pill:hover {
+  background: var(--blue-mid);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(78, 124, 255, 0.25);
+}
+.nav-roulette-pill svg {
+  color: var(--blue);
+}
+.nav-roulette-pill.is-won {
+  background: var(--green-soft);
+  border-color: rgba(34, 197, 94, 0.45);
+}
+.nav-roulette-pill.is-won svg {
+  color: var(--green);
+}
+
+#yonixRouletteModal {
+  width: min(470px, calc(100vw - 28px));
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
+  border: var(--glass-border);
+  border-radius: 24px;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  color: var(--ink);
+  box-shadow: var(--glass-shadow), var(--glass-inset);
+  padding: 26px 24px 24px;
+  margin: auto;
+  position: relative;
+}
+#yonixRouletteModal::backdrop {
+  background: var(--glass-backdrop);
+  backdrop-filter: var(--glass-backdrop-blur);
+  -webkit-backdrop-filter: var(--glass-backdrop-blur);
+}
+#yonixRouletteModal[open] {
+  animation: dlgPopIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.roul-head {
+  text-align: center;
+  margin-bottom: 18px;
+}
+.roul-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--blue-soft);
+  border: 1px solid var(--blue-border);
+  color: var(--blue);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.roul-title {
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin: 0 0 4px;
+}
+.roul-sub {
+  font-size: 13px;
+  color: var(--ink-secondary);
+  margin: 0;
+  line-height: 1.45;
+}
+.roul-wheel-stage {
+  position: relative;
+  width: 246px;
+  height: 246px;
+  margin: 0 auto 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.roul-pointer {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 11px solid transparent;
+  border-right: 11px solid transparent;
+  border-top: 20px solid var(--blue);
+  filter: drop-shadow(0 3px 8px rgba(78, 124, 255, 0.6));
+  z-index: 5;
+}
+.roul-wheel-ring {
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  padding: 6px;
+  background: linear-gradient(145deg, rgba(255,255,255,0.22), rgba(78,124,255,0.22));
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45), inset 0 0 20px rgba(78, 124, 255, 0.2);
+  position: relative;
+}
+.roul-wheel-svg {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  transition: transform 4.2s cubic-bezier(0.15, 0.85, 0.18, 1);
+  will-change: transform;
+}
+.roul-hub {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--glass-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 2px solid var(--blue);
+  box-shadow: 0 4px 16px rgba(78, 124, 255, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 4;
+  overflow: hidden;
+}
+.roul-hub img {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+.roul-spin-btn {
+  width: 100%;
+  padding: 13px 18px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #4E7CFF, #3B66E8);
+  color: #FFFFFF;
+  font-size: 14.5px;
+  font-weight: 700;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 6px 20px rgba(78, 124, 255, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.roul-spin-btn:hover:not(:disabled) {
+  transform: translateY(-1.5px);
+  box-shadow: 0 10px 26px rgba(78, 124, 255, 0.5);
+}
+.roul-spin-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.roul-result-box {
+  display: none;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--glass-bg-subtle);
+  border: 1px solid var(--blue-border);
+  box-shadow: var(--glass-inset);
+  text-align: center;
+}
+.roul-result-pct {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--green);
+  line-height: 1.1;
+  margin-bottom: 6px;
+}
+.roul-code-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: rgba(78, 124, 255, 0.12);
+  border: 1px dashed var(--blue);
+  margin: 10px 0;
+}
+.roul-code-val {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--ink);
+  letter-spacing: 0.04em;
+}
+.roul-copy-btn {
+  padding: 6px 12px;
+  border-radius: 9px;
+  background: var(--blue);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.roul-timer {
+  font-size: 12px;
+  color: var(--ink-secondary);
+  margin-top: 6px;
+}
+.roul-timer b {
+  color: var(--blue);
+}
 </style>
 </head>
 <body>
@@ -6625,8 +6852,9 @@ html[data-theme="dark"] .pcard-stock-pill.is-available {
         <span>Sous-total</span>
         <b id="cartSubtotalVal" style="color:var(--ink)">0,00 €</b>
       </div>
-      <div id="cartDiscountRow" style="display:none">
-        <b id="cartDiscountVal"></b>
+      <div id="cartDiscountRow" style="display:none;justify-content:space-between;color:var(--green);font-weight:600">
+        <span id="cartDiscountLabel">Réduction Roulette</span>
+        <b id="cartDiscountVal">-0,00 €</b>
       </div>
       <div style="display:flex;justify-content:space-between">
         <span id="cartFeeLabelText">TVA &amp; Frais Stripe CB</span>
@@ -6731,6 +6959,10 @@ html[data-theme="dark"] .pcard-stock-pill.is-available {
         </div>
       </div>
 
+      <button type="button" class="nav-roulette-pill" id="navRouletteBtn" onclick="window.openYonixRoulette && window.openYonixRoulette()" title="Roulette quotidienne 24h (1% à 10%)">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2v10l7 4"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/></svg>
+        <span id="navRouletteLabel">Roulette 24h</span>
+      </button>
       <a href="/profile" class="nav-wallet-pill" id="navWalletPill" style="display:none;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:rgba(78,124,255,0.12);border:1px solid rgba(78,124,255,0.25);color:var(--ink);font-size:12.5px;font-weight:700;text-decoration:none;transition:all 0.2s ease;">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12V8H6a2 2 0 0 1-2-2c0-1.1.9-2 2-2h12v4"/><path d="M4 6v12c0 1.1.9 2 2 2h14v-4"/><path d="M18 12a2 2 0 0 0-2 2c0 1.1.9 2 2 2h4v-4h-4z"/></svg>
         <span>Crédits : <b id="navWalletValue" style="color:var(--blue)">0,00 €</b></span>
@@ -6820,43 +7052,6 @@ html[data-theme="dark"] .pcard-stock-pill.is-available {
       <div class="flt-glider" id="filterBarGlider" aria-hidden="true"></div>
       <button class="flt active" data-cat="all">Tous les services</button>
       <button class="flt" data-cat="services">Services Premium</button>
-    </div>
-
-    <!-- OFFRE FLASH : GEMINI PRO+ 18 MOIS -->
-    <div class="bundle-card free-cs2-offer-card rv" id="flashGeminiOfferCard">
-      <div class="bundle-badge flash-badge">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-        <span>⚡ OFFRE FLASH</span>
-      </div>
-      <div class="bundle-left" style="background:radial-gradient(circle at 50% 50%, rgba(78, 124, 255, 0.28), transparent 70%), var(--night)">
-        <div class="bundle-emblem">
-          <img src="/logos/gemini.png" alt="Gemini Pro+ 18 Mois">
-        </div>
-      </div>
-      <div class="bundle-right">
-        <h3 class="bundle-name">Gemini Pro+ 18 Mois</h3>
-        <p class="bundle-sub">Accès officiel illimité aux modèles 1.5 &amp; 2.0 Pro avec 2M tokens de contexte. Pour recevoir ton produit, crée un ticket sur notre Discord.</p>
-        <ul class="bundle-feats">
-          <li>Modèles Gemini 1.5 &amp; 2.0 Pro sans limite</li>
-          <li>2 000 000 tokens de contexte &amp; Deep Research</li>
-          <li>Compte privé officiel garanti 18 mois</li>
-          <li>Activation immédiate · Support Discord 24/7</li>
-        </ul>
-        <div class="bundle-pricing">
-          <div class="bundle-old"><span>Prix catalogue :</span><b>25,00€</b></div>
-          <div class="bundle-new"><span>Offre Flash :</span><b>5,00€</b> <small style="font-size:12px;color:#94A3B8;font-weight:600;margin-left:4px">(TTC / avec TVA)</small></div>
-        </div>
-        <div class="dlg-actions" style="max-width:420px;grid-template-columns:1.25fr 0.95fr">
-          <button class="dlg-buy" id="flashGeminiBuyBtn" type="button">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            <span>Acheter à 5,00€</span>
-          </button>
-          <button class="dlg-cart-btn" id="flashGeminiCartBtn" type="button">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1.5"/><circle cx="19" cy="21" r="1.5"/><path d="M2.5 3h3l2.4 12.1a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 1.9-1.5L22.5 7H6.2"/></svg>
-            <span>Mettre au panier</span>
-          </button>
-        </div>
-      </div>
     </div>
 
     <!-- SEARCH BAR BELOW BUNDLE OFFER -->
@@ -7109,7 +7304,7 @@ html[data-theme="dark"] .pcard-stock-pill.is-available {
         <button type="button" class="rv-prod-chip" onclick="window.pickLiveRevQuickProd('Disney+ 1 an|/logos/disneyplus.png', this)"><img src="/logos/disneyplus.png" alt="">Disney+</button>
       </div>
       <select id="liveRevProductSelect" class="rv-select" onchange="window.onLiveRevProductChange(this.value)">
-        <option value="Gemini pro+ 18mois|/logos/gemini.png">Gemini pro+ 18mois — Offre Flash</option>
+        <option value="Gemini Pro+ 18 Mois|/logos/gemini.png">Gemini Pro+ 18 Mois</option>
         <option value="Basic Fit Ultimate|/logos/basicfit.png">Basic Fit Ultimate — 12 Mois</option>
         <option value="ADOBE PHOTOSHOP 2025|/logos/adobe.png">ADOBE PHOTOSHOP 2025 Premium</option>
         <option value="O'Tacos — Tech Points Illimités|/logos/otacos.png">O'Tacos — Tech Points Gratuits Illimités</option>
@@ -7199,7 +7394,7 @@ html[data-theme="dark"] .pcard-stock-pill.is-available {
     </div>
     <div class="faq-container rv">
       <details><summary>Comment recevoir mon service après l'achat ?</summary><div>Vos identifiants et accès sont affichés instantanément sur l'écran de confirmation, dans votre profil et envoyés par e-mail.</div></details>
-      <details><summary>Comment fonctionne l'Offre Flash Gemini Pro+ 18 Mois ?</summary><div>Vous recevez un compte officiel Google Gemini Advanced actif pendant 18 mois avec accès illimité aux modèles 1.5 &amp; 2.0 Pro et 2M tokens.</div></details>
+      <details><summary>Comment fonctionne Gemini Pro+ 18 Mois ?</summary><div>Vous recevez un compte officiel Google Gemini Advanced actif pendant 18 mois avec accès illimité aux modèles 1.5 &amp; 2.0 Pro et 2M tokens.</div></details>
       <details><summary>Les abonnements sont-ils garantis ?</summary><div>Oui. Chaque service bénéficie d'une garantie totale sur toute sa durée. En cas de problème, notre support intervient sous 30 minutes.</div></details>
       <details><summary>Quels sont les moyens de paiement acceptés ?</summary><div>Paiement sécurisé via Stripe : Carte bancaire (Visa, Mastercard), Apple Pay et Link.</div></details>
       <details><summary>Comment contacter le support ?</summary><div>Rejoignez <a href="https://discord.gg/5TEMCbpZXM" target="_blank" rel="noopener" style="color:var(--blue);font-weight:600">notre serveur Discord</a> et ouvrez un ticket. L'équipe répond 7j/7 en moins de 30 minutes.</div></details>
@@ -7245,6 +7440,48 @@ html[data-theme="dark"] .pcard-stock-pill.is-available {
 </footer>
 
 <!-- GTA 6 PS5 LAUNCH POP-UP MODAL (LIQUID GLASS REDESIGN) -->
+
+<!-- DAILY 24H ROULETTE POP-UP -->
+<dialog id="yonixRouletteModal" aria-labelledby="roulTitle">
+  <button class="dlg-close" type="button" onclick="window.closeDialogSmooth ? window.closeDialogSmooth(document.getElementById('yonixRouletteModal')) : document.getElementById('yonixRouletteModal').close()" aria-label="Fermer">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+  </button>
+
+  <div class="roul-head">
+    <div class="roul-badge">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+      <span>Roulette Quotidienne · 24h</span>
+    </div>
+    <h3 class="roul-title" id="roulTitle">Tente ta chance !</h3>
+    <p class="roul-sub">Gagne un code de réduction personnel de <b>1% à 10%</b>. Valable 24h, usage unique et lié à ton compte.</p>
+  </div>
+
+  <div class="roul-wheel-stage">
+    <div class="roul-pointer" aria-hidden="true"></div>
+    <div class="roul-wheel-ring">
+      <svg class="roul-wheel-svg" id="roulWheelSvg" viewBox="0 0 200 200" aria-hidden="true"></svg>
+      <div class="roul-hub">
+        <img class="js-yonix-logo" src="/logos/Yonix.png?v=2" alt="YONIX">
+      </div>
+    </div>
+  </div>
+
+  <button type="button" class="roul-spin-btn" id="roulSpinBtn">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+    <span id="roulSpinBtnText">Lancer la roulette</span>
+  </button>
+
+  <div class="roul-result-box" id="roulResultBox">
+    <div class="roul-result-pct" id="roulResultPct">-5% de réduction</div>
+    <div style="font-size:12.5px;color:var(--ink-secondary)">Code personnel (appliqué automatiquement) :</div>
+    <div class="roul-code-row">
+      <span class="roul-code-val" id="roulCodeVal">yonix-000000</span>
+      <button type="button" class="roul-copy-btn" id="roulCopyBtn">Copier</button>
+    </div>
+    <div class="roul-timer" id="roulTimerText">Expire dans <b>23h 59m 59s</b></div>
+  </div>
+</dialog>
+
 <dialog id="gta6PromoModal" aria-labelledby="gta6PopTitle">
   <button class="dlg-close" data-close aria-label="Fermer">
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
@@ -7416,8 +7653,9 @@ html[data-theme="dark"] .pcard-stock-pill.is-available {
             <span>Sous-total produit(s)</span>
             <b id="cbSubtotalVal" style="color:var(--ink)">25,00 €</b>
           </div>
-          <div id="cbDiscountRow" style="display:none">
-            <b id="cbDiscountVal"></b>
+          <div id="cbDiscountRow" style="display:none;justify-content:space-between;color:var(--green);font-weight:600">
+            <span id="cbDiscountLabel">Réduction Roulette</span>
+            <b id="cbDiscountVal">-0,00 €</b>
           </div>
           <div style="display:flex;justify-content:space-between">
             <span id="cbFeeLabelText">TVA &amp; Frais Stripe CB (2,9% + 0,25€)</span>
@@ -7700,7 +7938,7 @@ const PRODUCTS = [
     cat: 'services',
     name: 'Gemini Pro+ & AI (30 To)',
     sub: 'Formules 18 Mois, 2 Ans & 30 To Google One',
-    badge: 'Offre Flash',
+    badge: 'Populaire',
     accent: 'blue',
     desc: "Abonnement officiel Google Gemini Pro (18 mois ou 2 ans) et formule Gemini AI 30 To activable directement sur ton compte personnel via lien officiel sans carte bancaire requise. Liens neufs vérifiés et garantie complète. Pour recevoir ton produit, crée un ticket sur notre Discord.",
     feat: [
@@ -7710,8 +7948,7 @@ const PRODUCTS = [
       "Garantie durée complète (18 mois ou 2 ans) · Support Discord 24/7"
     ],
     tiers: [
-      { dur: 'Offre Flash 18 Mois', price: '5€', oldPrice: '25€', note: 'Offre Flash Spéciale', best: true },
-      { dur: 'Standard 18 Mois', price: '25€', oldPrice: '380,00€', note: 'Compte privé 18 mois' },
+      { dur: 'Standard 18 Mois', price: '25€', oldPrice: '380,00€', note: 'Compte privé 18 mois', best: true },
       { dur: 'Gemini Pro 2 Ans', price: '35€', oldPrice: '520,00€', note: 'Accès garanti 24 mois' },
       { dur: 'Gemini AI 30 To (18 Mois)', price: '45€', oldPrice: '1 800,00€', note: 'Lien direct compte perso' }
     ],
@@ -8415,7 +8652,8 @@ window.closeDialogSmooth = function closeDialogSmooth(dlg) {
     if (Array.isArray(ord.items) && ord.items.length > 0) {
       let gtaQty = 0;
       let otherSub = 0;
-      const isPromo = typeof window.isPromoYonix10Active === 'function' && window.isPromoYonix10Active();
+      const activePromo = typeof window.getActiveRoulettePromo === 'function' ? window.getActiveRoulettePromo() : null;
+      const isPromo = Boolean(activePromo);
       ord.items.forEach(it => {
         const q = clampQtyVal(it.quantity || 1);
         if (String(it.productId || '') === 'gta-6') {
@@ -8427,7 +8665,7 @@ window.closeDialogSmooth = function closeDialogSmooth(dlg) {
       const gtaTax = gtaQty * 1000;
       let otherFee = 0;
       if (otherSub > 0) {
-        const otherDisc = isPromo ? Math.round(otherSub * 0.10) : 0;
+        const otherDisc = isPromo ? Math.round(otherSub * (activePromo.pct / 100)) : 0;
         otherFee = Math.round(Math.max(50, otherSub - otherDisc) * 0.029) + 25;
       }
       if (gtaQty > 0 && otherSub === 0) {
@@ -8463,8 +8701,9 @@ window.closeDialogSmooth = function closeDialogSmooth(dlg) {
     if (!pendingOrder) return;
     const baseRaw = pendingOrder.basePriceRaw || pendingOrder.priceRaw || '0€';
     const baseCents = parseCentsHelper(baseRaw);
-    const isPromo = typeof window.isPromoYonix10Active === 'function' && window.isPromoYonix10Active();
-    const discountCents = isPromo ? Math.round(baseCents * 0.10) : 0;
+    const activePromo = typeof window.getActiveRoulettePromo === 'function' ? window.getActiveRoulettePromo() : null;
+    const isPromo = Boolean(activePromo);
+    const discountCents = isPromo ? Math.round(baseCents * (activePromo.pct / 100)) : 0;
     const afterDiscCents = Math.max(50, baseCents - discountCents);
     const feeInfo = computeOrderFeeDetails(pendingOrder, afterDiscCents);
     const stripeFeeCents = feeInfo.feeCents;
@@ -8473,23 +8712,24 @@ window.closeDialogSmooth = function closeDialogSmooth(dlg) {
 
     pendingOrder.basePriceRaw = baseRaw;
     pendingOrder.priceRaw = totalFormatted;
-    pendingOrder.promoCode = isPromo ? 'YONIX10' : '';
+    pendingOrder.promoCode = isPromo ? activePromo.code : '';
     pendingOrder.discountCents = discountCents;
     pendingOrder.stripeFeeCents = stripeFeeCents;
     pendingOrder.feeLabel = feeInfo.shortLabel;
 
     const subEl = $('#cbSubtotalVal');
     const discRow = $('#cbDiscountRow');
+    const discLbl = $('#cbDiscountLabel');
     const discVal = $('#cbDiscountVal');
     const feeLbl = $('#cbFeeLabelText');
     const feeEl = $('#cbStripeFeeVal');
     const totEl = $('#cbOrderTotalPrice');
     const payLbl = $('#cbSubmitPayLabel');
     const apayLbl = $('#cbApplePayLabel');
-    const cbIn = $('#cbPromoInput');
 
     if (subEl) subEl.textContent = formatEurHelper(baseCents);
     if (discRow) discRow.style.display = isPromo ? 'flex' : 'none';
+    if (discLbl && isPromo) discLbl.textContent = `Réduction (${activePromo.code} · -${activePromo.pct}%)`;
     if (discVal) discVal.textContent = '-' + formatEurHelper(discountCents);
     if (feeLbl) feeLbl.textContent = feeInfo.label;
     if (feeEl) feeEl.textContent = '+' + formatEurHelper(stripeFeeCents);
@@ -8500,7 +8740,6 @@ window.closeDialogSmooth = function closeDialogSmooth(dlg) {
     if (apayLbl && !$('#cbApplePayBtn')?.disabled) {
       apayLbl.textContent = `Payer avec Apple Pay — ${totalFormatted}`;
     }
-    if (cbIn) cbIn.value = isPromo ? 'YONIX10' : '';
   };
 
   window.openDirectCardCheckout = async function(orderPayload, onSuccessCleanup = null, initialMethod = 'card') {
@@ -8909,8 +9148,8 @@ window.closeDialogSmooth = function closeDialogSmooth(dlg) {
   });
 })();
 
-/* ===== HERO WELCOME VIDEO (LOOP + ZERO SOUND ENFORCED) & OFFRE FLASH GEMINI PRO+ 18 MOIS ===== */
-(function initHeroVideoAndFlashGeminiOffer() {
+/* ===== HERO WELCOME VIDEO (LOOP + ZERO SOUND ENFORCED) ===== */
+(function initHeroVideoAndCs2Offer() {
   const vid = document.getElementById('heroWelcomeVideo');
   if (vid) {
     const enforceSilentLoop = () => {
@@ -8926,44 +9165,6 @@ window.closeDialogSmooth = function closeDialogSmooth(dlg) {
       vid.play().catch(() => {});
     });
     vid.play().catch(() => {});
-  }
-
-  // Flash Gemini Buy & Cart handlers (5€ TTC)
-  const flashBuy = document.getElementById('flashGeminiBuyBtn');
-  if (flashBuy) {
-    flashBuy.addEventListener('click', () => {
-      window.openDirectCardCheckout({
-        productId: 'gemini-pro-18m',
-        tierId: 0,
-        productName: 'Gemini pro+ 18mois',
-        tierName: 'Offre Flash 18 Mois (TVA incluse)',
-        unitPriceRaw: '5,00€',
-        priceRaw: '5,00€',
-        quantity: 1,
-        img: RES_IMGS.gemini || '/logos/gemini.png'
-      });
-    });
-  }
-
-  const flashCart = document.getElementById('flashGeminiCartBtn');
-  if (flashCart) {
-    flashCart.addEventListener('click', () => {
-      if (typeof window.animateBubbleToCart === 'function') {
-        window.animateBubbleToCart(flashCart);
-      }
-      if (typeof addToCart === 'function') {
-        addToCart({
-          name: 'Gemini pro+ 18mois',
-          tier: 'Offre Flash 18 Mois (TVA incluse)',
-          price: '5,00€',
-          img: RES_IMGS.gemini || '/logos/gemini.png',
-          productId: 'gemini-pro-18m',
-          tierId: 0,
-          quantity: 1
-        });
-        toast('Gemini Pro+ 18 Mois (Offre Flash 5€) ajouté au panier ✓');
-      }
-    });
   }
 
   function markFreeCs2ClaimedUI(deliveredKey, sessionId) {
@@ -10999,30 +11200,214 @@ window.toast = toast;
   })();
 })();
 
-/* ===== PROMO CODE ENGINE (PERMANENTLY DEACTIVATED) ===== */
+/* ===== DAILY 24H ROULETTE & USER-BOUND PROMO ENGINE ===== */
 (function() {
-  try {
-    localStorage.removeItem('yonix_promo_code');
-    sessionStorage.removeItem('yonix_manual_promo');
-  } catch (e) {}
+  window.YONIX_ROULETTE_STATE = null;
+
+  window.getActiveRoulettePromo = function() {
+    const st = window.YONIX_ROULETTE_STATE;
+    if (!st || !st.code || st.used || !st.expiresAt || Date.now() >= st.expiresAt) return null;
+    if (st.pct < 1 || st.pct > 10) return null;
+    return { code: st.code, pct: st.pct, expiresAt: st.expiresAt };
+  };
 
   window.isPromoYonix10Active = function() {
-    return false;
+    return Boolean(window.getActiveRoulettePromo());
   };
 
   window.syncAllPromoUI = function() {
-    document.querySelectorAll('.js-promo-manual-input').forEach(inp => { inp.value = ''; });
-    document.querySelectorAll('.js-promo-clear-btn').forEach(btn => { btn.style.display = 'none'; });
-    document.querySelectorAll('.js-promo-status-msg').forEach(msg => { msg.style.display = 'none'; });
     try { if (typeof window.updateModalPriceComparison === 'function') window.updateModalPriceComparison(); } catch (e) {}
     try { if (typeof window.updateJBPriceComparison === 'function') window.updateJBPriceComparison(); } catch (e) {}
     try { if (typeof window._rerenderCartPromo === 'function') window._rerenderCartPromo(); } catch (e) {}
     try { if (typeof window.syncCbModalPricing === 'function') window.syncCbModalPricing(); } catch (e) {}
   };
 
-  window.setPromoYonix10 = function() { window.syncAllPromoUI(); };
-  window.clearManualPromo = function() { window.syncAllPromoUI(); };
-  window.applyPromoFromField = function() {};
+  function getAuthToken() {
+    try {
+      return localStorage.getItem('yonix_token') || sessionStorage.getItem('yonix_token') || '';
+    } catch (e) { return ''; }
+  }
+
+  function renderWheelSvg() {
+    const svg = document.getElementById('roulWheelSvg');
+    if (!svg || svg.dataset.rendered) return;
+    svg.dataset.rendered = '1';
+    const colors = [
+      '#1E293B', '#4E7CFF', '#162038', '#3B66E6', '#1E293B',
+      '#4E7CFF', '#162038', '#3B66E6', '#1E293B', '#2563EB'
+    ];
+    let out = '';
+    const cx = 100, cy = 100, r = 98;
+    for (let i = 0; i < 10; i++) {
+      const a0 = (i * 36 - 90 - 18) * Math.PI / 180;
+      const a1 = ((i + 1) * 36 - 90 - 18) * Math.PI / 180;
+      const x0 = cx + r * Math.cos(a0);
+      const y0 = cy + r * Math.sin(a0);
+      const x1 = cx + r * Math.cos(a1);
+      const y1 = cy + r * Math.sin(a1);
+      out += `<path d="M${cx},${cy} L${x0.toFixed(2)},${y0.toFixed(2)} A${r},${r} 0 0,1 ${x1.toFixed(2)},${y1.toFixed(2)} Z" fill="${colors[i]}" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>`;
+      const midA = (i * 36 - 90) * Math.PI / 180;
+      const tx = cx + 68 * Math.cos(midA);
+      const ty = cy + 68 * Math.sin(midA);
+      const rot = i * 36;
+      out += `<text x="${tx.toFixed(2)}" y="${ty.toFixed(2)}" fill="#FFFFFF" font-size="11.5" font-weight="800" font-family="Inter,sans-serif" text-anchor="middle" dominant-baseline="central" transform="rotate(${rot},${tx.toFixed(2)},${ty.toFixed(2)})">-${i + 1}%</text>`;
+    }
+    svg.innerHTML = out;
+  }
+
+  let timerInterval = null;
+  function formatRemaining(ms) {
+    const sec = Math.max(0, Math.floor(ms / 1000));
+    const h = Math.floor(sec / 3600);
+    const m = Math.floor((sec % 3600) / 60);
+    const s = sec % 60;
+    return String(h).padStart(2, '0') + 'h ' + String(m).padStart(2, '0') + 'm ' + String(s).padStart(2, '0') + 's';
+  }
+
+  function updateRouletteUI(st) {
+    window.YONIX_ROULETTE_STATE = st;
+    window.syncAllPromoUI();
+
+    const navBtn = document.getElementById('navRouletteBtn');
+    const navLbl = document.getElementById('navRouletteLabel');
+    const spinBtn = document.getElementById('roulSpinBtn');
+    const spinTxt = document.getElementById('roulSpinBtnText');
+    const resBox = document.getElementById('roulResultBox');
+    const resPct = document.getElementById('roulResultPct');
+    const codeVal = document.getElementById('roulCodeVal');
+    const timerEl = document.getElementById('roulTimerText');
+
+    if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+
+    if (st && !st.canSpin && st.code && st.expiresAt && Date.now() < st.expiresAt) {
+      if (spinBtn) spinBtn.style.display = 'none';
+      if (resBox) resBox.style.display = 'block';
+      if (resPct) resPct.textContent = st.used ? `Code utilisé (-${st.pct}%)` : `-${st.pct}% gagné !`;
+      if (codeVal) codeVal.textContent = st.code;
+      if (navBtn && navLbl) {
+        navBtn.classList.toggle('is-won', !st.used);
+        navLbl.textContent = st.used ? 'Roulette 24h' : `-${st.pct}% actif`;
+      }
+      const tick = () => {
+        const rem = st.expiresAt - Date.now();
+        if (rem <= 0) {
+          clearInterval(timerInterval);
+          fetchRouletteState(false);
+          return;
+        }
+        if (timerEl) {
+          timerEl.innerHTML = st.used
+            ? `Prochaine roulette dans <b>${formatRemaining(rem)}</b>`
+            : `Valable encore <b>${formatRemaining(rem)}</b> (usage unique)`;
+        }
+      };
+      tick();
+      timerInterval = setInterval(tick, 1000);
+    } else {
+      if (spinBtn) { spinBtn.style.display = 'inline-flex'; spinBtn.disabled = false; }
+      if (spinTxt) spinTxt.textContent = 'Lancer la roulette';
+      if (resBox) resBox.style.display = 'none';
+      if (navBtn && navLbl) {
+        navBtn.classList.remove('is-won');
+        navLbl.textContent = 'Roulette 24h';
+      }
+    }
+  }
+
+  async function fetchRouletteState(autoPopupIfReady) {
+    const tok = getAuthToken();
+    try {
+      const r = await fetch('/api/roulette', {
+        credentials: 'same-origin',
+        headers: tok ? { 'x-yonix-token': tok } : {}
+      });
+      if (!r.ok) return;
+      const data = await r.json();
+      if (!data || !data.ok) return;
+      updateRouletteUI(data);
+      if (autoPopupIfReady && data.canSpin) {
+        const tryOpen = () => {
+          const anyOpen = document.querySelector('dialog[open]') || document.getElementById('authOverlay')?.classList.contains('open');
+          if (anyOpen) {
+            setTimeout(tryOpen, 1200);
+            return;
+          }
+          window.openYonixRoulette();
+        };
+        setTimeout(tryOpen, 900);
+      }
+    } catch (e) {}
+  }
+
+  window.refreshYonixRoulette = fetchRouletteState;
+
+  window.openYonixRoulette = function() {
+    renderWheelSvg();
+    const modal = document.getElementById('yonixRouletteModal');
+    if (!modal) return;
+    modal.classList.remove('is-closing');
+    if (!modal.open) modal.showModal();
+  };
+
+  let spinning = false;
+  let currentRot = 0;
+  document.getElementById('roulSpinBtn')?.addEventListener('click', async function() {
+    if (spinning) return;
+    const btn = this;
+    const txt = document.getElementById('roulSpinBtnText');
+    const tok = getAuthToken();
+    spinning = true;
+    btn.disabled = true;
+    if (txt) txt.textContent = 'Tirage en cours…';
+    try {
+      const r = await fetch('/api/roulette', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: {
+          'Content-Type': 'application/json',
+          ...(tok ? { 'x-yonix-token': tok } : {})
+        },
+        body: JSON.stringify({ action: 'spin' })
+      });
+      const data = await r.json();
+      if (!r.ok || !data.ok) {
+        if (window.toast) window.toast(data.error || 'Impossible de lancer la roulette.');
+        if (data && data.code) updateRouletteUI(data);
+        spinning = false;
+        btn.disabled = false;
+        if (txt) txt.textContent = 'Lancer la roulette';
+        return;
+      }
+      const idx = Math.max(0, Math.min(9, (data.pct || 1) - 1));
+      const targetAngle = 360 - (idx * 36);
+      const spins = 5 * 360;
+      currentRot = currentRot - (currentRot % 360) + spins + targetAngle;
+      const svg = document.getElementById('roulWheelSvg');
+      if (svg) svg.style.transform = `rotate(${currentRot}deg)`;
+      setTimeout(() => {
+        spinning = false;
+        updateRouletteUI(data);
+        if (window.toast) window.toast(`Bravo ! Code ${data.code} (-${data.pct}%) activé ✓`);
+      }, 4300);
+    } catch (e) {
+      spinning = false;
+      btn.disabled = false;
+      if (txt) txt.textContent = 'Lancer la roulette';
+      if (window.toast) window.toast('Erreur réseau. Réessaie.');
+    }
+  });
+
+  document.getElementById('roulCopyBtn')?.addEventListener('click', function() {
+    const code = document.getElementById('roulCodeVal')?.textContent || '';
+    if (!code) return;
+    navigator.clipboard?.writeText(code).catch(() => {});
+    this.textContent = 'Copié ✓';
+    setTimeout(() => { this.textContent = 'Copier'; }, 1600);
+    if (window.toast) window.toast(`Code ${code} copié et appliqué à tes achats ✓`);
+  });
+
+  renderWheelSvg();
+  fetchRouletteState(true);
 })();
 
 
@@ -11059,8 +11444,9 @@ window.toast = toast;
   function computeCartBreakdown() {
     const sub = subtotalCents();
     if (!sub) return { sub: 0, disc: 0, fee: 0, total: 0, feeLabel: 'TVA & Frais Stripe CB' };
-    const isPromo = typeof window.isPromoYonix10Active === 'function' && window.isPromoYonix10Active();
-    const disc = isPromo ? Math.round(sub * 0.10) : 0;
+    const activePromo = typeof window.getActiveRoulettePromo === 'function' ? window.getActiveRoulettePromo() : null;
+    const isPromo = Boolean(activePromo);
+    const disc = isPromo ? Math.round(sub * (activePromo.pct / 100)) : 0;
     const afterDisc = Math.max(50, sub - disc);
     const feeInfo = typeof window.computeYonixFeeDetails === 'function'
       ? window.computeYonixFeeDetails({ items: cart }, afterDisc)
@@ -11135,6 +11521,9 @@ window.toast = toast;
     if (feeLblEl) feeLblEl.textContent = bk.feeLabel || 'TVA & Frais Stripe CB';
     if (subEl) subEl.textContent = formatPrice(bk.sub);
     if (discRow) discRow.style.display = bk.disc > 0 ? 'flex' : 'none';
+    const activePromoCart = typeof window.getActiveRoulettePromo === 'function' ? window.getActiveRoulettePromo() : null;
+    const cartDiscLbl = document.getElementById('cartDiscountLabel');
+    if (cartDiscLbl && activePromoCart) cartDiscLbl.textContent = `Réduction (${activePromoCart.code} · -${activePromoCart.pct}%)`;
     if (discVal) discVal.textContent = '-' + formatPrice(bk.disc);
     if (feeEl) feeEl.textContent = '+' + formatPrice(bk.fee);
     if (total) total.textContent = formatPrice(bk.total);
@@ -11552,11 +11941,16 @@ window.toggleTheme = function() {
   const params = new URLSearchParams(location.search);
   const hash = (location.hash || '').replace(/^#/, '');
   const skipAuto = params.get('review') === '1' || params.get('cancelled') === '1' || ['panier', 'connexion', 'inscription'].includes(hash);
-  if (!skipAuto && !window.__gta6PopupShown) {
+  let alreadySeenGta6 = false;
+  try {
+    alreadySeenGta6 = localStorage.getItem('yonix_gta6_seen_v1') === '1';
+  } catch (e) {}
+  if (!skipAuto && !alreadySeenGta6 && !window.__gta6PopupShown) {
     window.__gta6PopupShown = true;
     setTimeout(() => {
       const anyOpen = document.querySelector('dialog[open]') || document.getElementById('authOverlay')?.classList.contains('open');
       if (!anyOpen && !gtaModal.open) {
+        try { localStorage.setItem('yonix_gta6_seen_v1', '1'); } catch (e) {}
         gtaModal.classList.remove('is-closing');
         gtaModal.showModal();
       }

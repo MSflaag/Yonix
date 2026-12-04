@@ -6,6 +6,7 @@ import Stripe from 'stripe';
 import crypto from 'crypto';
 import { buildOrderMessage, sendOwnerDM } from './notify.js';
 import { getAuthenticatedEmail, validateVerifiedEmail, findUserAccount } from './auth/send-link.js';
+import { validateUserRouletteCode, markUserRouletteCodeUsed } from './roulette.js';
 
 const stripeKey = (process.env.STRIPE_SECRET_KEY || '').trim();
 const isRealStripeKey =
@@ -184,7 +185,17 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: 'Montant invalide.' });
   }
 
-  const cleanPromo = String(promoCode || '').toUpperCase().trim() === 'YONIX10' ? 'YONIX10' : '';
+  const rawPromo = String(promoCode || '').trim().toLowerCase();
+  let cleanPromo = '';
+  let validPromoPct = 0;
+  if (rawPromo) {
+    const promoCheck = await validateUserRouletteCode(authEmail, rawPromo);
+    if (!promoCheck.valid) {
+      return res.status(400).json({ error: promoCheck.error || 'Code promo invalide ou expiré.' });
+    }
+    cleanPromo = promoCheck.code;
+    validPromoPct = promoCheck.pct;
+  }
   const clampQty = (q) => Math.min(10, Math.max(1, parseInt(q, 10) || 1));
   const finalQty = clampQty(quantity);
   const siteUrl = getSiteUrl(req);
@@ -197,7 +208,7 @@ export default async function handler(req, res) {
     tierName: String(tierName).slice(0, 500),
     priceRaw: String(priceRaw).slice(0, 100),
     ...(basePriceRaw ? { basePriceRaw: String(basePriceRaw).slice(0, 100) } : {}),
-    ...(cleanPromo ? { promoCode: cleanPromo, discountCents: String(reqDiscountCents || 0) } : {}),
+    ...(cleanPromo ? { promoCode: cleanPromo, promoPct: String(validPromoPct), discountCents: String(reqDiscountCents || 0) } : {}),
     ...(reqStripeFeeCents ? { stripeFeeCents: String(reqStripeFeeCents) } : {}),
     quantity: String(finalQty).slice(0, 10),
     deliveryStatus: downloadFile ? 'delivered' : 'pending',
@@ -264,6 +275,7 @@ export default async function handler(req, res) {
       },
     };
     localOrders.set(sessionId, orderRecord);
+    if (cleanPromo) await markUserRouletteCodeUsed(authEmail);
 
     // Notification Discord Propriétaire
     try {
@@ -432,6 +444,7 @@ export default async function handler(req, res) {
             },
           };
           localOrders.set(sessionId, sessionObj);
+          if (cleanPromo) await markUserRouletteCodeUsed(authEmail);
           const profKey = authEmail.toLowerCase().trim();
           const profMem = localProfiles.get(profKey) || {};
           const userOrders = Array.isArray(profMem.orders) ? profMem.orders : [];
@@ -594,6 +607,8 @@ export default async function handler(req, res) {
         }
       }
 
+      if (cleanPromo) await markUserRouletteCodeUsed(authEmail);
+
       return res.status(200).json({
         ok: true,
         requiresStripeCheckout: true,
@@ -646,6 +661,7 @@ export default async function handler(req, res) {
   };
 
   localOrders.set(sessionId, sessionObj);
+  if (cleanPromo) await markUserRouletteCodeUsed(authEmail);
 
   const profKey = authEmail.toLowerCase().trim();
   const profMem = localProfiles.get(profKey) || {};

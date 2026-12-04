@@ -4,7 +4,7 @@
 
 import Stripe from 'stripe';
 import crypto from 'crypto';
-import { buildOrderMessage, sendOwnerDM } from './notify.js';
+import { buildOrderMessage, sendOwnerDM } from '../lib/notify.js';
 import { getAuthenticatedEmail, validateVerifiedEmail, findUserAccount } from './auth/send-link.js';
 import { validateUserRouletteCode, markUserRouletteCodeUsed } from './roulette.js';
 

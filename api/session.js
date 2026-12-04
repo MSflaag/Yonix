@@ -3,7 +3,7 @@
 // Used by success.html to verify payment and get product icon, download, and order info
 
 import Stripe from 'stripe';
-import { buildOrderMessage, sendOwnerDM } from './notify.js';
+import { buildOrderMessage, sendOwnerDM } from '../lib/notify.js';
 import { resolveProductLogoPath } from './account/orders.js';
 
 const stripeKey = (process.env.STRIPE_SECRET_KEY || '').trim();

@@ -5,7 +5,7 @@
 import Stripe from 'stripe';
 import crypto from 'crypto';
 import { findUserAccount, saveUserAccount, hashPassword, getAuthenticatedEmail } from '../auth/send-link.js';
-import { sendOwnerDM } from '../notify.js';
+import { sendOwnerDM } from '../../lib/notify.js';
 
 const AUTH_SECRET = process.env.AUTH_SECRET || 'changeme-32-chars-secret-key-here';
 const ADMIN_SECRET = process.env.ADMIN_PASSWORD || process.env.ADMIN_SECRET || 'yonix-admin-2026';

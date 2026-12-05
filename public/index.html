@@ -4495,23 +4495,11 @@ html:not([data-theme="dark"]) .dlg-apple-pay {
   will-change: transform, background, border-color;
 }
 
-.cb-method-tabs.has-wallet {
-  grid-template-columns: repeat(3, 1fr);
-}
-.cb-method-tabs.has-wallet .cb-method-glider {
-  width: calc(33.333% - 3px);
-}
 .cb-method-tabs.is-apay .cb-method-glider {
   transform: translate3d(100%, 0, 0) scaleX(1) scaleY(1);
   border-color: #635BFF;
   background: linear-gradient(135deg, #0F172A 0%, #1E1B4B 100%);
   box-shadow: 0 4px 14px rgba(99, 91, 255, 0.34);
-}
-.cb-method-tabs.is-wallet .cb-method-glider {
-  transform: translate3d(200%, 0, 0) scaleX(1) scaleY(1);
-  border-color: #F59E0B;
-  background: rgba(245, 158, 11, 0.16);
-  box-shadow: 0 4px 14px rgba(245, 158, 11, 0.28);
 }
 
 @keyframes cbLiquidRight {
@@ -7106,306 +7094,36 @@ html[data-theme="light"] .cube-tile {
     gap: 20px;
   }
 }
-
-/* ===== HERO ALIGNMENT & LIGHT MODE FIXES ===== */
-.hero-lusive-left {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
-}
-.hero-miaouss-badge {
-  margin: 0 0 16px !important;
-}
 .hero.hero-miaouss {
-  padding: 40px 0 34px;
+  min-height: calc(100dvh - 68px) !important;
+  display: flex !important;
+  align-items: center !important;
+  padding: 48px 0 44px !important;
 }
 .hero-lusive-grid {
-  margin-bottom: 36px;
+  margin-bottom: 44px !important;
 }
 .hero-mascot-right {
-  right: -66px;
-  bottom: -24px;
-  width: 136px;
+  right: -112px !important;
+  bottom: -18px !important;
+  width: 136px !important;
 }
-html[data-theme="light"] .cube-tile img {
-  background: #0F172A;
-  padding: 5px;
-  border-radius: 10px;
+@media (max-width: 1120px) {
+  .hero-mascot-right {
+    right: -28px !important;
+    bottom: -24px !important;
+    width: 112px !important;
+  }
 }
-html[data-theme="light"] .pcard-img {
-  background: radial-gradient(circle at 50% 55%, rgba(78, 124, 255, 0.20), transparent 72%), #0F172A !important;
-  border: 1px solid rgba(15, 23, 42, 0.10);
+html[data-theme="dark"] .rv-filter-btn.active {
+  color: #0F172A !important;
 }
-html[data-theme="light"] .hero-showcase-cube {
-  border-color: rgba(78, 124, 255, 0.32);
-}
-
-/* Section Meowth Mascots */
-.sec-with-mascot {
-  position: relative;
-  overflow: hidden;
-}
-.sec-mascot {
-  position: absolute;
-  width: 150px;
-  height: auto;
-  pointer-events: none;
-  opacity: 0.28;
-  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.3));
-  z-index: 0;
-  transition: transform 0.4s ease;
-}
-.sec-mascot-right {
-  right: 16px;
-  top: 28px;
-  transform: rotate(-8deg);
-}
-.sec-mascot-left {
-  left: 16px;
-  top: 32px;
-  transform: rotate(6deg);
-}
-.cta-mascot-pop {
-  position: absolute;
-  right: 26px;
-  bottom: -10px;
-  width: 118px;
-  height: auto;
-  pointer-events: none;
-  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.35));
-  animation: mascotFloat 4s ease-in-out infinite;
-}
-@media (max-width: 960px) {
-  .sec-mascot, .cta-mascot-pop { display: none; }
-}
-
-/* Reviews Board held proudly by Meowth */
-.rv-meowth-board-wrap {
-  position: relative;
-  margin-top: 18px;
-}
-.rv-meowth-holder {
-  display: flex;
-  align-items: flex-end;
+.float-music-icon-btn {
+  width: 40px;
+  height: 40px;
+  padding: 0 !important;
   justify-content: center;
-  gap: 12px;
-  margin-bottom: -18px;
-  position: relative;
-  z-index: 3;
-  pointer-events: none;
-}
-.rv-meowth-holder-img {
-  width: 128px;
-  height: auto;
-  filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.35)) drop-shadow(0 0 16px rgba(251, 191, 36, 0.3));
-}
-.rv-meowth-bubble {
-  padding: 7px 14px;
-  border-radius: 999px;
-  background: var(--glass-bg);
-  backdrop-filter: var(--glass-blur);
-  border: 1px solid rgba(245, 158, 11, 0.45);
-  color: var(--ink);
-  font-size: 12.5px;
-  font-weight: 800;
-  margin-bottom: 42px;
-  box-shadow: var(--shadow-sm);
-}
-.rv-meowth-board {
-  position: relative;
-  z-index: 2;
-  padding: 22px 18px;
-  border-radius: 22px;
-  background: var(--glass-bg);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  border: 1.5px solid var(--blue-border);
-  box-shadow: var(--glass-shadow), var(--glass-inset);
-}
-
-/* Roulette center pin (no logo) */
-.roul-hub-pin {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: #FFFFFF;
-  border: 3px solid var(--blue);
-  box-shadow: 0 2px 10px rgba(78, 124, 255, 0.7);
-  z-index: 4;
-  pointer-events: none;
-}
-
-/* Category Shake Animation */
-@keyframes catShake {
-  0%, 100% { transform: translateX(0); }
-  20% { transform: translateX(-5px) rotate(-1deg); }
-  40% { transform: translateX(5px) rotate(1deg); }
-  60% { transform: translateX(-3px); }
-  80% { transform: translateX(3px); }
-}
-.flt.is-shaking,
-.rv-filter-btn.is-shaking {
-  animation: catShake 0.36s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
-}
-
-/* Search Sweep Animation */
-.search-wrap {
-  position: relative;
-  overflow: hidden;
-}
-.search-wrap.is-sweeping::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: -45%;
-  width: 45%;
-  background: linear-gradient(90deg, transparent, rgba(78, 124, 255, 0.35), rgba(255, 255, 255, 0.45), transparent);
-  transform: skewX(-18deg);
-  animation: searchSweepAnim 0.68s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  pointer-events: none;
-}
-@keyframes searchSweepAnim {
-  to { left: 120%; }
-}
-
-/* Floating Bottom-Left Bar (Coupon Roulette + Music Player) */
-.floating-bottom-left {
-  position: fixed;
-  left: 18px;
-  bottom: 18px;
-  z-index: 950;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-.float-glass-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 9px 14px;
-  border-radius: 999px;
-  background: var(--glass-bg);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  border: var(--glass-border);
-  box-shadow: var(--glass-shadow), var(--glass-inset);
-  color: var(--ink);
-  font-size: 12.5px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-.float-glass-pill:hover {
-  transform: translateY(-2px);
-  border-color: var(--blue-border);
-}
-.float-glass-pill svg { color: var(--blue); }
-.float-glass-pill.is-won {
-  border-color: rgba(34, 197, 94, 0.55);
-  background: rgba(22, 163, 74, 0.18);
-}
-.float-glass-pill.is-won svg { color: var(--green); }
-.float-glass-pill.is-playing svg { color: var(--green); }
-
-/* 5-Step Onboarding Tour Modal (#yonixTourModal) */
-#yonixTourModal {
-  width: min(460px, calc(100vw - 28px));
-  border: var(--glass-border);
-  border-radius: 24px;
-  background: var(--glass-bg);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  color: var(--ink);
-  box-shadow: var(--glass-shadow), var(--glass-inset);
-  padding: 26px 24px 22px;
-  margin: auto;
-  text-align: center;
-}
-#yonixTourModal::backdrop {
-  background: var(--glass-backdrop);
-  backdrop-filter: var(--glass-backdrop-blur);
-  -webkit-backdrop-filter: var(--glass-backdrop-blur);
-}
-.tour-mascot {
-  width: 96px;
-  height: 96px;
-  object-fit: contain;
-  margin: 0 auto 10px;
-  filter: drop-shadow(0 10px 20px rgba(245, 158, 11, 0.3));
-}
-.tour-step-pill {
-  display: inline-block;
-  padding: 4px 11px;
-  border-radius: 999px;
-  background: var(--blue-soft);
-  border: 1px solid var(--blue-border);
-  color: var(--blue);
-  font-size: 11px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  margin-bottom: 10px;
-}
-.tour-title {
-  font-size: 20px;
-  font-weight: 800;
-  color: var(--ink);
-  margin: 0 0 8px;
-}
-.tour-desc {
-  font-size: 13.5px;
-  color: var(--ink-secondary);
-  line-height: 1.55;
-  margin: 0 0 18px;
-}
-.tour-dots {
-  display: flex;
-  justify-content: center;
-  gap: 6px;
-  margin-bottom: 18px;
-}
-.tour-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 999px;
-  background: var(--border);
-  transition: all 0.25s ease;
-}
-.tour-dot.active {
-  width: 22px;
-  background: var(--blue);
-}
-.tour-actions {
-  display: grid;
-  grid-template-columns: 0.7fr 1.3fr;
-  gap: 10px;
-}
-.tour-skip-btn {
-  padding: 11px 14px;
-  border-radius: 12px;
-  background: var(--glass-bg-subtle);
-  border: var(--glass-border-subtle);
-  color: var(--ink-secondary);
-  font-weight: 700;
-  font-size: 13.5px;
-  cursor: pointer;
-}
-.tour-next-btn {
-  padding: 11px 16px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, #4E7CFF, #3B66E8);
-  color: #FFFFFF;
-  font-weight: 700;
-  font-size: 14px;
-  cursor: pointer;
-  box-shadow: 0 6px 18px rgba(78, 124, 255, 0.35);
+  border-radius: 50% !important;
 }
 </style>
 </head>
@@ -7438,11 +7156,6 @@ html[data-theme="light"] .hero-showcase-cube {
       </div>
     </div>
 
-    <div class="promo-manual-box" style="display:flex;gap:6px;margin-bottom:10px">
-      <input type="text" id="cartPromoInput" class="js-promo-manual-input" placeholder="Code promo (ex: yonix-123456)" style="flex:1;padding:8px 11px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--ink);font-size:12.5px;outline:none">
-      <button type="button" id="cartPromoApplyBtn" onclick="window.applyManualRoulettePromo('cartPromoInput')" style="padding:8px 13px;border-radius:10px;background:var(--blue);color:#fff;font-size:12px;font-weight:700;cursor:pointer">Appliquer</button>
-      <button type="button" id="cartPromoClearBtn" class="js-promo-clear-btn" onclick="window.clearManualRoulettePromo()" style="display:none;padding:8px 10px;border-radius:10px;background:var(--red-soft);color:var(--red);font-size:12px;font-weight:700;cursor:pointer">✕</button>
-    </div>
     <div class="cart-total-row" style="border-top:1px solid var(--border);padding-top:10px">
       <span class="cart-total-label">Total TTC</span>
       <span class="cart-total-val" id="cartTotal">0,00 €</span>
@@ -7540,8 +7253,12 @@ html[data-theme="light"] .hero-showcase-cube {
         </div>
       </div>
 
-      <a href="/profile" class="nav-wallet-pill" id="navWalletPill" style="display:none;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.32);color:var(--ink);font-size:12.5px;font-weight:700;text-decoration:none;transition:all 0.2s ease;">
-        <img src="/logos/miaouss/miaouss-coins.png" alt="Crédits Miaouss" style="width:20px;height:20px;object-fit:contain;">
+      <button type="button" class="nav-roulette-pill" id="navRouletteBtn" onclick="window.openYonixRoulette && window.openYonixRoulette()" title="Roulette quotidienne 24h (1% à 10%)">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2v10l7 4"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/></svg>
+        <span id="navRouletteLabel">Roulette 24h</span>
+      </button>
+      <a href="/profile" class="nav-wallet-pill" id="navWalletPill" style="display:none;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:rgba(78,124,255,0.12);border:1px solid rgba(78,124,255,0.25);color:var(--ink);font-size:12.5px;font-weight:700;text-decoration:none;transition:all 0.2s ease;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12V8H6a2 2 0 0 1-2-2c0-1.1.9-2 2-2h12v4"/><path d="M4 6v12c0 1.1.9 2 2 2h14v-4"/><path d="M18 12a2 2 0 0 0-2 2c0 1.1.9 2 2 2h4v-4h-4z"/></svg>
         <span>Crédits : <b id="navWalletValue" style="color:var(--blue)">0,00 €</b></span>
       </a>
       <button class="nav-login" id="navLoginBtn" onclick="openAuth()" aria-label="Se connecter">
@@ -7584,7 +7301,7 @@ html[data-theme="light"] .hero-showcase-cube {
       <!-- Left Column: Headline, Subtext, 2 CTAs -->
       <div class="hero-lusive-left rv">
         <div class="hero-eyebrow hero-miaouss-badge">
-          <i></i>
+          <img src="/logos/miaouss/miaouss-4.png" alt="Miaouss" class="hero-badge-icon">
           <span id="heroBadgeText">Services Officiels · En Stock</span>
         </div>
 
@@ -7619,7 +7336,7 @@ html[data-theme="light"] .hero-showcase-cube {
               <span>GTA 6 PS5</span>
             </a>
             <a href="#boutique" class="cube-tile">
-              <img src="/logos/gemini.png" alt="Gemini Pro+">
+              <img class="js-gemini-logo" src="/logos/Yonix.png?v=2" alt="Gemini Pro+">
               <span>Gemini Pro+</span>
             </a>
             <a href="#boutique" class="cube-tile">
@@ -7643,7 +7360,7 @@ html[data-theme="light"] .hero-showcase-cube {
               <span>Disney+</span>
             </a>
             <a href="#boutique" class="cube-tile">
-              <img src="/logos/chatgpt.png" alt="ChatGPT">
+              <img class="js-chatgpt-logo" src="/logos/Yonix.png?v=2" alt="ChatGPT">
               <span>ChatGPT</span>
             </a>
             <a href="#boutique" class="cube-tile">
@@ -7684,8 +7401,7 @@ html[data-theme="light"] .hero-showcase-cube {
 </section>
 
 <!-- CATALOGUE COMPLET / BOUTIQUE -->
-<section class="sec bg-white sec-with-mascot" id="boutique">
-  <img src="/logos/miaouss/miaouss-jump.png" alt="" class="sec-mascot sec-mascot-right" aria-hidden="true">
+<section class="sec bg-white" id="boutique">
   <div class="wrap">
     <div class="sec-head rv">
       <div class="sec-label">Boutique</div>
@@ -7693,13 +7409,10 @@ html[data-theme="light"] .hero-showcase-cube {
       <p>Abonnements et logiciels premium activés instantanément.</p>
     </div>
 
-    <div class="filter-bar rv" id="filterBar" role="group" aria-label="Filtres catégorie">
+    <div class="filter-bar rv" id="filterBar" role="group" aria-label="Filtres catégorie" style="display:none">
       <div class="flt-glider" id="filterBarGlider" aria-hidden="true"></div>
       <button class="flt active" data-cat="all">Tous les services</button>
-      <button class="flt" data-cat="ia">IA &amp; Logiciels</button>
-      <button class="flt" data-cat="streaming">Streaming</button>
-      <button class="flt" data-cat="gaming">Gaming</button>
-      <button class="flt" data-cat="lifestyle">Réseaux &amp; Sport</button>
+      <button class="flt" data-cat="services">Services Premium</button>
     </div>
 
     <!-- SEARCH BAR BELOW BUNDLE OFFER -->
@@ -7720,8 +7433,7 @@ html[data-theme="light"] .hero-showcase-cube {
 </section>
 
 <!-- GUARANTEES -->
-<section class="sec sec-with-mascot" id="garanties">
-  <img src="/logos/miaouss/miaouss-arms.png" alt="" class="sec-mascot sec-mascot-left" aria-hidden="true">
+<section class="sec" id="garanties">
   <div class="wrap">
     <div class="sec-head rv">
       <div class="sec-label">Garanties</div>
@@ -7807,6 +7519,21 @@ html[data-theme="light"] .hero-showcase-cube {
         </div>
       </div>
 
+      <!-- 3. Publish Review CTA Block -->
+      <div class="rv-cta-block">
+        <div>
+          <div class="rv-cta-badge">
+            <span class="rv-cta-badge-dot"></span>
+            Publication en direct
+          </div>
+          <div class="rv-cta-title" style="margin-top:6px">Tu as commandé chez nous ?</div>
+          <div class="rv-cta-desc" style="margin-top:4px">Partage ton retour d'expérience et joins une capture d'écran de ta commande activée.</div>
+        </div>
+        <button type="button" class="rv-publish-btn" onclick="window.openLiveReviewModal()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          Publier un avis en direct
+        </button>
+      </div>
     </div>
 
     <!-- Filter & Search Toolbar with Liquid Glider -->
@@ -7830,16 +7557,30 @@ html[data-theme="light"] .hero-showcase-cube {
       </div>
     </div>
 
-    <!-- Tableau des Avis tenu fièrement par Miaouss -->
-    <div class="rv-meowth-board-wrap">
-      <div class="rv-meowth-holder" aria-hidden="true">
-        <img src="/logos/miaouss/miaouss-hold.png" alt="Miaouss fier de nos avis" class="rv-meowth-holder-img">
-        <span class="rv-meowth-bubble">Miaouss approuvé · 4.9/5 !</span>
+    <!-- Mobile View & Swipe Controller (only visible on <= 680px) -->
+    <div class="rv-mobile-ctrl rv-only-mobile" id="rvMobileCtrl">
+      <div class="rv-mobile-view-toggle">
+        <button type="button" class="rv-view-btn active" id="rvViewBtnSwipe" onclick="window.setReviewMobileView('swipe')">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><polyline points="8 12 12 8 16 12"/></svg>
+          Carrousel
+        </button>
+        <button type="button" class="rv-view-btn" id="rvViewBtnList" onclick="window.setReviewMobileView('list')">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          Liste
+        </button>
       </div>
-      <div class="rv-meowth-board">
-        <div class="rv-grid" id="rvGrid"></div>
+
+      <div class="rv-mobile-swipe-indicator" id="rvMobileIndicator">
+        <span id="rvSwipeCount">1 / 6</span>
+        <div class="rv-swipe-arrows">
+          <button type="button" class="rv-swipe-arrow-btn" aria-label="Avis précédent" onclick="window.scrollReviewMobile(-1)">‹</button>
+          <button type="button" class="rv-swipe-arrow-btn" aria-label="Avis suivant" onclick="window.scrollReviewMobile(1)">›</button>
+        </div>
       </div>
     </div>
+
+    <!-- Interactive Filtered Reviews Bento Grid -->
+    <div class="rv-grid" id="rvGrid"></div>
 
     <!-- Show More / Less Button -->
     <div class="rv-more-wrap" id="rvMoreWrap" style="display:none">
@@ -7849,6 +7590,19 @@ html[data-theme="light"] .hero-showcase-cube {
       </button>
     </div>
 
+    <!-- Live Marquee Stream Header -->
+    <div class="rv-marquee-header rv-hide-mobile">
+      <span class="rv-marquee-label">
+        <span style="width:7px;height:7px;border-radius:50%;background:#10b981;display:inline-block"></span>
+        Flux continu des avis vérifiés
+      </span>
+      <span style="font-size:12px;color:var(--gray-light);font-weight:600">Survole une carte pour mettre en pause</span>
+    </div>
+  </div>
+
+  <!-- Continuous Marquee Ticker -->
+  <div class="reviews-marquee-wrap rv-hide-mobile">
+    <div class="reviews-marquee reviews-row1" id="rrow1"></div>
   </div>
 </section>
 
@@ -8012,8 +7766,7 @@ html[data-theme="light"] .hero-showcase-cube {
 <!-- CTA SECTION -->
 <section class="sec bg-white">
   <div class="wrap">
-    <div class="cta-band rv" style="position:relative;overflow:visible">
-      <img src="/logos/miaouss/miaouss-bow.png" alt="" class="cta-mascot-pop" aria-hidden="true">
+    <div class="cta-band rv">
       <h2>Besoin d'aide ?</h2>
       <p>Rejoins notre communauté Discord pour toute question, support 24/7 et actualités en direct.</p>
       <div class="cta-btns">
@@ -8069,7 +7822,9 @@ html[data-theme="light"] .hero-showcase-cube {
     <div class="roul-pointer" aria-hidden="true"></div>
     <div class="roul-wheel-ring">
       <svg class="roul-wheel-svg" id="roulWheelSvg" viewBox="0 0 200 200" aria-hidden="true"></svg>
-      <div class="roul-hub-pin" aria-hidden="true"></div>
+      <div class="roul-hub">
+        <img class="js-yonix-logo" src="/logos/Yonix.png?v=2" alt="YONIX">
+      </div>
     </div>
   </div>
 
@@ -8080,7 +7835,7 @@ html[data-theme="light"] .hero-showcase-cube {
 
   <div class="roul-result-box" id="roulResultBox">
     <div class="roul-result-pct" id="roulResultPct">-5% de réduction</div>
-    <div style="font-size:12.5px;color:var(--ink-secondary)">Copie ton code et colle-le au panier/paiement pour l'activer :</div>
+    <div style="font-size:12.5px;color:var(--ink-secondary)">Code personnel (appliqué automatiquement) :</div>
     <div class="roul-code-row">
       <span class="roul-code-val" id="roulCodeVal">yonix-000000</span>
       <button type="button" class="roul-copy-btn" id="roulCopyBtn">Copier</button>
@@ -8259,11 +8014,6 @@ html[data-theme="light"] .hero-showcase-cube {
           <div style="display:flex;justify-content:space-between">
             <span>Sous-total produit(s)</span>
             <b id="cbSubtotalVal" style="color:var(--ink)">25,00 €</b>
-          </div>
-          <div class="promo-manual-box" style="display:flex;gap:6px;margin:4px 0 6px">
-            <input type="text" id="cbPromoInput" class="js-promo-manual-input" placeholder="Code promo (ex: yonix-123456)" style="flex:1;padding:7px 10px;border-radius:9px;border:1px solid var(--border);background:var(--bg);color:var(--ink);font-size:12px;outline:none">
-            <button type="button" id="cbPromoApplyBtn" onclick="window.applyManualRoulettePromo('cbPromoInput')" style="padding:7px 12px;border-radius:9px;background:var(--blue);color:#fff;font-size:11.5px;font-weight:700;cursor:pointer">Appliquer</button>
-            <button type="button" id="cbPromoClearBtn" class="js-promo-clear-btn" onclick="window.clearManualRoulettePromo()" style="display:none;padding:7px 9px;border-radius:9px;background:var(--red-soft);color:var(--red);font-size:11.5px;font-weight:700;cursor:pointer">✕</button>
           </div>
           <div id="cbDiscountRow" style="display:none;justify-content:space-between;color:var(--green);font-weight:600">
             <span id="cbDiscountLabel">Réduction Roulette</span>
@@ -8517,6 +8267,8 @@ const SPOOFER_SVG = `<svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3
 RES_IMGS.Yonix = '/logos/Yonix.png?v=2';
 RES_IMGS.gta6 = '/logos/gta6.png';
 $$('.js-yonix-logo').forEach(el => { el.src = RES_IMGS.Yonix; });
+$$('.js-gemini-logo').forEach(el => { if (RES_IMGS.gemini) el.src = RES_IMGS.gemini; });
+$$('.js-chatgpt-logo').forEach(el => { if (RES_IMGS.chatgpt) el.src = RES_IMGS.chatgpt; });
 $$('.js-cs2-logo').forEach(el => { el.src = RES_IMGS.csgo; });
 $$('.js-cheat-preview').forEach(el => { el.src = RES_IMGS.cheat_preview; });
 const fav = $('#dynamicFavicon');
@@ -8988,10 +8740,7 @@ window.closeDialogSmooth = function closeDialogSmooth(dlg) {
     const cbBtn = $('#cbSubmitPayBtn');
     const apayBtn = $('#cbApplePayBtn');
 
-    if (tabsWrap) {
-      tabsWrap.classList.toggle('is-apay', activePayMethod === 'apple_pay');
-      tabsWrap.classList.toggle('is-wallet', activePayMethod === 'wallet');
-    }
+    if (tabsWrap) tabsWrap.classList.toggle('is-apay', activePayMethod === 'apple_pay');
     if (glider && prevMethod && prevMethod !== activePayMethod) {
       glider.classList.remove('liquid-to-apay', 'liquid-to-card');
       void glider.offsetWidth;
@@ -9035,25 +8784,14 @@ window.closeDialogSmooth = function closeDialogSmooth(dlg) {
   window.switchCbPayMethod = switchCbPayMethod;
   window.updateCbWalletTabUI = function(balance) {
     const b = Number(balance) || 0;
-    window.CURRENT_USER_WALLET = b;
-    const tabsWrap = document.getElementById('cbMethodTabs');
     const tab = document.getElementById('cbTabWallet');
     const balSpan = document.getElementById('cbTabWalletBalance');
     const availSpan = document.getElementById('cbWalletAvail');
-    const warn = document.getElementById('cbWalletSuffWarning');
-    const payBtn = document.getElementById('cbWalletPayBtn');
     if (balSpan) balSpan.textContent = b.toFixed(2) + '€';
     if (availSpan) availSpan.textContent = b.toFixed(2).replace('.', ',') + ' €';
-    if (tabsWrap) tabsWrap.classList.add('has-wallet');
     if (tab) {
-      tab.style.display = 'inline-flex';
+      tab.style.display = b > 0 ? 'inline-flex' : 'none';
       tab.onclick = () => switchCbPayMethod('wallet');
-    }
-    if (pendingOrder) {
-      const neededCents = parseCentsHelper(pendingOrder.priceRaw || '0€');
-      const ok = b * 100 >= neededCents;
-      if (warn) warn.style.display = ok ? 'none' : 'block';
-      if (payBtn) payBtn.disabled = !ok;
     }
   };
 
@@ -9065,13 +8803,12 @@ window.closeDialogSmooth = function closeDialogSmooth(dlg) {
     if (lbl) lbl.textContent = 'Débit des crédits…';
 
     try {
-      const tok = localStorage.getItem('yonix_token') || sessionStorage.getItem('yonix_token') || '';
       const res = await fetch('/api/checkout', {
         method: 'POST',
         credentials: 'same-origin',
         headers: {
           'Content-Type': 'application/json',
-          'x-yonix-token': tok
+          'x-yonix-token': localStorage.getItem('yonix_token') || ''
         },
         body: JSON.stringify({
           ...pendingOrder,
@@ -9366,14 +9103,6 @@ window.closeDialogSmooth = function closeDialogSmooth(dlg) {
     }
     if (apayLbl && !$('#cbApplePayBtn')?.disabled) {
       apayLbl.textContent = `Payer avec Apple Pay — ${totalFormatted}`;
-    }
-    if (typeof window.updateCbWalletTabUI === 'function' && typeof window.CURRENT_USER_WALLET !== 'undefined') {
-      const b = Number(window.CURRENT_USER_WALLET) || 0;
-      const warn = document.getElementById('cbWalletSuffWarning');
-      const payBtn = document.getElementById('cbWalletPayBtn');
-      const ok = b * 100 >= totalCents;
-      if (warn) warn.style.display = ok ? 'none' : 'block';
-      if (payBtn) payBtn.disabled = !ok;
     }
   };
 
@@ -10223,34 +9952,22 @@ function syncFilterGlider(animate = true) {
   }
 }
 
-function getProductSubcat(id) {
-  const s = String(id || '').toLowerCase();
-  if (/gta|nitro|spoofer|valorant|cs2/.test(s)) return 'gaming';
-  if (/gemini|photoshop|chatgpt|claude|grok|deepseek|canva/.test(s)) return 'ia';
-  if (/spotify|netflix|crunchyroll|disney/.test(s)) return 'streaming';
-  return 'lifestyle';
-}
-
 $('.filter-bar').addEventListener('click', e => {
   const btn = e.target.closest('.flt');
   if (!btn) return;
-  btn.classList.remove('is-shaking');
-  void btn.offsetWidth;
-  btn.classList.add('is-shaking');
   filterCat(btn.dataset.cat);
 });
 
 function filterCat(cat) {
-  $('.flt').forEach(b => b.classList.toggle('active', b.dataset.cat === cat));
+  $$('.flt').forEach(b => b.classList.toggle('active', b.dataset.cat === cat));
   const activeBtn = document.querySelector(`.flt[data-cat="${cat}"]`);
   if (activeBtn && typeof activeBtn.scrollIntoView === 'function') {
     try { activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); } catch (e) {}
   }
   syncFilterGlider(true);
   let visIdx = 0;
-  $('.pcard').forEach(c => {
-    const subcat = getProductSubcat(c.dataset.id);
-    const show = cat === 'all' || c.dataset.cat === cat || subcat === cat;
+  $$('.pcard').forEach(c => {
+    const show = cat === 'all' || c.dataset.cat === cat;
     c.hidden = !show;
     if (show && typeof c.animate === 'function') {
       const delay = Math.min(visIdx * 22, 220);
@@ -10278,40 +9995,15 @@ window.addEventListener('load', () => syncFilterGlider(false));
 
 window.applySearch = function applySearch(scroll = true) {
   const q = $('#searchInput').value.toLowerCase().trim();
-  const wrap = document.querySelector('.search-wrap');
-  if (scroll && wrap) {
-    wrap.classList.remove('is-sweeping');
-    void wrap.offsetWidth;
-    wrap.classList.add('is-sweeping');
-  }
-  $('.flt').forEach(b => b.classList.toggle('active', b.dataset.cat === 'all'));
+  $$('.flt').forEach(b => b.classList.toggle('active', b.dataset.cat === 'all'));
   syncFilterGlider(true);
   const ALL = [...PRODUCTS, ...JAILBREAKS];
-  let visIdx = 0;
-  $('.pcard').forEach(c => {
-    let match = true;
-    if (q) {
-      const p = ALL.find(x => x.id === c.dataset.id);
-      if (p) {
-        const haystack = [p.name, p.sub, p.cat, p.desc || '', p.badge || '', ...(p.feat || []), ...(p.tiers || []).map(t => t.dur)].join(' ').toLowerCase();
-        match = haystack.includes(q);
-      }
-    }
-    c.hidden = !match;
-    if (match && scroll && typeof c.animate === 'function') {
-      const delay = Math.min(visIdx * 28, 240);
-      visIdx++;
-      c.animate([
-        { opacity: 0.15, transform: 'translate3d(-24px, 0, 0) scale(0.97)' },
-        { opacity: 1, transform: 'translate3d(3px, 0, 0) scale(1.01)', offset: 0.72 },
-        { opacity: 1, transform: 'translate3d(0, 0, 0) scale(1)' }
-      ], {
-        duration: 460,
-        delay,
-        easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
-        fill: 'backwards'
-      });
-    }
+  $$('.pcard').forEach(c => {
+    if (!q) { c.hidden = false; return; }
+    const p = ALL.find(x => x.id === c.dataset.id);
+    if (!p) { c.hidden = false; return; }
+    const haystack = [p.name, p.sub, p.cat, p.desc || '', p.badge || '', ...(p.feat || []), ...(p.tiers || []).map(t => t.dur)].join(' ').toLowerCase();
+    c.hidden = !haystack.includes(q);
   });
   if (scroll) $('#pgrid').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 };
@@ -11200,8 +10892,25 @@ window.toggleShowAllReviews = function() {
 let currentLiveStars = 5;
 let currentLiveProofData = '';
 
+function isTestReviewItem(r) {
+  if (!r) return true;
+  const n = String(r.name || '').trim().toLowerCase();
+  const m = String(r.msg || '').trim().toLowerCase();
+  return (
+    n === 'prooftest' ||
+    n === 'shiki qa' ||
+    /^aw test\d*$/.test(n) ||
+    n === 'anon overwrite' ||
+    m.includes('proof image storage test') ||
+    m.includes('api deep wave review test') ||
+    m.includes('email-to-customer mapping check') ||
+    m.includes('customer-id stability check') ||
+    m.includes('anonymous write into an authenticated')
+  );
+}
+
 function renderAllReviewsWithLive(liveList) {
-  const cleanLive = Array.isArray(liveList) ? liveList.map(item => ({
+  const cleanLive = Array.isArray(liveList) ? liveList.filter(item => !isTestReviewItem(item)).map(item => ({
     ...item,
     isLive: true,
     av: item.av || (item.name || 'CL').slice(0, 2).toUpperCase(),
@@ -11875,56 +11584,12 @@ window.toast = toast;
 /* ===== DAILY 24H ROULETTE & USER-BOUND PROMO ENGINE ===== */
 (function() {
   window.YONIX_ROULETTE_STATE = null;
-  window.YONIX_APPLIED_PROMO_CODE = '';
 
   window.getActiveRoulettePromo = function() {
     const st = window.YONIX_ROULETTE_STATE;
     if (!st || !st.code || st.used || !st.expiresAt || Date.now() >= st.expiresAt) return null;
-    if (!window.YONIX_APPLIED_PROMO_CODE) return null;
-    if (String(window.YONIX_APPLIED_PROMO_CODE).trim().toLowerCase() !== String(st.code).trim().toLowerCase()) return null;
     if (st.pct < 1 || st.pct > 10) return null;
     return { code: st.code, pct: st.pct, expiresAt: st.expiresAt };
-  };
-
-  window.applyManualRoulettePromo = async function(inputId) {
-    const inp = document.getElementById(inputId);
-    const code = String(inp?.value || '').trim().toLowerCase();
-    if (!code) {
-      if (window.toast) window.toast('Entre ton code promo (ex: yonix-123456).');
-      return;
-    }
-    const tok = getAuthToken();
-    try {
-      const r = await fetch('/api/roulette', {
-        method: 'POST',
-        credentials: 'same-origin',
-        headers: {
-          'Content-Type': 'application/json',
-          ...(tok ? { 'x-yonix-token': tok } : {})
-        },
-        body: JSON.stringify({ action: 'validate', code })
-      });
-      const data = await r.json();
-      if (!r.ok || !data.valid) {
-        if (window.toast) window.toast(data.error || 'Code promo invalide, expiré ou lié à un autre compte.');
-        return;
-      }
-      window.YONIX_APPLIED_PROMO_CODE = data.code;
-      document.querySelectorAll('.js-promo-manual-input').forEach(el => { el.value = data.code; });
-      document.querySelectorAll('.js-promo-clear-btn').forEach(btn => { btn.style.display = 'inline-flex'; });
-      window.syncAllPromoUI();
-      if (window.toast) window.toast(`Code ${data.code} (-${data.pct}%) appliqué ✓`);
-    } catch (e) {
-      if (window.toast) window.toast('Erreur lors de la vérification du code.');
-    }
-  };
-
-  window.clearManualRoulettePromo = function() {
-    window.YONIX_APPLIED_PROMO_CODE = '';
-    document.querySelectorAll('.js-promo-manual-input').forEach(el => { el.value = ''; });
-    document.querySelectorAll('.js-promo-clear-btn').forEach(btn => { btn.style.display = 'none'; });
-    window.syncAllPromoUI();
-    if (window.toast) window.toast('Code promo retiré.');
   };
 
   window.isPromoYonix10Active = function() {
@@ -11984,8 +11649,8 @@ window.toast = toast;
     window.YONIX_ROULETTE_STATE = st;
     window.syncAllPromoUI();
 
-    const navBtn = document.getElementById('floatingRoulettePill');
-    const navLbl = document.getElementById('floatingRouletteLabel');
+    const navBtn = document.getElementById('navRouletteBtn');
+    const navLbl = document.getElementById('navRouletteLabel');
     const spinBtn = document.getElementById('roulSpinBtn');
     const spinTxt = document.getElementById('roulSpinBtnText');
     const resBox = document.getElementById('roulResultBox');
@@ -12057,12 +11722,24 @@ window.toast = toast;
 
   window.refreshYonixRoulette = fetchRouletteState;
 
+  const roulModalEl = document.getElementById('yonixRouletteModal');
+  if (roulModalEl) {
+    roulModalEl.addEventListener('close', () => {
+      document.documentElement.style.overflow = '';
+      document.body.style.overflow = '';
+    });
+  }
+
   window.openYonixRoulette = function() {
     renderWheelSvg();
     const modal = document.getElementById('yonixRouletteModal');
     if (!modal) return;
     modal.classList.remove('is-closing');
-    if (!modal.open) modal.showModal();
+    if (!modal.open) {
+      document.documentElement.style.overflow = 'hidden';
+      document.body.style.overflow = 'hidden';
+      modal.showModal();
+    }
   };
 
   let spinning = false;
@@ -12675,17 +12352,16 @@ window.toggleTheme = function() {
 })();
 </script>
 
-
-<!-- FLOATING BOTTOM-LEFT BAR: COUPON ROULETTE + MUSIC -->
+<!-- FLOATING BOTTOM-LEFT BAR: COUPON ROULETTE + MUSIC (ICON ONLY) -->
 <div class="floating-bottom-left">
   <button type="button" class="float-glass-pill" id="floatingRoulettePill" onclick="window.openYonixRoulette && window.openYonixRoulette()" title="Coupon Roulette 24h">
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2v10l7 4"/></svg>
     <span id="floatingRouletteLabel">Roulette 24h</span>
   </button>
 
-  <button type="button" class="float-glass-pill" id="floatingMusicBtn" onclick="window.toggleYonixMusic && window.toggleYonixMusic()" title="Musique d'ambiance">
-    <svg id="musicIconPlay" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
-    <span id="floatingMusicLabel">Musique</span>
+  <button type="button" class="float-glass-pill float-music-icon-btn" id="floatingMusicBtn" onclick="window.toggleYonixMusic && window.toggleYonixMusic()" aria-label="Lecture / Pause musique" title="Lecture / Pause musique">
+    <svg id="musicIconPlay" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="7 4 20 12 7 20 7 4"/></svg>
+    <svg id="musicIconPause" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="display:none" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
   </button>
 </div>
 <audio id="yonixBgAudio" loop preload="none"><source src="/logos/music.mp3" type="audio/mpeg"></audio>
@@ -12751,8 +12427,15 @@ window.toggleTheme = function() {
 
   function finishTour() {
     try { localStorage.setItem('yonix_tour_done_v1', '1'); } catch (e) {}
+    document.documentElement.style.overflow = '';
+    document.body.style.overflow = '';
     modal.close();
   }
+
+  modal.addEventListener('close', () => {
+    document.documentElement.style.overflow = '';
+    document.body.style.overflow = '';
+  });
 
   document.getElementById('tourSkipBtn')?.addEventListener('click', finishTour);
   document.getElementById('tourNextBtn')?.addEventListener('click', () => {
@@ -12767,7 +12450,11 @@ window.toggleTheme = function() {
   window.openYonixTour = function() {
     idx = 0;
     renderStep();
-    if (!modal.open) modal.showModal();
+    if (!modal.open) {
+      document.documentElement.style.overflow = 'hidden';
+      document.body.style.overflow = 'hidden';
+      modal.showModal();
+    }
   };
 
   try {
@@ -12776,6 +12463,8 @@ window.toggleTheme = function() {
         const anyOpen = document.querySelector('dialog[open]');
         if (!anyOpen && !modal.open) {
           renderStep();
+          document.documentElement.style.overflow = 'hidden';
+          document.body.style.overflow = 'hidden';
           modal.showModal();
         }
       }, 350);
@@ -12783,11 +12472,12 @@ window.toggleTheme = function() {
   } catch (e) {}
 })();
 
-// Ambient Music Controller (MP3 if present, soft Web Audio lo-fi chime fallback)
+// Ambient Music Controller (Play / Pause SVG Icon Only)
 (function initYonixMusic() {
   const audio = document.getElementById('yonixBgAudio');
   const btn = document.getElementById('floatingMusicBtn');
-  const lbl = document.getElementById('floatingMusicLabel');
+  const iconPlay = document.getElementById('musicIconPlay');
+  const iconPause = document.getElementById('musicIconPause');
   let playing = false;
   let audioCtx = null;
   let synthTimer = null;
@@ -12830,11 +12520,13 @@ window.toggleTheme = function() {
       if (audio) audio.pause();
       stopSoftChime();
       btn?.classList.remove('is-playing');
-      if (lbl) lbl.textContent = 'Musique';
+      if (iconPlay) iconPlay.style.display = 'block';
+      if (iconPause) iconPause.style.display = 'none';
     } else {
       playing = true;
       btn?.classList.add('is-playing');
-      if (lbl) lbl.textContent = 'En lecture ♪';
+      if (iconPlay) iconPlay.style.display = 'none';
+      if (iconPause) iconPause.style.display = 'block';
       try {
         if (audio) {
           audio.volume = 0.25;
@@ -12848,16 +12540,8 @@ window.toggleTheme = function() {
     }
   };
 })();
-
-// Shake on review filter clicks too
-document.querySelectorAll('.rv-filter-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    btn.classList.remove('is-shaking');
-    void btn.offsetWidth;
-    btn.classList.add('is-shaking');
-  });
-});
 </script>
+
 </body>
 </html>
 

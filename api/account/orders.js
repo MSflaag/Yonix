@@ -482,6 +482,21 @@ async function loadGlobalReviews() {
   const bySig = new Map();
   const addUnique = (r) => {
     if (!r || !r.msg) return;
+    const rawName = String(r.name || '').trim().toLowerCase();
+    const rawMsg = String(r.msg || '').trim().toLowerCase();
+    if (
+      rawName === 'prooftest' ||
+      rawName === 'shiki qa' ||
+      /^aw test\d*$/.test(rawName) ||
+      rawName === 'anon overwrite' ||
+      rawMsg.includes('proof image storage test') ||
+      rawMsg.includes('api deep wave review test') ||
+      rawMsg.includes('email-to-customer mapping check') ||
+      rawMsg.includes('customer-id stability check') ||
+      rawMsg.includes('anonymous write into an authenticated')
+    ) {
+      return;
+    }
     const normImg = r.proofImage || r.proofImg || '';
     const normProdImg = r.productImage || r.productImg || resolveProductLogoPath(r.serviceId || r.product, '');
     const sig = `${String(r.name || '').trim().toLowerCase()}|${String(r.msg || '').trim().toLowerCase()}`;

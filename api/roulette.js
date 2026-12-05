@@ -202,7 +202,19 @@ export default async function handler(req, res) {
       });
     }
 
-    const pct = crypto.randomInt(1, 11); // 1% à 10%
+    // Weighted random: 1%-5% = 85%, 6%-10% = 15% (progressively rarer)
+    const roll = crypto.randomInt(0, 1000);
+    let pct = 1;
+    if (roll < 220) pct = 1;        // 22.0%
+    else if (roll < 420) pct = 2;   // 20.0%
+    else if (roll < 600) pct = 3;   // 18.0%
+    else if (roll < 750) pct = 4;   // 15.0%
+    else if (roll < 850) pct = 5;   // 10.0%
+    else if (roll < 910) pct = 6;   //  6.0%
+    else if (roll < 950) pct = 7;   //  4.0%
+    else if (roll < 975) pct = 8;   //  2.5%
+    else if (roll < 990) pct = 9;   //  1.5%
+    else pct = 10;                  //  1.0%
     const randomNum = crypto.randomInt(100000, 999999);
     const newCode = `yonix-${randomNum}`;
     const expiresAt = Date.now() + TWENTY_FOUR_HOURS_MS;

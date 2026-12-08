@@ -39,7 +39,7 @@ function sendStripeMaintenanceResponse(res) {
   return res.status(503).json({
     error: 'Paiement temporairement indisponible (vérification Stripe en cours).',
     isStripeVerification: true,
-    discordUrl: 'https://discord.gg/5TEMCbpZXM',
+    discordUrl: 'https://discord.gg/hWxTCnyVka',
     discordMessage: 'Ouvre un ticket sur notre serveur Discord pour régler immédiatement par PayPal, Crypto, Virement ou Carte.',
   });
 }

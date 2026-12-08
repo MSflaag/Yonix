@@ -7125,6 +7125,122 @@ html[data-theme="dark"] .rv-filter-btn.active {
   justify-content: center;
   border-radius: 50% !important;
 }
+.floating-bottom-left {
+  position: fixed !important;
+  left: 18px !important;
+  bottom: 18px !important;
+  z-index: 9999 !important;
+  display: flex !important;
+  align-items: center;
+  gap: 8px;
+}
+.float-glass-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: var(--glass-border);
+  box-shadow: var(--glass-shadow), var(--glass-inset);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.float-glass-pill:hover {
+  transform: translateY(-2px);
+  border-color: var(--blue-border);
+}
+.float-glass-pill svg { color: var(--blue); }
+.float-glass-pill.is-won {
+  border-color: rgba(34, 197, 94, 0.55);
+  background: rgba(22, 163, 74, 0.18);
+}
+.float-glass-pill.is-won svg { color: var(--green); }
+.float-glass-pill.is-playing svg { color: var(--green); }
+
+.rv-meowth-board-wrap {
+  position: relative;
+  margin-top: 12px;
+}
+.rv-meowth-holder {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: -18px;
+  position: relative;
+  z-index: 3;
+  pointer-events: none;
+}
+.rv-meowth-holder-img {
+  width: 128px;
+  height: auto;
+  filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.35)) drop-shadow(0 0 16px rgba(251, 191, 36, 0.3));
+}
+.rv-meowth-bubble {
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 800;
+  margin-bottom: 42px;
+  box-shadow: var(--shadow-sm);
+}
+
+#yonixTourModal {
+  width: min(460px, calc(100vw - 28px));
+  border: var(--glass-border);
+  border-radius: 24px;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  color: var(--ink);
+  box-shadow: var(--glass-shadow), var(--glass-inset);
+  padding: 26px 24px 22px;
+  margin: auto;
+  text-align: center;
+}
+#yonixTourModal::backdrop {
+  background: var(--glass-backdrop);
+  backdrop-filter: var(--glass-backdrop-blur);
+  -webkit-backdrop-filter: var(--glass-backdrop-blur);
+}
+.tour-mascot {
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+  margin: 0 auto 10px;
+  filter: drop-shadow(0 10px 20px rgba(245, 158, 11, 0.3));
+}
+.tour-step-pill {
+  display: inline-block;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--blue-soft);
+  border: 1px solid var(--blue-border);
+  color: var(--blue);
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 10px;
+}
+.tour-title { font-size: 20px; font-weight: 800; color: var(--ink); margin: 0 0 8px; }
+.tour-desc { font-size: 13.5px; color: var(--ink-secondary); line-height: 1.55; margin: 0 0 18px; }
+.tour-dots { display: flex; justify-content: center; gap: 6px; margin-bottom: 18px; }
+.tour-dot { width: 8px; height: 8px; border-radius: 999px; background: var(--border); transition: all 0.25s ease; }
+.tour-dot.active { width: 22px; background: var(--blue); }
+.tour-actions { display: grid; grid-template-columns: 0.7fr 1.3fr; gap: 10px; }
+.tour-skip-btn { padding: 11px 14px; border-radius: 12px; background: var(--glass-bg-subtle); border: var(--glass-border-subtle); color: var(--ink-secondary); font-weight: 700; font-size: 13.5px; cursor: pointer; }
+.tour-next-btn { padding: 11px 16px; border-radius: 12px; background: linear-gradient(135deg, #4E7CFF, #3B66E8); color: #FFFFFF; font-weight: 700; font-size: 14px; cursor: pointer; box-shadow: 0 6px 18px rgba(78, 124, 255, 0.35); }
 </style>
 </head>
 <body>
@@ -7456,8 +7572,13 @@ html[data-theme="dark"] .rv-filter-btn.active {
       <p>Retours authentiques publiés par notre communauté après commande.</p>
     </div>
 
-    <!-- Rating Summary Dashboard (Bento 3-column) -->
-    <div class="rv-dashboard rv">
+    <!-- Tableau des Avis tenu fièrement par Miaouss (sans carrousel ni cadrillage) -->
+    <div class="rv-meowth-board-wrap">
+      <div class="rv-meowth-holder" aria-hidden="true">
+        <img src="/logos/miaouss/miaouss-hold.png" alt="Miaouss fier de nos avis" class="rv-meowth-holder-img">
+        <span class="rv-meowth-bubble">Miaouss approuvé · 4.9/5 !</span>
+      </div>
+      <div class="rv-dashboard rv" style="grid-template-columns: 0.85fr 1.15fr; position:relative; z-index:2; margin-bottom:0;">
       <!-- 1. Score Block -->
       <div class="rv-score-block">
         <div class="rv-score-num"><span id="rvAvgScoreVal">4.9</span><small>/ 5</small></div>
@@ -7518,91 +7639,8 @@ html[data-theme="dark"] .rv-filter-btn.active {
           </span>
         </div>
       </div>
-
-      <!-- 3. Publish Review CTA Block -->
-      <div class="rv-cta-block">
-        <div>
-          <div class="rv-cta-badge">
-            <span class="rv-cta-badge-dot"></span>
-            Publication en direct
-          </div>
-          <div class="rv-cta-title" style="margin-top:6px">Tu as commandé chez nous ?</div>
-          <div class="rv-cta-desc" style="margin-top:4px">Partage ton retour d'expérience et joins une capture d'écran de ta commande activée.</div>
-        </div>
-        <button type="button" class="rv-publish-btn" onclick="window.openLiveReviewModal()">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          Publier un avis en direct
-        </button>
-      </div>
     </div>
-
-    <!-- Filter & Search Toolbar with Liquid Glider -->
-    <div class="rv-toolbar rv">
-      <div class="rv-filter-bar" id="rvFilterBar" role="tablist" aria-label="Filtrer les avis">
-        <div class="rv-filter-glider" id="rvFilterGlider" aria-hidden="true"></div>
-        <button type="button" class="rv-filter-btn active" data-rvcat="all" onclick="window.filterReviewsByCat('all', this)">
-          Tous les avis <span class="rv-filter-count" id="rvCountAll">24</span>
-        </button>
-        <button type="button" class="rv-filter-btn" data-rvcat="proof" onclick="window.filterReviewsByCat('proof', this)">
-          📸 Avec preuve <span class="rv-filter-count" id="rvCountProof">18</span>
-        </button>
-        <button type="button" class="rv-filter-btn" data-rvcat="services" onclick="window.filterReviewsByCat('services', this)">
-          Services Premium <span class="rv-filter-count" id="rvCountServices">16</span>
-        </button>
-      </div>
-
-      <div class="rv-search-wrap">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input type="search" id="rvSearchInput" class="rv-search-input" placeholder="Rechercher un produit, pseudo, avis..." oninput="window.onReviewSearchInput(this.value)">
-      </div>
     </div>
-
-    <!-- Mobile View & Swipe Controller (only visible on <= 680px) -->
-    <div class="rv-mobile-ctrl rv-only-mobile" id="rvMobileCtrl">
-      <div class="rv-mobile-view-toggle">
-        <button type="button" class="rv-view-btn active" id="rvViewBtnSwipe" onclick="window.setReviewMobileView('swipe')">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><polyline points="8 12 12 8 16 12"/></svg>
-          Carrousel
-        </button>
-        <button type="button" class="rv-view-btn" id="rvViewBtnList" onclick="window.setReviewMobileView('list')">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
-          Liste
-        </button>
-      </div>
-
-      <div class="rv-mobile-swipe-indicator" id="rvMobileIndicator">
-        <span id="rvSwipeCount">1 / 6</span>
-        <div class="rv-swipe-arrows">
-          <button type="button" class="rv-swipe-arrow-btn" aria-label="Avis précédent" onclick="window.scrollReviewMobile(-1)">‹</button>
-          <button type="button" class="rv-swipe-arrow-btn" aria-label="Avis suivant" onclick="window.scrollReviewMobile(1)">›</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Interactive Filtered Reviews Bento Grid -->
-    <div class="rv-grid" id="rvGrid"></div>
-
-    <!-- Show More / Less Button -->
-    <div class="rv-more-wrap" id="rvMoreWrap" style="display:none">
-      <button type="button" class="rv-more-btn" id="rvMoreBtn" onclick="window.toggleShowAllReviews()">
-        <span id="rvMoreBtnText">Afficher tous les avis</span>
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-      </button>
-    </div>
-
-    <!-- Live Marquee Stream Header -->
-    <div class="rv-marquee-header rv-hide-mobile">
-      <span class="rv-marquee-label">
-        <span style="width:7px;height:7px;border-radius:50%;background:#10b981;display:inline-block"></span>
-        Flux continu des avis vérifiés
-      </span>
-      <span style="font-size:12px;color:var(--gray-light);font-weight:600">Survole une carte pour mettre en pause</span>
-    </div>
-  </div>
-
-  <!-- Continuous Marquee Ticker -->
-  <div class="reviews-marquee-wrap rv-hide-mobile">
-    <div class="reviews-marquee reviews-row1" id="rrow1"></div>
   </div>
 </section>
 
@@ -11649,8 +11687,8 @@ window.toast = toast;
     window.YONIX_ROULETTE_STATE = st;
     window.syncAllPromoUI();
 
-    const navBtn = document.getElementById('navRouletteBtn');
-    const navLbl = document.getElementById('navRouletteLabel');
+    const navBtn = document.getElementById('floatingRoulettePill');
+    const navLbl = document.getElementById('floatingRouletteLabel');
     const spinBtn = document.getElementById('roulSpinBtn');
     const spinTxt = document.getElementById('roulSpinBtnText');
     const resBox = document.getElementById('roulResultBox');

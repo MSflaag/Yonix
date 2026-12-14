@@ -7704,10 +7704,6 @@ html[data-theme="light"] .cube-tile img {
         </div>
       </div>
 
-      <button type="button" class="nav-roulette-pill" id="navRouletteBtn" onclick="window.openYonixRoulette && window.openYonixRoulette()" title="Roulette quotidienne 24h (1% à 10%)">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2v10l7 4"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/></svg>
-        <span id="navRouletteLabel">Roulette 24h</span>
-      </button>
       <a href="/profile" class="nav-wallet-pill" id="navWalletPill" style="display:none;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:rgba(78,124,255,0.12);border:1px solid rgba(78,124,255,0.25);color:var(--ink);font-size:12.5px;font-weight:700;text-decoration:none;transition:all 0.2s ease;">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12V8H6a2 2 0 0 1-2-2c0-1.1.9-2 2-2h12v4"/><path d="M4 6v12c0 1.1.9 2 2 2h14v-4"/><path d="M18 12a2 2 0 0 0-2 2c0 1.1.9 2 2 2h4v-4h-4z"/></svg>
         <span>Crédits : <b id="navWalletValue" style="color:var(--blue)">0,00 €</b></span>
@@ -12971,75 +12967,8 @@ window.toggleTheme = function() {
   } catch (e) {}
 })();
 
-// Ambient Music Controller (Play / Pause SVG Icon Only)
-(function initYonixMusic() {
-  const audio = document.getElementById('yonixBgAudio');
-  const btn = document.getElementById('floatingMusicBtn');
-  const iconPlay = document.getElementById('musicIconPlay');
-  const iconPause = document.getElementById('musicIconPause');
-  let playing = false;
-  let audioCtx = null;
-  let synthTimer = null;
-
-  function startSoftChime() {
-    if (!audioCtx) {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return;
-      audioCtx = new AC();
-    }
-    if (audioCtx.state === 'suspended') audioCtx.resume();
-    const notes = [261.63, 329.63, 392.00, 493.88, 392.00, 329.63];
-    let step = 0;
-    const playNote = () => {
-      if (!playing || !audioCtx) return;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = 'sine';
-      osc.frequency.value = notes[step % notes.length];
-      step++;
-      gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.035, audioCtx.currentTime + 0.08);
-      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.4);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + 1.45);
-    };
-    playNote();
-    synthTimer = setInterval(playNote, 900);
-  }
-
-  function stopSoftChime() {
-    if (synthTimer) { clearInterval(synthTimer); synthTimer = null; }
-  }
-
-  window.toggleYonixMusic = async function() {
-    if (playing) {
-      playing = false;
-      if (audio) audio.pause();
-      stopSoftChime();
-      btn?.classList.remove('is-playing');
-      if (iconPlay) iconPlay.style.display = 'block';
-      if (iconPause) iconPause.style.display = 'none';
-    } else {
-      playing = true;
-      btn?.classList.add('is-playing');
-      if (iconPlay) iconPlay.style.display = 'none';
-      if (iconPause) iconPause.style.display = 'block';
-      try {
-        if (audio) {
-          audio.volume = 0.25;
-          await audio.play();
-        } else {
-          startSoftChime();
-        }
-      } catch (e) {
-        startSoftChime();
-      }
-    }
-  };
-})();
 </script>
+<script src="/yonix-music.js"></script>
 
 </body>
 </html>

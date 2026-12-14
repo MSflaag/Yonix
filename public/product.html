@@ -193,15 +193,29 @@ body.yonix-page-leaving {
 .price-main { font-size: 30px; font-weight: 800; letter-spacing: -0.02em; }
 .stock-tag { font-size: 13px; font-weight: 700; color: var(--green); }
 
-.tiers-wrap { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.tiers-wrap {
+  position: relative; display: flex; flex-wrap: nowrap; gap: 4px;
+  padding: 4px; border-radius: 16px; margin-bottom: 16px;
+  background: var(--glass-bg); backdrop-filter: var(--glass-blur);
+  border: var(--glass-border); box-shadow: var(--glass-shadow);
+  isolation: isolate; overflow: hidden;
+}
+.tiers-glider {
+  position: absolute; top: 4px; bottom: 4px; left: 0;
+  border-radius: 12px;
+  background: var(--blue-soft); border: 1.5px solid var(--blue);
+  box-shadow: 0 3px 12px rgba(78, 124, 255, 0.22);
+  z-index: 0; pointer-events: none;
+  transition: transform 0.44s cubic-bezier(0.22, 1, 0.36, 1), width 0.44s cubic-bezier(0.22, 1, 0.36, 1);
+}
 .tier-pill {
-  flex: 1 1 auto; min-width: 110px; padding: 9px 12px; border-radius: 14px;
-  background: var(--glass-bg-2); border: var(--glass-border-sub);
-  text-align: left; transition: all 0.18s ease;
+  position: relative; z-index: 1;
+  flex: 1 1 0; min-width: 0; padding: 9px 10px; border-radius: 12px;
+  background: transparent; border: none;
+  text-align: center; color: var(--ink-sec);
+  transition: color 0.2s ease;
 }
-.tier-pill.active {
-  border-color: var(--blue); background: rgba(78, 124, 255, 0.20); box-shadow: 0 0 0 1px var(--blue);
-}
+.tier-pill.active { color: var(--ink); }
 .tier-pill-dur { display: block; font-size: 12px; font-weight: 700; }
 .tier-pill-price { display: block; font-size: 13px; font-weight: 800; color: var(--blue); margin-top: 2px; }
 
@@ -505,18 +519,31 @@ body.yonix-page-leaving {
   if (prod.id === 'basic-fit') document.getElementById('bfBox').style.display = 'flex';
 
   const tiersWrap = document.getElementById('tiersWrap');
+  function moveTierGlider(btn) {
+    const glider = document.getElementById('tiersGlider');
+    if (!glider || !btn) return;
+    glider.style.width = btn.offsetWidth + 'px';
+    glider.style.transform = `translate3d(${btn.offsetLeft}px, 0, 0)`;
+  }
   if (prod.tiers.length > 1) {
     tiersWrap.style.display = 'flex';
-    tiersWrap.innerHTML = prod.tiers.map((t, i) => `
+    tiersWrap.innerHTML = `<div class="tiers-glider" id="tiersGlider" aria-hidden="true"></div>` + prod.tiers.map((t, i) => `
       <button type="button" class="tier-pill ${i === selTier ? 'active' : ''}" data-i="${i}">
         <span class="tier-pill-dur">${t.dur}</span>
         <span class="tier-pill-price">${t.price}</span>
       </button>
     `).join('');
-    tiersWrap.querySelectorAll('.tier-pill').forEach(btn => {
+    const btns = tiersWrap.querySelectorAll('.tier-pill');
+    requestAnimationFrame(() => moveTierGlider(btns[selTier] || btns[0]));
+    window.addEventListener('resize', () => {
+      const activeBtn = tiersWrap.querySelector('.tier-pill.active');
+      if (activeBtn) moveTierGlider(activeBtn);
+    });
+    btns.forEach(btn => {
       btn.addEventListener('click', () => {
         selTier = parseInt(btn.dataset.i, 10);
-        tiersWrap.querySelectorAll('.tier-pill').forEach(b => b.classList.toggle('active', b === btn));
+        btns.forEach(b => b.classList.toggle('active', b === btn));
+        moveTierGlider(btn);
         renderPrice();
       });
     });
@@ -639,5 +666,6 @@ body.yonix-page-leaving {
   })();
 })();
 </script>
+<script src="/yonix-music.js"></script>
 </body>
 </html>

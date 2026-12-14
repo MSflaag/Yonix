@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Produit — YONIX</title>
+<meta name="theme-color" content="#0A0E17" id="metaThemeColor">
+<link rel="icon" type="image/png" href="/logos/Yonix.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+(function(){
+  try {
+    var saved = localStorage.getItem('yonix_theme');
+    var theme = (saved === 'light' || saved === 'dark') ? saved : 'dark';
+    document.documentElement.setAttribute('data-theme', theme);
+    var m = document.getElementById('metaThemeColor');
+    if (m) m.setAttribute('content', theme === 'dark' ? '#0A0E17' : '#FAFBFF');
+  } catch (e) {
+    document.documentElement.setAttribute('data-theme', 'dark');
+  }
+})();
+</script>
+<script src="/products-data.js"></script>
+<style>
+:root {
+  --bg: #FAFBFF;
+  --ink: #0F172A;
+  --ink-sec: #475569;
+  --blue: #4E7CFF;
+  --blue-hover: #3B66E6;
+  --green: #16A34A;
+  --red: #DC2626;
+  --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-bg-2: rgba(255, 255, 255, 0.52);
+  --glass-border: 1px solid rgba(255, 255, 255, 0.85);
+  --glass-border-sub: 1px solid rgba(15, 23, 42, 0.10);
+  --glass-blur: blur(26px) saturate(190%);
+  --glass-shadow: 0 24px 60px -12px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+html[data-theme="dark"] {
+  --bg: #070B16;
+  --ink: #F8FAFC;
+  --ink-sec: #94A3B8;
+  --green: #22C55E;
+  --red: #EF4444;
+  --glass-bg: rgba(18, 32, 68, 0.56);
+  --glass-bg-2: rgba(15, 25, 52, 0.44);
+  --glass-border: 1px solid rgba(255, 255, 255, 0.14);
+  --glass-border-sub: 1px solid rgba(255, 255, 255, 0.10);
+  --glass-shadow: 0 28px 70px -15px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: var(--font);
+  color: var(--ink);
+  min-height: 100dvh;
+  background: radial-gradient(950px 580px at 78% 15%, rgba(78, 124, 255, 0.30), transparent 65%),
+              radial-gradient(750px 520px at 15% 85%, rgba(37, 99, 235, 0.22), transparent 65%),
+              var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; cursor: pointer; border: none; background: none; }
+
+/* Header */
+.nav {
+  position: sticky; top: 0; z-index: 40;
+  height: 64px;
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  background: var(--glass-bg-2);
+  border-bottom: var(--glass-border-sub);
+  display: flex; align-items: center;
+}
+.nav-in {
+  max-width: 1120px; width: 100%; margin: 0 auto; padding: 0 24px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; }
+.brand img { width: 34px; height: 34px; border-radius: 9px; object-fit: cover; }
+.nav-right { display: flex; align-items: center; gap: 10px; }
+.nav-pill {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 8px 14px; border-radius: 999px;
+  background: var(--glass-bg); border: var(--glass-border);
+  font-size: 13px; font-weight: 600;
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+.nav-pill:hover { transform: translateY(-1px); border-color: var(--blue); }
+.icon-btn {
+  width: 38px; height: 38px; padding: 0; justify-content: center; border-radius: 50%;
+}
+.icon-sun { display: none; } .icon-moon { display: block; }
+html[data-theme="dark"] .icon-sun { display: block; } html[data-theme="dark"] .icon-moon { display: none; }
+.cart-count {
+  padding: 1px 7px; border-radius: 999px;
+  background: var(--blue); color: #fff; font-size: 11px; font-weight: 800;
+}
+
+/* Main Container */
+.wrap { max-width: 1060px; margin: 0 auto; padding: 34px 24px 72px; }
+.crumb {
+  font-size: 12.5px; color: var(--ink-sec); margin-bottom: 10px;
+  display: flex; align-items: center; gap: 7px;
+}
+.crumb a:hover { color: var(--blue); }
+.page-title {
+  font-size: clamp(24px, 3.2vw, 34px); font-weight: 800;
+  letter-spacing: -0.025em; margin-bottom: 24px;
+}
+
+/* 2-Column Layout (Matching Reference Image 1) */
+.prod-grid {
+  display: grid;
+  grid-template-columns: 1.32fr 0.92fr;
+  gap: 24px;
+  align-items: start;
+}
+@media (max-width: 860px) {
+  .prod-grid { grid-template-columns: 1fr; }
+}
+
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: var(--glass-border);
+  border-radius: 22px;
+  box-shadow: var(--glass-shadow);
+}
+
+/* Left Visual Card */
+.vis-card {
+  position: relative;
+  min-height: 360px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+  overflow: hidden;
+}
+.vis-banner {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; opacity: 0.32; pointer-events: none;
+}
+.vis-top-pill {
+  position: absolute; top: 18px; left: 18px;
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 12px; border-radius: 10px;
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #FFFFFF; font-size: 12.5px; font-weight: 700;
+  backdrop-filter: blur(12px);
+}
+.vis-top-pill img { width: 18px; height: 18px; border-radius: 4px; object-fit: contain; }
+.vis-logo-wrap {
+  position: relative; z-index: 2;
+  width: 150px; height: 150px;
+  border-radius: 32px;
+  background: rgba(10, 16, 34, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  display: flex; align-items: center; justify-content: center;
+  padding: 24px;
+}
+.vis-logo-wrap img { width: 100%; height: 100%; object-fit: contain; }
+.vis-bottom-pill {
+  position: relative; z-index: 2; margin-top: 22px;
+  padding: 7px 18px; border-radius: 999px;
+  background: rgba(10, 16, 34, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #FFFFFF; font-size: 12px; font-weight: 800;
+  font-style: italic; letter-spacing: 0.06em;
+}
+
+/* Right Purchase Card */
+.buy-card { padding: 24px; }
+.price-row {
+  display: flex; align-items: baseline; justify-content: space-between;
+  margin-bottom: 16px;
+}
+.price-main { font-size: 30px; font-weight: 800; letter-spacing: -0.02em; }
+.stock-tag { font-size: 13px; font-weight: 700; color: var(--green); }
+
+/* Tiers */
+.tiers-wrap {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  margin-bottom: 16px;
+}
+.tier-pill {
+  flex: 1 1 auto; min-width: 110px;
+  padding: 9px 12px; border-radius: 12px;
+  background: var(--glass-bg-2); border: var(--glass-border-sub);
+  text-align: left; transition: all 0.18s ease;
+}
+.tier-pill.active {
+  border-color: var(--blue);
+  background: rgba(78, 124, 255, 0.20);
+  box-shadow: 0 0 0 1px var(--blue);
+}
+.tier-pill-dur { display: block; font-size: 12px; font-weight: 700; }
+.tier-pill-price { display: block; font-size: 13px; font-weight: 800; color: var(--blue); margin-top: 2px; }
+
+/* Quantity */
+.qty-label { font-size: 12.5px; color: var(--ink-sec); font-weight: 600; margin-bottom: 8px; }
+.qty-row {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 18px;
+}
+.qty-stepper {
+  display: inline-flex; align-items: center;
+  background: var(--glass-bg-2); border: var(--glass-border-sub);
+  border-radius: 11px; overflow: hidden;
+}
+.qty-stepper button {
+  width: 36px; height: 36px; font-size: 17px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+}
+.qty-stepper button:hover { background: rgba(78, 124, 255, 0.16); }
+.qty-stepper span { min-width: 32px; text-align: center; font-weight: 700; font-size: 14px; }
+.qty-max { font-size: 12.5px; color: var(--ink-sec); }
+
+/* Basic Fit fields */
+.bf-box {
+  display: none; flex-direction: column; gap: 8px;
+  margin-bottom: 16px; padding: 12px; border-radius: 14px;
+  background: var(--glass-bg-2); border: var(--glass-border-sub);
+}
+.bf-box input {
+  width: 100%; padding: 9px 11px; border-radius: 9px;
+  background: var(--glass-bg); border: var(--glass-border-sub);
+  color: var(--ink); font-size: 13px; outline: none;
+}
+
+/* Buttons */
+.btn-primary {
+  width: 100%; padding: 13px 18px; border-radius: 12px;
+  background: linear-gradient(135deg, #3B82F6, #2563EB);
+  color: #FFFFFF; font-size: 14.5px; font-weight: 700;
+  box-shadow: 0 8px 24px rgba(37, 99, 235, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  margin-bottom: 10px;
+  transition: transform 0.18s ease, filter 0.18s ease;
+}
+.btn-primary:hover { transform: translateY(-1px); filter: brightness(1.06); }
+.btn-secondary {
+  width: 100%; padding: 13px 18px; border-radius: 12px;
+  background: var(--glass-bg-2); border: var(--glass-border);
+  color: var(--ink); font-size: 14.5px; font-weight: 700;
+  margin-bottom: 18px;
+  transition: all 0.18s ease;
+}
+.btn-secondary:hover { background: rgba(78, 124, 255, 0.18); border-color: var(--blue); }
+
+.trust-list {
+  display: flex; flex-direction: column; gap: 8px;
+  padding-top: 14px; border-top: var(--glass-border-sub);
+  font-size: 12.5px; color: var(--ink-sec);
+}
+.trust-item { display: flex; align-items: center; gap: 8px; }
+.trust-item svg { color: var(--ink-sec); flex-shrink: 0; }
+
+/* Bottom Description / Guarantees Tabs */
+.tabs-wrap { margin-top: 28px; }
+.tab-head {
+  display: flex; gap: 24px; border-bottom: var(--glass-border-sub);
+  margin-bottom: 16px;
+}
+.tab-btn {
+  padding: 10px 2px; font-size: 14px; font-weight: 700;
+  color: var(--ink-sec); position: relative;
+}
+.tab-btn.active { color: var(--ink); }
+.tab-btn.active::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px;
+  height: 2px; background: var(--blue); border-radius: 2px;
+}
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+.desc-text { font-size: 14px; color: var(--ink-sec); line-height: 1.6; white-space: pre-line; margin-bottom: 14px; }
+.feat-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.feat-list li {
+  display: flex; align-items: center; gap: 9px;
+  font-size: 13.5px; font-weight: 500;
+}
+.feat-check {
+  width: 18px; height: 18px; border-radius: 5px;
+  background: var(--green); color: #fff;
+  display: inline-flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.toast {
+  position: fixed; bottom: 22px; right: 22px; z-index: 99;
+  padding: 11px 18px; border-radius: 12px;
+  background: var(--glass-bg); backdrop-filter: var(--glass-blur);
+  border: var(--glass-border); box-shadow: var(--glass-shadow);
+  font-size: 13.5px; font-weight: 700; opacity: 0;
+  transform: translateY(10px); pointer-events: none;
+  transition: all 0.22s ease;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-in">
+    <a href="/" class="brand">
+      <img src="/logos/Yonix.png?v=2" alt="YONIX">
+      <span>YONIX</span>
+    </a>
+    <div class="nav-right">
+      <button type="button" class="nav-pill icon-btn" onclick="toggleTheme()" aria-label="Thème">
+        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <a href="/checkout.html?mode=cart" class="nav-pill">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        <span>Panier</span>
+        <span class="cart-count" id="navCartCount">0</span>
+      </a>
+      <a href="/profile" class="nav-pill" id="navProfileLink">Mon Profil</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="crumb">
+    <a href="/">Accueil</a> › <a href="/#boutique">Produits</a> › <span id="crumbName">Produit</span>
+  </div>
+  <h1 class="page-title" id="prodTitle">Chargement…</h1>
+
+  <div class="prod-grid">
+    <!-- Left Column: Visual + Description Tabs -->
+    <div>
+      <div class="glass-card vis-card">
+        <img id="visBanner" class="vis-banner" src="" alt="" style="display:none">
+        <div class="vis-top-pill">
+          <img id="visMiniLogo" src="/logos/Yonix.png?v=2" alt="">
+          <span id="visMiniName">YONIX</span>
+        </div>
+        <div class="vis-logo-wrap">
+          <img id="visMainLogo" src="/logos/Yonix.png?v=2" alt="">
+        </div>
+        <div class="vis-bottom-pill" id="visBadge">OFFICIEL</div>
+      </div>
+
+      <div class="tabs-wrap">
+        <div class="tab-head">
+          <button type="button" class="tab-btn active" onclick="switchInfoTab('desc', this)">Description</button>
+          <button type="button" class="tab-btn" onclick="switchInfoTab('garantie', this)">Garanties</button>
+        </div>
+        <div class="tab-panel active" id="tabDesc">
+          <p class="desc-text" id="prodDesc"></p>
+          <ul class="feat-list" id="prodFeats"></ul>
+        </div>
+        <div class="tab-panel" id="tabGarantie">
+          <ul class="feat-list">
+            <li><span class="feat-check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>Garantie complète sur toute la durée de l'abonnement</li>
+            <li><span class="feat-check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>Remplacement ou remboursement en Crédits Yonix</li>
+            <li><span class="feat-check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>Support réactif 7j/7 sur <a href="https://discord.gg/hWxTCnyVka" target="_blank" rel="noopener" style="color:var(--blue);font-weight:700">Discord</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column: Purchase Card -->
+    <div class="glass-card buy-card">
+      <div class="price-row">
+        <span class="price-main" id="prodPrice">0,00 €</span>
+        <span class="stock-tag">En stock</span>
+      </div>
+
+      <div class="tiers-wrap" id="tiersWrap" style="display:none"></div>
+
+      <div class="qty-label">Quantité</div>
+      <div class="qty-row">
+        <div class="qty-stepper">
+          <button type="button" id="qtyMinus" aria-label="Diminuer">−</button>
+          <span id="qtyVal">1</span>
+          <button type="button" id="qtyPlus" aria-label="Augmenter">+</button>
+        </div>
+        <span class="qty-max">10 disponibles</span>
+      </div>
+
+      <!-- Basic Fit fields if applicable -->
+      <div class="bf-box" id="bfBox">
+        <input type="text" id="bfPrenom" placeholder="Prénom" required>
+        <input type="text" id="bfNom" placeholder="Nom" required>
+        <input type="date" id="bfDob" required>
+        <input type="email" id="bfEmail" placeholder="Email du compte Basic-Fit" required>
+      </div>
+
+      <button type="button" class="btn-primary" id="btnAddCart">Ajouter au panier</button>
+      <button type="button" class="btn-secondary" id="btnBuyNow">Acheter maintenant »</button>
+
+      <div class="trust-list">
+        <div class="trust-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span>Paiement sécurisé</span>
+        </div>
+        <div class="trust-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          <span>Livraison instantanée</span>
+        </div>
+        <div class="trust-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+          <span>Remboursement en crédits si problème</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div class="toast" id="toastEl"></div>
+
+<script>
+(function() {
+  const products = window.YONIX_PRODUCTS || [];
+  const params = new URLSearchParams(window.location.search);
+  let prodId = params.get('id') || '';
+  if (!prodId && window.location.pathname.startsWith('/produit/')) {
+    prodId = window.location.pathname.replace(/^\/produit\//, '').split('/')[0];
+  }
+  const prod = products.find(p => p.id === prodId) || products[0];
+  if (!prod) { window.location.replace('/'); return; }
+
+  let selTier = Math.max(0, prod.tiers.findIndex(t => t.best));
+  let qty = 1;
+
+  function parseEuros(str) {
+    const m = String(str || '0').replace(',', '.').match(/(\d+(?:\.\d+)?)/);
+    return m ? parseFloat(m[1]) : 0;
+  }
+  function fmtEuros(num) {
+    return num.toFixed(2).replace('.', ',') + ' €';
+  }
+  function showToast(msg) {
+    const t = document.getElementById('toastEl');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2200);
+  }
+  function updateCartBadge() {
+    try {
+      const c = JSON.parse(localStorage.getItem('yonix_cart') || '[]');
+      const total = c.reduce((s, i) => s + (parseInt(i.quantity, 10) || 1), 0);
+      document.getElementById('navCartCount').textContent = String(total);
+    } catch (e) {}
+  }
+
+  // Populate static product UI
+  document.title = `${prod.name} — YONIX`;
+  document.getElementById('crumbName').textContent = prod.name;
+  document.getElementById('prodTitle').textContent = `${prod.name} — ${prod.sub}`;
+  document.getElementById('visMiniLogo').src = prod.img;
+  document.getElementById('visMiniName').textContent = prod.name;
+  document.getElementById('visMainLogo').src = prod.img;
+  document.getElementById('visBadge').textContent = (prod.badge || 'OFFICIEL').toUpperCase();
+  if (prod.banner) {
+    const vb = document.getElementById('visBanner');
+    vb.src = prod.banner;
+    vb.style.display = 'block';
+  }
+  document.getElementById('prodDesc').textContent = prod.desc;
+  document.getElementById('prodFeats').innerHTML = prod.feat.map(f =>
+    `<li><span class="feat-check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span><span>${f}</span></li>`
+  ).join('');
+
+  if (prod.id === 'basic-fit') {
+    document.getElementById('bfBox').style.display = 'flex';
+  }
+
+  // Tiers
+  const tiersWrap = document.getElementById('tiersWrap');
+  if (prod.tiers.length > 1) {
+    tiersWrap.style.display = 'flex';
+    tiersWrap.innerHTML = prod.tiers.map((t, i) => `
+      <button type="button" class="tier-pill ${i === selTier ? 'active' : ''}" data-i="${i}">
+        <span class="tier-pill-dur">${t.dur}</span>
+        <span class="tier-pill-price">${t.price}</span>
+      </button>
+    `).join('');
+    tiersWrap.querySelectorAll('.tier-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selTier = parseInt(btn.dataset.i, 10);
+        tiersWrap.querySelectorAll('.tier-pill').forEach(b => b.classList.toggle('active', b === btn));
+        renderPrice();
+      });
+    });
+  }
+
+  function renderPrice() {
+    const tier = prod.tiers[selTier] || prod.tiers[0];
+    const total = parseEuros(tier.price) * qty;
+    document.getElementById('prodPrice').textContent = fmtEuros(total);
+    document.getElementById('qtyVal').textContent = String(qty);
+  }
+  renderPrice();
+  updateCartBadge();
+
+  document.getElementById('qtyMinus').addEventListener('click', () => {
+    if (qty > 1) { qty--; renderPrice(); }
+  });
+  document.getElementById('qtyPlus').addEventListener('click', () => {
+    if (qty < 10) { qty++; renderPrice(); }
+  });
+
+  function validateBasicFit() {
+    if (prod.id !== 'basic-fit') return {};
+    const clientPrenom = document.getElementById('bfPrenom').value.trim();
+    const clientNom = document.getElementById('bfNom').value.trim();
+    const clientDOB = document.getElementById('bfDob').value;
+    const clientEmail = document.getElementById('bfEmail').value.trim();
+    if (!clientPrenom || !clientNom || !clientDOB || !clientEmail) {
+      showToast('Remplis les informations Basic-Fit requises.');
+      return null;
+    }
+    return { clientPrenom, clientNom, clientDOB, clientEmail };
+  }
+
+  document.getElementById('btnAddCart').addEventListener('click', () => {
+    const bf = validateBasicFit();
+    if (bf === null) return;
+    const tier = prod.tiers[selTier] || prod.tiers[0];
+    try {
+      const cart = JSON.parse(localStorage.getItem('yonix_cart') || '[]');
+      const idx = cart.findIndex(c => c.productId === prod.id && c.tierId === selTier);
+      if (idx >= 0) {
+        cart[idx].quantity = Math.min(10, (parseInt(cart[idx].quantity, 10) || 1) + qty);
+      } else {
+        cart.push({
+          name: prod.name,
+          tier: tier.dur,
+          price: tier.price,
+          img: prod.img,
+          productId: prod.id,
+          tierId: selTier,
+          quantity: qty,
+          ...(prod.file ? { downloadFile: prod.file } : {}),
+          ...bf
+        });
+      }
+      localStorage.setItem('yonix_cart', JSON.stringify(cart));
+      updateCartBadge();
+      showToast(`${prod.name} ajouté au panier ✓`);
+    } catch (e) {}
+  });
+
+  document.getElementById('btnBuyNow').addEventListener('click', () => {
+    const bf = validateBasicFit();
+    if (bf === null) return;
+    const tier = prod.tiers[selTier] || prod.tiers[0];
+    const directItem = {
+      name: prod.name,
+      tier: tier.dur,
+      price: tier.price,
+      img: prod.img,
+      productId: prod.id,
+      tierId: selTier,
+      quantity: qty,
+      ...(prod.file ? { downloadFile: prod.file } : {}),
+      ...bf
+    };
+    try {
+      sessionStorage.setItem('yonix_direct_checkout', JSON.stringify([directItem]));
+    } catch (e) {}
+    window.location.href = '/checkout.html?mode=direct';
+  });
+
+  window.switchInfoTab = function(tab, btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(tab === 'garantie' ? 'tabGarantie' : 'tabDesc').classList.add('active');
+  };
+
+  window.toggleTheme = function() {
+    const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+    const next = cur === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('yonix_theme', next); } catch (e) {}
+    const m = document.getElementById('metaThemeColor');
+    if (m) m.setAttribute('content', next === 'dark' ? '#0A0E17' : '#FAFBFF');
+  };
+
+  try {
+    if (!localStorage.getItem('yonix_token') && !sessionStorage.getItem('yonix_token')) {
+      const pl = document.getElementById('navProfileLink');
+      if (pl) { pl.textContent = 'Se connecter'; pl.href = '/login.html'; }
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>

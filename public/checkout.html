@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Finaliser la commande — YONIX</title>
+<meta name="theme-color" content="#0A0E17" id="metaThemeColor">
+<link rel="icon" type="image/png" href="/logos/Yonix.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+(function(){
+  try {
+    var saved = localStorage.getItem('yonix_theme');
+    var theme = (saved === 'light' || saved === 'dark') ? saved : 'dark';
+    document.documentElement.setAttribute('data-theme', theme);
+    var m = document.getElementById('metaThemeColor');
+    if (m) m.setAttribute('content', theme === 'dark' ? '#0A0E17' : '#FAFBFF');
+
+    var hasCookie = document.cookie.indexOf('yonix_session=') !== -1;
+    var hasTok = !!(localStorage.getItem('yonix_token') || sessionStorage.getItem('yonix_token'));
+    if (!hasCookie && !hasTok) {
+      window.location.replace('/login.html?redirect=' + encodeURIComponent(window.location.pathname + window.location.search));
+    }
+  } catch (e) {}
+})();
+</script>
+<style>
+:root {
+  --bg: #FAFBFF;
+  --ink: #0F172A;
+  --ink-sec: #475569;
+  --blue: #4E7CFF;
+  --green: #16A34A;
+  --red: #DC2626;
+  --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --glass-bg: rgba(255, 255, 255, 0.74);
+  --glass-bg-2: rgba(255, 255, 255, 0.50);
+  --glass-border: 1px solid rgba(255, 255, 255, 0.85);
+  --glass-border-sub: 1px solid rgba(15, 23, 42, 0.12);
+  --glass-blur: blur(26px) saturate(190%);
+  --glass-shadow: 0 24px 60px -12px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+html[data-theme="dark"] {
+  --bg: #070B16;
+  --ink: #F8FAFC;
+  --ink-sec: #94A3B8;
+  --green: #22C55E;
+  --red: #EF4444;
+  --glass-bg: rgba(18, 32, 68, 0.58);
+  --glass-bg-2: rgba(14, 24, 52, 0.48);
+  --glass-border: 1px solid rgba(255, 255, 255, 0.14);
+  --glass-border-sub: 1px solid rgba(255, 255, 255, 0.11);
+  --glass-shadow: 0 28px 70px -15px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: var(--font);
+  color: var(--ink);
+  min-height: 100dvh;
+  background: radial-gradient(950px 580px at 78% 15%, rgba(78, 124, 255, 0.30), transparent 65%),
+              radial-gradient(750px 520px at 15% 85%, rgba(37, 99, 235, 0.22), transparent 65%),
+              var(--bg);
+  padding: 28px 20px 60px;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; border: none; background: none; }
+
+.wrap { max-width: 960px; margin: 0 auto; }
+
+/* Top Brand Bar */
+.top-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 24px;
+}
+.brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 17px; }
+.brand img { width: 32px; height: 32px; border-radius: 9px; object-fit: cover; }
+.back-btn {
+  padding: 7px 14px; border-radius: 999px;
+  background: var(--glass-bg); border: var(--glass-border);
+  font-size: 13px; font-weight: 600;
+}
+.back-btn:hover { border-color: var(--blue); }
+
+/* 2-Column Checkout Grid (Matching Reference Image 2) */
+.ck-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+@media (max-width: 840px) {
+  .ck-grid { grid-template-columns: 1fr; }
+}
+
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: var(--glass-border);
+  border-radius: 22px;
+  box-shadow: var(--glass-shadow);
+  padding: 26px 24px;
+}
+
+/* Left Card */
+.ck-title { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 6px; }
+.ck-sub { font-size: 13px; color: var(--ink-sec); line-height: 1.5; margin-bottom: 20px; }
+
+.field-lbl { display: block; font-size: 12.5px; font-weight: 600; color: var(--ink-sec); margin-bottom: 7px; }
+.glass-input {
+  width: 100%; padding: 11px 13px; border-radius: 11px;
+  background: var(--glass-bg-2); border: var(--glass-border-sub);
+  color: var(--ink); font-size: 14px; outline: none;
+  margin-bottom: 16px;
+}
+.glass-input:focus { border-color: var(--blue); }
+
+/* 3 Method Tabs */
+.method-tabs {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+  margin-bottom: 16px;
+}
+.method-tab {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 10px 8px; border-radius: 11px;
+  background: var(--glass-bg-2); border: var(--glass-border-sub);
+  font-size: 12.5px; font-weight: 700; color: var(--ink-sec);
+  transition: all 0.18s ease;
+}
+.method-tab.active {
+  background: rgba(78, 124, 255, 0.22);
+  border-color: var(--blue);
+  color: var(--ink);
+  box-shadow: 0 0 0 1px var(--blue);
+}
+
+/* Wallet Credits Banner */
+.wallet-pill-btn {
+  display: none; width: 100%; align-items: center; justify-content: space-between;
+  padding: 10px 13px; border-radius: 11px; margin-bottom: 16px;
+  background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.35);
+  font-size: 13px; font-weight: 700;
+}
+.wallet-pill-btn.active {
+  background: rgba(245, 158, 11, 0.24);
+  border-color: #F59E0B;
+}
+
+/* Grouped Card Inputs (Matching Image 2) */
+.card-group {
+  border-radius: 12px; overflow: hidden;
+  background: var(--glass-bg-2); border: var(--glass-border-sub);
+  margin-bottom: 16px;
+}
+.card-group input {
+  width: 100%; padding: 11px 13px; border: none; background: transparent;
+  color: var(--ink); font-size: 14px; outline: none;
+}
+.card-group-top { border-bottom: var(--glass-border-sub); }
+.card-group-bot { display: grid; grid-template-columns: 1fr 1fr; }
+.card-group-bot input:first-child { border-right: var(--glass-border-sub); }
+
+.info-panel {
+  display: none; padding: 14px; border-radius: 12px;
+  background: var(--glass-bg-2); border: var(--glass-border-sub);
+  font-size: 13px; color: var(--ink-sec); margin-bottom: 16px; line-height: 1.5;
+}
+
+.cgv-row {
+  display: flex; align-items: flex-start; gap: 8px;
+  font-size: 12px; color: var(--ink-sec); line-height: 1.4;
+}
+.cgv-row input { margin-top: 2px; accent-color: var(--blue); }
+.cgv-row a { color: var(--blue); font-weight: 600; }
+
+/* Right Card */
+.cart-head {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 16px;
+}
+.cart-head h2 { font-size: 18px; font-weight: 800; }
+.cart-head span { font-size: 13px; color: var(--ink-sec); font-weight: 600; }
+
+.cart-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+.cart-item {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 11px 13px; border-radius: 14px;
+  background: var(--glass-bg-2); border: var(--glass-border-sub);
+}
+.cart-item-left { display: flex; align-items: center; gap: 11px; min-width: 0; }
+.cart-item-logo {
+  width: 36px; height: 36px; border-radius: 10px;
+  background: rgba(10, 16, 34, 0.6); padding: 5px;
+  object-fit: contain; flex-shrink: 0;
+}
+.cart-item-name { font-size: 13.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cart-item-sub { font-size: 12px; color: var(--ink-sec); }
+.cart-item-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.cart-item-price { font-size: 14px; font-weight: 700; }
+.cart-rm {
+  width: 24px; height: 24px; border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 12px; color: var(--ink-sec);
+}
+.cart-rm:hover { background: rgba(239, 68, 68, 0.22); color: var(--red); }
+
+.promo-row {
+  display: grid; grid-template-columns: 1fr auto; gap: 8px;
+  margin-bottom: 18px;
+}
+.promo-row input {
+  padding: 10px 12px; border-radius: 11px;
+  background: var(--glass-bg-2); border: var(--glass-border-sub);
+  font-size: 13px; outline: none;
+}
+.promo-row button {
+  padding: 10px 16px; border-radius: 11px;
+  background: var(--glass-bg-2); border: var(--glass-border);
+  font-size: 13px; font-weight: 700;
+}
+.promo-row button:hover { border-color: var(--blue); color: var(--blue); }
+
+.totals-box {
+  display: flex; flex-direction: column; gap: 8px;
+  padding-top: 14px; border-top: var(--glass-border-sub);
+  margin-bottom: 18px; font-size: 13.5px; color: var(--ink-sec);
+}
+.total-line { display: flex; justify-content: space-between; }
+.total-line.disc { color: var(--green); font-weight: 600; }
+.total-line.grand {
+  padding-top: 10px; border-top: var(--glass-border-sub);
+  font-size: 18px; font-weight: 800; color: var(--ink);
+}
+
+.pay-btn {
+  width: 100%; padding: 14px; border-radius: 12px;
+  background: linear-gradient(135deg, #3B82F6, #2563EB);
+  color: #FFFFFF; font-size: 15px; font-weight: 700;
+  box-shadow: 0 8px 24px rgba(37, 99, 235, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  margin-bottom: 10px;
+}
+.pay-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.err-box {
+  display: none; padding: 10px 12px; border-radius: 10px;
+  background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.35);
+  color: var(--red); font-size: 12.5px; font-weight: 600; margin-bottom: 12px;
+}
+.foot-note {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 12px; color: var(--ink-sec);
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top-bar">
+    <a href="/" class="brand">
+      <img src="/logos/Yonix.png?v=2" alt="YONIX">
+      <span>YONIX</span>
+    </a>
+    <a href="/" class="back-btn">← Boutique</a>
+  </div>
+
+  <div class="ck-grid">
+    <!-- Left Card: Payment Details -->
+    <div class="glass-card">
+      <h1 class="ck-title">Finalise ta commande</h1>
+      <p class="ck-sub">Renseigne tes informations de paiement. Le total se met à jour selon ton panier.</p>
+
+      <label class="field-lbl" for="ckEmail">Adresse e-mail</label>
+      <input class="glass-input" type="email" id="ckEmail" placeholder="toi@exemple.com" autocomplete="email">
+
+      <div class="method-tabs" role="tablist">
+        <button type="button" class="method-tab active" data-m="direct_card" onclick="selectPayTab('direct_card', this)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+          <span>Carte bancaire</span>
+        </button>
+        <button type="button" class="method-tab" data-m="apple_pay" onclick="selectPayTab('apple_pay', this)">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>
+          <span>Apple Pay</span>
+        </button>
+        <button type="button" class="method-tab" data-m="stripe" onclick="selectPayTab('stripe', this)">
+          <svg width="34" height="14" viewBox="0 0 60 25" fill="currentColor" aria-label="Stripe"><path d="M59.64 14.28h-8.06c.19 1.93 1.6 2.55 3.2 2.55 1.64 0 2.96-.37 4.05-.95v3.32a8.33 8.33 0 0 1-4.56 1.1c-4.01 0-6.83-2.5-6.83-7.48 0-4.19 2.39-7.52 6.3-7.52 3.92 0 5.96 3.28 5.96 7.5 0 .4-.04 1.26-.06 1.48zm-5.92-5.62c-1.03 0-2.17.73-2.17 2.58h4.25c0-1.85-1.07-2.58-2.08-2.58zM40.95 20.3c-1.44 0-2.32-.6-2.9-1.04l-.02 4.63-4.12.87V5.57h3.76l.08 1.02a4.7 4.7 0 0 1 3.23-1.29c2.9 0 5.62 2.6 5.62 7.4 0 5.23-2.7 7.6-5.65 7.6zM40 8.95c-.95 0-1.54.34-1.97.81l.02 6.12c.4.44.98.78 1.95.78 1.52 0 2.54-1.65 2.54-3.87 0-2.15-1.04-3.84-2.54-3.84zM28.24 5.57h4.13v14.44h-4.13V5.57zm0-4.7L32.37 0v3.36l-4.13.88V.88zm-4.32 9.35v9.79H19.8V5.57h3.7l.12 1.22c1-1.77 3.07-1.41 3.62-1.22v3.79c-.52-.17-2.29-.43-3.32.86zm-8.55 4.72c0 2.43 2.6 1.68 3.12 1.46v3.36c-.55.3-1.54.54-2.89.54a4.15 4.15 0 0 1-4.27-4.24l.01-13.17 4.02-.86v3.54h3.14V9.1h-3.13v5.85zm-4.91.7c0 2.97-2.31 4.66-5.73 4.66a11.2 11.2 0 0 1-4.46-.93v-3.93c1.38.75 3.1 1.31 4.46 1.31.92 0 1.53-.24 1.53-1C6.26 13.77 0 14.51 0 9.95 0 7.04 2.28 5.3 5.62 5.3c1.36 0 2.72.2 4.09.75v3.88a9.23 9.23 0 0 0-4.1-1.06c-.86 0-1.44.25-1.44.9 0 1.85 6.29.97 6.29 5.88z"/></svg>
+        </button>
+      </div>
+
+      <!-- Optional Wallet Credits Toggle (visible if user has balance) -->
+      <button type="button" class="wallet-pill-btn" id="walletToggleBtn" onclick="toggleWalletMode()">
+        <span style="display:flex;align-items:center;gap:8px">
+          <img src="/logos/miaouss/miaouss-coins.png" alt="" style="width:20px;height:20px;object-fit:contain">
+          <span>Utiliser mes Crédits Yonix</span>
+        </span>
+        <span id="walletBalTxt" style="color:#F59E0B">0,00 €</span>
+      </button>
+
+      <!-- Card Form -->
+      <div id="cardFieldsBox">
+        <label class="field-lbl">Informations de carte</label>
+        <div class="card-group">
+          <div class="card-group-top">
+            <input type="text" id="ckCardNum" placeholder="Numéro de carte" inputmode="numeric" maxlength="23" autocomplete="cc-number">
+          </div>
+          <div class="card-group-bot">
+            <input type="text" id="ckCardExp" placeholder="MM / AA" inputmode="numeric" maxlength="5" autocomplete="cc-exp">
+            <input type="text" id="ckCardCvc" placeholder="CVC" inputmode="numeric" maxlength="4" autocomplete="cc-csc">
+          </div>
+        </div>
+
+        <label class="field-lbl" for="ckCardName">Nom sur la carte</label>
+        <input class="glass-input" type="text" id="ckCardName" placeholder="Prénom Nom" autocomplete="cc-name">
+      </div>
+
+      <!-- Apple Pay / Stripe Info -->
+      <div class="info-panel" id="extPayInfo">
+        Tu seras redirigé vers la page sécurisée <strong>Stripe</strong> pour finaliser ton paiement en un clic (Apple Pay / Carte).
+      </div>
+
+      <label class="cgv-row">
+        <input type="checkbox" id="ckCgv" checked>
+        <span>J'accepte les <a href="/cgv" target="_blank">CGV</a> et la livraison numérique immédiate.</span>
+      </label>
+    </div>
+
+    <!-- Right Card: Cart & Total -->
+    <div class="glass-card">
+      <div class="cart-head">
+        <h2>Ton panier</h2>
+        <span id="ckCount">0 article</span>
+      </div>
+
+      <div class="cart-list" id="ckList"></div>
+
+      <div class="promo-row">
+        <input type="text" id="ckPromoInput" placeholder="Code promo (ex: yonix-123456)">
+        <button type="button" id="ckPromoBtn" onclick="applyCkPromo()">Appliquer</button>
+      </div>
+
+      <div class="totals-box">
+        <div class="total-line"><span>Sous-total</span><span id="ckSubVal">0,00 €</span></div>
+        <div class="total-line disc" id="ckDiscRow" style="display:none"><span id="ckDiscLbl">Réduction</span><span id="ckDiscVal">-0,00 €</span></div>
+        <div class="total-line"><span id="ckFeeLbl">TVA &amp; Frais Stripe</span><span id="ckFeeVal">0,00 €</span></div>
+        <div class="total-line grand"><span>Total</span><span id="ckTotalVal">0,00 €</span></div>
+      </div>
+
+      <div class="err-box" id="ckError"></div>
+
+      <button type="button" class="pay-btn" id="ckPayBtn" onclick="submitCheckout()">Payer 0,00 €</button>
+
+      <div class="foot-note">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <span>Paiement sécurisé · Livraison instantanée</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const params = new URLSearchParams(window.location.search);
+  const mode = params.get('mode') === 'direct' ? 'direct' : 'cart';
+  let items = [];
+  let payMethod = 'direct_card';
+  let useWallet = false;
+  let walletBalance = 0;
+  let appliedPromo = null;
+
+  function loadItems() {
+    try {
+      const raw = mode === 'direct'
+        ? sessionStorage.getItem('yonix_direct_checkout')
+        : localStorage.getItem('yonix_cart');
+      items = JSON.parse(raw || '[]');
+      if (!Array.isArray(items)) items = [];
+    } catch (e) { items = []; }
+    if (!items.length && mode === 'direct') {
+      try {
+        items = JSON.parse(localStorage.getItem('yonix_cart') || '[]');
+      } catch (e) {}
+    }
+  }
+  loadItems();
+
+  function parseCents(str) {
+    const m = String(str || '0').replace(',', '.').match(/(\d+(?:\.\d+)?)/);
+    return m ? Math.round(parseFloat(m[1]) * 100) : 0;
+  }
+  function fmtCents(c) {
+    return (Math.max(0, c) / 100).toFixed(2).replace('.', ',') + ' €';
+  }
+  function getToken() {
+    try { return localStorage.getItem('yonix_token') || sessionStorage.getItem('yonix_token') || ''; } catch (e) { return ''; }
+  }
+
+  function computeTotals() {
+    let gtaQty = 0;
+    let otherSub = 0;
+    let subCents = 0;
+    items.forEach(it => {
+      const q = Math.min(10, Math.max(1, parseInt(it.quantity, 10) || 1));
+      const unitC = parseCents(it.price || it.unitPriceRaw);
+      subCents += unitC * q;
+      if (it.productId === 'gta-6') gtaQty += q;
+      else otherSub += unitC * q;
+    });
+    const discCents = appliedPromo ? Math.round(subCents * (appliedPromo.pct / 100)) : 0;
+    const gtaTax = gtaQty * 1000;
+    let otherFee = 0;
+    if (otherSub > 0) {
+      const otherDisc = appliedPromo ? Math.round(otherSub * (appliedPromo.pct / 100)) : 0;
+      otherFee = Math.round(Math.max(50, otherSub - otherDisc) * 0.029) + 25;
+    }
+    const feeCents = gtaTax + otherFee;
+    const totalCents = Math.max(50, subCents - discCents) + feeCents;
+    return { subCents, discCents, feeCents, totalCents };
+  }
+
+  function render() {
+    const listEl = document.getElementById('ckList');
+    const countEl = document.getElementById('ckCount');
+    const totalQty = items.reduce((s, i) => s + (parseInt(i.quantity, 10) || 1), 0);
+    countEl.textContent = `${totalQty} article${totalQty > 1 ? 's' : ''}`;
+
+    if (!items.length) {
+      listEl.innerHTML = `<div style="text-align:center;padding:24px 10px;color:var(--ink-sec);font-size:13.5px">Ton panier est vide. <a href="/#boutique" style="color:var(--blue);font-weight:700">Voir la boutique →</a></div>`;
+      document.getElementById('ckPayBtn').disabled = true;
+      document.getElementById('ckPayBtn').textContent = 'Panier vide';
+      return;
+    }
+
+    listEl.innerHTML = items.map((it, idx) => {
+      const q = Math.min(10, Math.max(1, parseInt(it.quantity, 10) || 1));
+      const lineC = parseCents(it.price || it.unitPriceRaw) * q;
+      return `
+        <div class="cart-item">
+          <div class="cart-item-left">
+            <img class="cart-item-logo" src="${it.img || '/logos/Yonix.png?v=2'}" alt="">
+            <div style="min-width:0">
+              <div class="cart-item-name">${it.name}${q > 1 ? ' ×' + q : ''}</div>
+              <div class="cart-item-sub">${it.tier || 'Accès officiel'}</div>
+            </div>
+          </div>
+          <div class="cart-item-right">
+            <span class="cart-item-price">${fmtCents(lineC)}</span>
+            <button type="button" class="cart-rm" onclick="removeCkItem(${idx})" aria-label="Retirer">✕</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    const t = computeTotals();
+    document.getElementById('ckSubVal').textContent = fmtCents(t.subCents);
+    const dRow = document.getElementById('ckDiscRow');
+    if (appliedPromo && t.discCents > 0) {
+      dRow.style.display = 'flex';
+      document.getElementById('ckDiscLbl').textContent = `Réduction (${appliedPromo.code} · -${appliedPromo.pct}%)`;
+      document.getElementById('ckDiscVal').textContent = '-' + fmtCents(t.discCents);
+    } else {
+      dRow.style.display = 'none';
+    }
+    document.getElementById('ckFeeVal').textContent = fmtCents(t.feeCents);
+    document.getElementById('ckTotalVal').textContent = fmtCents(t.totalCents);
+    document.getElementById('ckPayBtn').disabled = false;
+    document.getElementById('ckPayBtn').textContent = useWallet
+      ? `Payer ${fmtCents(t.totalCents)} (Crédits Yonix)`
+      : `Payer ${fmtCents(t.totalCents)}`;
+  }
+
+  window.removeCkItem = function(idx) {
+    items.splice(idx, 1);
+    if (mode !== 'direct') {
+      try { localStorage.setItem('yonix_cart', JSON.stringify(items)); } catch (e) {}
+    } else {
+      try { sessionStorage.setItem('yonix_direct_checkout', JSON.stringify(items)); } catch (e) {}
+    }
+    render();
+  };
+
+  window.selectPayTab = function(m, btn) {
+    payMethod = m;
+    useWallet = false;
+    document.getElementById('walletToggleBtn')?.classList.remove('active');
+    document.querySelectorAll('.method-tab').forEach(b => b.classList.toggle('active', b === btn));
+    document.getElementById('cardFieldsBox').style.display = m === 'direct_card' ? 'block' : 'none';
+    document.getElementById('extPayInfo').style.display = m === 'direct_card' ? 'none' : 'block';
+    render();
+  };
+
+  window.toggleWalletMode = function() {
+    useWallet = !useWallet;
+    document.getElementById('walletToggleBtn')?.classList.toggle('active', useWallet);
+    if (useWallet) {
+      document.querySelectorAll('.method-tab').forEach(b => b.classList.remove('active'));
+      document.getElementById('cardFieldsBox').style.display = 'none';
+      document.getElementById('extPayInfo').style.display = 'none';
+    } else {
+      document.querySelector('.method-tab[data-m="direct_card"]')?.click();
+    }
+    render();
+  };
+
+  window.applyCkPromo = async function() {
+    const code = String(document.getElementById('ckPromoInput').value || '').trim().toLowerCase();
+    const errEl = document.getElementById('ckError');
+    errEl.style.display = 'none';
+    if (!code) { appliedPromo = null; render(); return; }
+    try {
+      const r = await fetch('/api/roulette', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json', 'x-yonix-token': getToken() },
+        body: JSON.stringify({ action: 'validate', code })
+      });
+      const data = await r.json();
+      if (!r.ok || !data.valid) {
+        errEl.textContent = data.error || 'Code promo invalide ou expiré.';
+        errEl.style.display = 'block';
+        return;
+      }
+      appliedPromo = { code: data.code, pct: data.pct };
+      render();
+    } catch (e) {
+      errEl.textContent = 'Erreur lors de la vérification du code.';
+      errEl.style.display = 'block';
+    }
+  };
+
+  // Format card number & expiry cleanly
+  document.getElementById('ckCardNum').addEventListener('input', function() {
+    const d = this.value.replace(/\D/g, '').slice(0, 19);
+    this.value = d.replace(/(.{4})/g, '$1 ').trim();
+  });
+  document.getElementById('ckCardExp').addEventListener('input', function() {
+    const d = this.value.replace(/\D/g, '').slice(0, 4);
+    this.value = d.length > 2 ? d.slice(0, 2) + '/' + d.slice(2) : d;
+  });
+
+  window.submitCheckout = async function() {
+    const errEl = document.getElementById('ckError');
+    const btn = document.getElementById('ckPayBtn');
+    errEl.style.display = 'none';
+
+    if (!items.length) return;
+    if (!document.getElementById('ckCgv').checked) {
+      errEl.textContent = 'Accepte les CGV pour continuer.';
+      errEl.style.display = 'block';
+      return;
+    }
+
+    const t = computeTotals();
+    const isMulti = items.length > 1;
+    const combinedName = isMulti
+      ? items.map(i => `${i.name}${i.quantity > 1 ? ' ×' + i.quantity : ''}`).join(' + ')
+      : items[0].name;
+    const combinedTier = isMulti ? `${items.length} articles` : (items[0].tier || 'Accès officiel');
+
+    const payload = {
+      productId: isMulti ? items.map(i => i.productId).join(',') : items[0].productId,
+      productName: combinedName,
+      tierName: combinedTier,
+      priceRaw: fmtCents(t.totalCents),
+      basePriceRaw: fmtCents(t.subCents),
+      quantity: isMulti ? 1 : (parseInt(items[0].quantity, 10) || 1),
+      promoCode: appliedPromo ? appliedPromo.code : '',
+      discountCents: t.discCents,
+      stripeFeeCents: t.feeCents,
+      downloadFile: items.map(i => i.downloadFile).filter(Boolean).join(','),
+      clientPrenom: items[0].clientPrenom || '',
+      clientNom: items[0].clientNom || '',
+      clientDOB: items[0].clientDOB || '',
+      clientEmail: items[0].clientEmail || document.getElementById('ckEmail').value.trim(),
+      paymentMode: useWallet ? 'wallet' : (payMethod === 'apple_pay' ? 'apple_pay' : (payMethod === 'stripe' ? 'stripe' : 'direct_card'))
+    };
+
+    if (!useWallet && payMethod === 'direct_card') {
+      const cardNumber = document.getElementById('ckCardNum').value.replace(/\D/g, '');
+      const exp = document.getElementById('ckCardExp').value.trim();
+      const cvv = document.getElementById('ckCardCvc').value.replace(/\D/g, '');
+      const name = document.getElementById('ckCardName').value.trim();
+      if (!cardNumber || !exp || !cvv || !name) {
+        errEl.textContent = 'Complète les informations de ta carte bancaire.';
+        errEl.style.display = 'block';
+        return;
+      }
+      payload.card = { cardNumber, exp, cvv, name };
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'Traitement…';
+
+    try {
+      const res = await fetch('/api/checkout', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json', 'x-yonix-token': getToken() },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (res.status === 401 || data.requireAuth) {
+        window.location.href = '/login.html?redirect=' + encodeURIComponent(window.location.pathname + window.location.search);
+        return;
+      }
+      if (!res.ok) {
+        errEl.textContent = data.error || 'Paiement refusé.';
+        errEl.style.display = 'block';
+        btn.disabled = false;
+        render();
+        return;
+      }
+
+      if (mode !== 'direct') {
+        try { localStorage.removeItem('yonix_cart'); } catch (e) {}
+      } else {
+        try { sessionStorage.removeItem('yonix_direct_checkout'); } catch (e) {}
+      }
+      window.location.href = data.url || (`/success?session_id=${encodeURIComponent(data.sessionId || '')}`);
+    } catch (e) {
+      errEl.textContent = 'Erreur réseau. Réessaie.';
+      errEl.style.display = 'block';
+      btn.disabled = false;
+      render();
+    }
+  };
+
+  // Load user email & wallet balance
+  (async function loadAccount() {
+    try {
+      const cached = localStorage.getItem('yonix_email') || sessionStorage.getItem('yonix_email') || '';
+      if (cached) document.getElementById('ckEmail').value = cached;
+      const r = await fetch('/api/account/orders', {
+        credentials: 'same-origin',
+        headers: getToken() ? { 'x-yonix-token': getToken() } : {}
+      });
+      if (r.ok) {
+        const d = await r.json();
+        if (d.email) document.getElementById('ckEmail').value = d.email;
+        if (typeof d.walletBalance !== 'undefined') {
+          walletBalance = Number(d.walletBalance) || 0;
+          if (walletBalance > 0) {
+            document.getElementById('walletBalTxt').textContent = walletBalance.toFixed(2).replace('.', ',') + ' €';
+            document.getElementById('walletToggleBtn').style.display = 'flex';
+          }
+        }
+      }
+    } catch (e) {}
+  })();
+
+  render();
+})();
+</script>
+</body>
+</html>

@@ -9437,6 +9437,25 @@ window.closeDialogSmooth = function closeDialogSmooth(dlg) {
 
   window.openDirectCardCheckout = async function(orderPayload, onSuccessCleanup = null, initialMethod = 'card') {
     if (!orderPayload) return;
+    try {
+      const directItem = {
+        productId: orderPayload.productId || '',
+        tierId: orderPayload.tierId || 0,
+        name: orderPayload.productName || 'Service YONIX',
+        tier: orderPayload.tierName || 'Accès officiel',
+        price: orderPayload.unitPriceRaw || orderPayload.basePriceRaw || orderPayload.priceRaw || '0€',
+        img: orderPayload.img || '/logos/Yonix.png?v=2',
+        quantity: orderPayload.quantity || 1,
+        ...(orderPayload.downloadFile ? { downloadFile: orderPayload.downloadFile } : {}),
+        ...(orderPayload.clientPrenom ? { clientPrenom: orderPayload.clientPrenom } : {}),
+        ...(orderPayload.clientNom ? { clientNom: orderPayload.clientNom } : {}),
+        ...(orderPayload.clientDOB ? { clientDOB: orderPayload.clientDOB } : {}),
+        ...(orderPayload.clientEmail ? { clientEmail: orderPayload.clientEmail } : {})
+      };
+      sessionStorage.setItem('yonix_direct_checkout', JSON.stringify([directItem]));
+      window.location.href = '/checkout.html?mode=direct';
+      return;
+    } catch (e) {}
 
     if (!window.CURRENT_USER_EMAIL && typeof window.requireAuthForOrder === 'function') {
       if ($('#pdModal')?.open) $('#pdModal').close();
@@ -10400,6 +10419,8 @@ function setBuyBtnLabel(text) {
 }
 
 function openProduct(id, initialTierIdx = null) {
+  window.location.href = `/product.html?id=${encodeURIComponent(id)}`;
+  return;
   curProd = PRODUCTS.find(p => p.id === id);
   if (!curProd) return;
   if (initialTierIdx !== null && curProd.tiers[initialTierIdx]) {
@@ -12376,6 +12397,8 @@ window.toast = toast;
   };
   window.checkoutCart = function() {
     if (!cart.length) return;
+    window.location.href = '/checkout.html?mode=cart';
+    return;
     if (!window.CURRENT_USER_EMAIL) {
       if (window.closeCart) window.closeCart();
       if (window.requireAuthForOrder) {

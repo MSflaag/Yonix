@@ -234,12 +234,9 @@ html[data-theme="dark"] .icon-sun { display: block; } html[data-theme="dark"] .i
   background: var(--glass-bg-2); border: var(--glass-border-sub);
 }
 .cart-item-left { display: flex; align-items: center; gap: 11px; min-width: 0; }
-/* Pure #0A0E17 black box for logos — no washed-out grey */
 .cart-item-logo {
   width: 38px; height: 38px; border-radius: 10px;
-  background: #0A0E17 !important; padding: 5px;
-  object-fit: contain; flex-shrink: 0;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  object-fit: cover; flex-shrink: 0;
 }
 .cart-item-name { font-size: 13.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cart-item-sub { font-size: 12px; color: var(--ink-sec); }

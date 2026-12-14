@@ -7536,6 +7536,38 @@ body.yonix-page-leaving {
   transition: opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1), transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), filter 0.22s ease;
   pointer-events: none;
 }
+.pcard-paysage-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.pcard-in:hover .pcard-paysage-bg {
+  transform: scale(1.06);
+}
+.pcard-paysage-scrim {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(7, 11, 22, 0.20), rgba(7, 11, 22, 0.62) 100%);
+  z-index: 1;
+  pointer-events: none;
+}
+.pcard-img .pcard-logo-img {
+  position: relative;
+  z-index: 2;
+  filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.55));
+}
+.pcard-img .pcard-badge {
+  z-index: 3;
+}
+html[data-theme="light"] .cube-tile img {
+  background: transparent !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+}
 </style>
 </head>
 <body>
@@ -8599,12 +8631,23 @@ const SPOOFER_SVG = `<svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3
   <line x1="148" y1="128" x2="166" y2="128" stroke="#EAE9E3" stroke-width="3" stroke-linecap="round"/>
 </svg>`;
 
-/* Populate brand and hero logos from RES_IMGS */
+/* Populate brand and product logos from new colorful assets */
 RES_IMGS.Yonix = '/logos/Yonix.png?v=2';
 RES_IMGS.gta6 = '/logos/gta6.png';
+RES_IMGS.gemini = '/logos/gemini.png';
+RES_IMGS.adobe = '/logos/adobe.png';
+RES_IMGS.otacos = '/logos/otacos.png';
+RES_IMGS.basicfit = '/logos/basicfit.png';
+RES_IMGS.chatgpt = '/logos/chatgpt.png';
+RES_IMGS.nitro_boost = '/logos/nitro_boost.png';
+RES_IMGS.spotify = '/logos/spotify.png';
+RES_IMGS.netflix = '/logos/netflix.png';
+RES_IMGS.crunchyroll = '/logos/crunchyroll.png';
+RES_IMGS.canva = '/logos/canva.png';
+RES_IMGS.disneyplus = '/logos/disneyplus.png';
 $$('.js-yonix-logo').forEach(el => { el.src = RES_IMGS.Yonix; });
-$$('.js-gemini-logo').forEach(el => { if (RES_IMGS.gemini) el.src = RES_IMGS.gemini; });
-$$('.js-chatgpt-logo').forEach(el => { if (RES_IMGS.chatgpt) el.src = RES_IMGS.chatgpt; });
+$$('.js-gemini-logo').forEach(el => { el.src = RES_IMGS.gemini; });
+$$('.js-chatgpt-logo').forEach(el => { el.src = RES_IMGS.chatgpt; });
 $$('.js-cs2-logo').forEach(el => { el.src = RES_IMGS.csgo; });
 $$('.js-cheat-preview').forEach(el => { el.src = RES_IMGS.cheat_preview; });
 const fav = $('#dynamicFavicon');
@@ -10121,7 +10164,12 @@ PRODUCTS.forEach(p => {
     : '';
   const priceLabel = p.tiers.length > 1 ? 'À partir de' : 'Prix unique';
   c.innerHTML = `<div class="pcard-in">
-    <div class="pcard-img">${visual}<span class="pcard-badge">${p.badge}</span></div>
+    <div class="pcard-img">
+      <img class="pcard-paysage-bg" src="/logos/paysages/${p.id}.jpg" alt="" aria-hidden="true">
+      <div class="pcard-paysage-scrim" aria-hidden="true"></div>
+      ${visual}
+      <span class="pcard-badge">${p.badge}</span>
+    </div>
     <div class="pcard-body">
       <h3 class="pcard-name">${p.name}</h3>
       <p class="pcard-sub">${p.sub}</p>

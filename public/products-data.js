@@ -3,7 +3,7 @@ window.YONIX_PRODUCTS = [
   {
     id: 'gta-6',
     img: '/logos/gta6.png',
-    banner: '/logos/gta6-banner.jpg',
+    banner: '/logos/paysages/gta-6.jpg',
     cat: 'gaming',
     name: 'GTA 6 — PS5',
     sub: 'Profil PSN Secondaire · PS5 Uniquement',
@@ -22,6 +22,7 @@ window.YONIX_PRODUCTS = [
   {
     id: 'gemini-pro-18m',
     img: '/logos/gemini.png',
+    banner: '/logos/paysages/gemini-pro-18m.jpg',
     cat: 'ia',
     name: 'Gemini Pro+ & AI (30 To)',
     sub: 'Formules 18 Mois, 2 Ans & 30 To Google One',
@@ -42,6 +43,7 @@ window.YONIX_PRODUCTS = [
   {
     id: 'photoshop-2025',
     img: '/logos/adobe.png',
+    banner: '/logos/paysages/photoshop-2025.jpg',
     cat: 'ia',
     name: 'Adobe Photoshop 2025',
     sub: 'Version complète · Outils IA inclus',
@@ -60,6 +62,7 @@ window.YONIX_PRODUCTS = [
   {
     id: 'otacos',
     img: '/logos/otacos.png',
+    banner: '/logos/paysages/otacos.jpg',
     cat: 'lifestyle',
     name: "O'Tacos — Tech Points Illimités",
     sub: 'Méthode exclusive en fichier .txt',
@@ -79,6 +82,7 @@ window.YONIX_PRODUCTS = [
   {
     id: 'basic-fit',
     img: '/logos/basicfit.png',
+    banner: '/logos/paysages/basic-fit.jpg',
     cat: 'lifestyle',
     name: 'Basic-Fit Ultimate',
     sub: 'Accès illimité toutes salles',
@@ -99,6 +103,7 @@ window.YONIX_PRODUCTS = [
   {
     id: 'chatgpt-fa',
     img: '/logos/chatgpt.png',
+    banner: '/logos/paysages/chatgpt-fa.jpg',
     cat: 'ia',
     name: 'ChatGPT FA Illimité',
     sub: 'Accès IA complet sans restriction',
@@ -119,6 +124,7 @@ window.YONIX_PRODUCTS = [
   {
     id: 'nitro-boost',
     img: '/logos/nitro_boost.png',
+    banner: '/logos/paysages/nitro-boost.jpg',
     cat: 'gaming',
     name: 'Discord Nitro Boost',
     sub: 'Abonnement Nitro + 2 Boosts',
@@ -138,6 +144,7 @@ window.YONIX_PRODUCTS = [
   {
     id: 'spotify',
     img: '/logos/spotify.png',
+    banner: '/logos/paysages/spotify.jpg',
     cat: 'streaming',
     name: 'Spotify Premium 1 An',
     sub: 'Activé sur votre propre compte',
@@ -156,6 +163,7 @@ window.YONIX_PRODUCTS = [
   {
     id: 'netflix',
     img: '/logos/netflix.png',
+    banner: '/logos/paysages/netflix.jpg',
     cat: 'streaming',
     name: 'Netflix Premium 4K · 1 An',
     sub: 'Ultra HD 4K · Multi-écrans',
@@ -174,6 +182,7 @@ window.YONIX_PRODUCTS = [
   {
     id: 'crunchyroll',
     img: '/logos/crunchyroll.png',
+    banner: '/logos/paysages/crunchyroll.jpg',
     cat: 'streaming',
     name: 'Crunchyroll Fan · 1 An',
     sub: 'Activé sur votre propre compte',
@@ -192,6 +201,7 @@ window.YONIX_PRODUCTS = [
   {
     id: 'canva',
     img: '/logos/canva.png',
+    banner: '/logos/paysages/canva.jpg',
     cat: 'ia',
     name: 'Canva Pro · 1 An',
     sub: 'Activé sur votre propre compte',
@@ -210,6 +220,7 @@ window.YONIX_PRODUCTS = [
   {
     id: 'disneyplus',
     img: '/logos/disneyplus.png',
+    banner: '/logos/paysages/disneyplus.jpg',
     cat: 'streaming',
     name: 'Disney+ Premium · 1 An',
     sub: 'Catalogue complet · 12 Mois',

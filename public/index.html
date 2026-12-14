@@ -7363,6 +7363,172 @@ html[data-theme="dark"] .rv-filter-btn.active {
 .tour-actions { display: grid; grid-template-columns: 0.7fr 1.3fr; gap: 10px; }
 .tour-skip-btn { padding: 11px 14px; border-radius: 12px; background: var(--glass-bg-subtle); border: var(--glass-border-subtle); color: var(--ink-secondary); font-weight: 700; font-size: 13.5px; cursor: pointer; }
 .tour-next-btn { padding: 11px 16px; border-radius: 12px; background: linear-gradient(135deg, #4E7CFF, #3B66E8); color: #FFFFFF; font-weight: 700; font-size: 14px; cursor: pointer; box-shadow: 0 6px 18px rgba(78, 124, 255, 0.35); }
+/* ===== PRODUCT MODAL V2 (RICH VISUAL MOCKUP REDESIGN) ===== */
+#pdModal {
+  width: min(940px, calc(100vw - 24px)) !important;
+  border-radius: 26px !important;
+  overflow: hidden;
+}
+#pdModal .dlg-grid {
+  grid-template-columns: 300px 1fr !important;
+  min-height: 510px;
+}
+@media (max-width: 820px) {
+  #pdModal .dlg-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+#pdModal .dlg-vis {
+  position: relative;
+  overflow: hidden;
+  padding: 26px 22px !important;
+  justify-content: space-between !important;
+  align-items: flex-start !important;
+  text-align: left;
+  color: #FFFFFF !important;
+}
+.dlg-vis-bg-img {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: cover !important;
+  z-index: 0;
+  opacity: 0.92;
+  transition: transform 0.5s ease;
+}
+#pdModal[open]:hover .dlg-vis-bg-img {
+  transform: scale(1.04);
+}
+.dlg-vis-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(8,12,24,0.35) 0%, rgba(8,12,24,0.55) 55%, rgba(8,12,24,0.92) 100%);
+  pointer-events: none;
+}
+.dlg-vis-wave {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.85;
+}
+.dlg-vis-top {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+}
+.dlg-vis-logo-box {
+  width: 68px;
+  height: 68px;
+  border-radius: 18px;
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+}
+.dlg-vis-logo-box img {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
+}
+.dlg-vis-title {
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.15;
+  color: #FFFFFF;
+  margin: 0;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+}
+.dlg-vis-tagline {
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.82);
+  margin: 0;
+}
+.dlg-vis-bullets {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  width: 100%;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+.dlg-vis-bullet {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.92);
+}
+.dlg-vis-bullet svg {
+  color: #60A5FA;
+  flex-shrink: 0;
+}
+
+#pdModal .dlg-feats {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+  margin-bottom: 14px !important;
+}
+#pdModal .dlg-feats li {
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 8px 10px;
+  font-size: 12px;
+  line-height: 1.35;
+}
+#pdModal .tier-btn {
+  position: relative;
+  overflow: hidden;
+  text-align: left;
+  align-items: flex-start !important;
+  padding: 14px 16px !important;
+}
+#pdModal .tier-grid.one .tier-btn {
+  min-height: 92px;
+  justify-content: center;
+}
+.tier-disc-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--green-soft);
+  color: var(--green);
+  font-size: 11px;
+  font-weight: 800;
+  margin-left: 6px;
+}
+.tier-wm-logo {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  opacity: 0.22;
+  pointer-events: none;
+}
 </style>
 </head>
 <body>
@@ -8058,9 +8224,12 @@ html[data-theme="dark"] .rv-filter-btn.active {
       <h3 class="dlg-name" id="pdName"></h3>
       <p class="dlg-sub" id="pdSub"></p>
       <p class="dlg-desc" id="pdDesc"></p>
-      <div class="dlg-ticket-pill">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="#5865F2" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
-        <span>Pour recevoir ton produit, crée un ticket sur notre Discord.</span>
+      <div class="dlg-ticket-pill" style="display:flex;align-items:center;justify-content:space-between;width:100%;gap:10px">
+        <div style="display:flex;align-items:center;gap:8px">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#5865F2" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+          <span>Pour recevoir ton produit, crée un ticket sur notre Discord.</span>
+        </div>
+        <a href="https://discord.gg/hWxTCnyVka" target="_blank" rel="noopener" style="color:var(--blue);font-weight:700;font-size:12px;white-space:nowrap;text-decoration:none">Accéder au Discord →</a>
       </div>
       <div id="geminiNotice" style="display:none;margin-bottom:12px;padding:10px 14px;border-radius:10px;background:rgba(78,124,255,0.08);border:1px solid rgba(78,124,255,0.22);font-size:12px;line-height:1.5;color:var(--ink)">
         <div style="font-weight:700;color:var(--blue);margin-bottom:3px;display:flex;align-items:center;gap:6px">
@@ -10240,10 +10409,77 @@ function openProduct(id, initialTierIdx = null) {
     selTier = bestIdx >= 0 ? bestIdx : 0;
   }
 
+  const PRODUCT_VISUALS = {
+    'gta-6': {
+      bg: 'linear-gradient(145deg, #2e1065 0%, #9d174d 45%, #f59e0b 100%)',
+      banner: '/logos/gta6-banner.jpg',
+      tagline: 'Vice City Next-Gen · PS5 Exclusif',
+      bullets: ['Monde ouvert ultra immersif', 'Profil PSN secondaire fourni', 'Livraison rapide via Discord']
+    },
+    'photoshop-2025': {
+      bg: 'radial-gradient(circle at 80% 75%, rgba(59, 130, 246, 0.55), transparent 55%), radial-gradient(circle at 20% 25%, rgba(139, 92, 246, 0.45), transparent 55%), #06122e',
+      tagline: 'Créez. Retouchez. Inspirez.',
+      bullets: ['Performances boostées', 'Outils IA Generative Fill', 'Installation PC & Mac simple']
+    },
+    'gemini-pro-18m': {
+      bg: 'radial-gradient(circle at 75% 75%, rgba(78, 124, 255, 0.55), transparent 55%), radial-gradient(circle at 20% 20%, rgba(168, 85, 247, 0.4), transparent 55%), #070d24',
+      tagline: 'IA Google Pro+ & 30 To.',
+      bullets: ['Modèles 1.5 & 2.0 Pro illimités', '2M tokens & Deep Research', 'Lien officiel vérifié 100%']
+    },
+    'spotify': {
+      bg: 'radial-gradient(circle at 75% 75%, rgba(22, 163, 74, 0.52), transparent 55%), radial-gradient(circle at 20% 25%, rgba(16, 185, 129, 0.35), transparent 55%), #041c10',
+      tagline: 'Musique sans pub, hors-ligne.',
+      bullets: ['Qualité audio maximale', 'Aucune coupure publicitaire', 'Garantie 12 mois complète']
+    },
+    'netflix': {
+      bg: 'radial-gradient(circle at 75% 75%, rgba(220, 38, 38, 0.52), transparent 55%), radial-gradient(circle at 25% 20%, rgba(153, 27, 27, 0.45), transparent 55%), #1a0508',
+      tagline: 'Cinéma & Séries en Ultra HD 4K.',
+      bullets: ['Streaming 4K HDR fluide', 'Multi-écrans & hors-ligne', 'Compte vérifié garanti']
+    },
+    'canva': {
+      bg: 'radial-gradient(circle at 75% 75%, rgba(6, 182, 212, 0.52), transparent 55%), radial-gradient(circle at 25% 20%, rgba(139, 92, 246, 0.5), transparent 55%), #0e132b',
+      tagline: 'Design Pro & Studio Magique.',
+      bullets: ['100M+ médias & templates', 'Suppression d\'arrière-plan 1 clic', 'Outils IA Canva Pro inclus']
+    },
+    'disneyplus': {
+      bg: 'radial-gradient(circle at 75% 75%, rgba(37, 99, 235, 0.55), transparent 55%), radial-gradient(circle at 20% 20%, rgba(14, 165, 233, 0.4), transparent 55%), #040d26',
+      tagline: 'Disney, Pixar, Marvel & Star Wars.',
+      bullets: ['Catalogue complet en 4K', 'Téléchargements illimités', 'Garantie 12 mois complète']
+    },
+    'chatgpt': {
+      bg: 'radial-gradient(circle at 75% 75%, rgba(16, 185, 129, 0.48), transparent 55%), radial-gradient(circle at 20% 20%, rgba(6, 182, 212, 0.32), transparent 55%), #061816',
+      tagline: 'Productivité & IA avancée.',
+      bullets: ['Accès rapide aux modèles GPT', 'Idéal code, rédaction & analyse', 'Support réactif 24/7']
+    }
+  };
+  const vTheme = PRODUCT_VISUALS[curProd.id] || {
+    bg: 'radial-gradient(circle at 75% 75%, rgba(78, 124, 255, 0.45), transparent 55%), radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.3), transparent 55%), #0a1124',
+    tagline: curProd.sub || 'Service officiel garanti',
+    bullets: (curProd.feat || []).slice(0, 3)
+  };
+
   const vis = $('#dlgVis');
-  vis.innerHTML = curProd.screenshot
-    ? `<img class="dlg-screenshot" src="${curProd.screenshot}" alt="${curProd.name}">`
-    : (curProd.img ? `<img src="${curProd.img}" alt="${curProd.name}">` : curProd.svg);
+  vis.style.background = vTheme.bg;
+  const logoSrc = curProd.img || '/logos/Yonix.png?v=2';
+  vis.innerHTML = `
+    ${vTheme.banner ? `<img class="dlg-vis-bg-img" src="${vTheme.banner}" alt="${curProd.name}">` : ''}
+    <div class="dlg-vis-overlay"></div>
+    <div class="dlg-vis-top">
+      <div class="dlg-vis-logo-box">
+        <img src="${logoSrc}" alt="${curProd.name}">
+      </div>
+      <h4 class="dlg-vis-title">${curProd.name}</h4>
+      <p class="dlg-vis-tagline">${vTheme.tagline}</p>
+    </div>
+    <div class="dlg-vis-bullets">
+      ${(vTheme.bullets || []).map(b => `
+        <div class="dlg-vis-bullet">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>${b}</span>
+        </div>
+      `).join('')}
+    </div>
+  `;
 
   $('#pdName').textContent = curProd.name;
   $('#pdSub').textContent = curProd.sub;
@@ -10366,15 +10602,24 @@ function renderTiers() {
   const cols = curProd.tiers.length === 3 ? 'three' : (curProd.tiers.length === 2 ? 'two' : (curProd.tiers.length === 1 ? 'one' : ''));
   tg.className = `tier-grid${cols ? ' ' + cols : ''}`;
   prevTierRect = null;
-  tg.innerHTML = `<div class="tier-glider" id="tierGridGlider" aria-hidden="true"></div>` + curProd.tiers.map((t, i) => `
+  tg.innerHTML = `<div class="tier-glider" id="tierGridGlider" aria-hidden="true"></div>` + curProd.tiers.map((t, i) => {
+    const pNum = parseFloat(String(t.price || '0').replace(/[^0-9.,]/g, '').replace(',', '.')) || 0;
+    const oNum = parseFloat(String(t.oldPrice || '0').replace(/[^0-9.,]/g, '').replace(',', '.')) || 0;
+    const pctOff = (oNum > pNum && oNum > 0) ? Math.round((1 - pNum / oNum) * 100) : 0;
+    return `
     <button type="button" class="tier-btn${i === selTier ? ' sel' : ''}" data-i="${i}">
-      ${t.best && curProd.tiers.length > 1 ? `<span class="tier-pop">Most Popular</span>` : ''}
+      ${t.best && curProd.tiers.length > 1 ? `<span class="tier-pop">Offre recommandée</span>` : ''}
       <span class="tier-dur">${t.dur}</span>
       ${t.oldPrice ? `<div class="tier-old-wrap"><del class="tier-old-price">${t.oldPrice}</del></div>` : ''}
-      <span class="tier-price">${t.price}</span>
+      <div style="display:flex;align-items:center">
+        <span class="tier-price">${t.price}</span>
+        ${pctOff > 0 ? `<span class="tier-disc-pill">-${pctOff}%</span>` : ''}
+      </div>
       ${t.note ? `<span class="tier-note">${t.note}</span>` : ''}
+      ${curProd.img ? `<img class="tier-wm-logo" src="${curProd.img}" alt="" aria-hidden="true">` : ''}
     </button>
-  `).join('');
+  `;
+  }).join('');
 
   $$('.tier-btn', tg).forEach(b => {
     b.addEventListener('click', () => {

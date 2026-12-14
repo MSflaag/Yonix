@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mentions Légales — YONIX</title>
+<meta name="theme-color" content="#0A0E17">
+<link rel="icon" type="image/png" href="/logos/Yonix.png?v=2">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+try {
+  var t = localStorage.getItem('yonix_theme');
+  if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+} catch (e) {}
+</script>
+<style>
+:root{--bg:#FAFBFF;--ink:#131826;--ink2:#475569;--blue:#4E7CFF;--glass:rgba(255,255,255,0.85);--border:rgba(226,232,240,0.9)}
+html[data-theme="dark"]{--bg:#0A0E17;--ink:#F1F5F9;--ink2:#94A3B8;--glass:rgba(17,24,39,0.82);--border:rgba(255,255,255,0.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif;line-height:1.65;min-height:100dvh;padding:32px 20px 60px}
+.wrap{max-width:780px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;text-decoration:none;color:var(--ink)}
+.brand img{width:34px;height:34px;border-radius:9px}
+.back{padding:8px 14px;border-radius:10px;background:var(--glass);border:1px solid var(--border);color:var(--ink);text-decoration:none;font-size:13.5px;font-weight:600}
+.card{background:var(--glass);backdrop-filter:blur(24px);border:1px solid var(--border);border-radius:22px;padding:30px 28px}
+h1{font-size:26px;font-weight:800;margin-bottom:6px}
+.sub{color:var(--ink2);font-size:13.5px;margin-bottom:24px}
+h2{font-size:16px;font-weight:700;margin:20px 0 8px;color:var(--blue)}
+p{font-size:14.5px;color:var(--ink2);margin-bottom:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a href="/" class="brand"><img src="/logos/Yonix.png?v=2" alt="YONIX"><span>YONIX</span></a>
+    <a href="/" class="back">← Retour à la boutique</a>
+  </div>
+  <div class="card">
+    <h1>Mentions Légales</h1>
+    <p class="sub">Informations légales — yonix.store</p>
+
+    <h2>1. Éditeur du site</h2>
+    <p>Le site <strong>yonix.store</strong> est édité par l'équipe YONIX. Contact &amp; support : serveur Discord officiel (<a href="https://discord.gg/hWxTCnyVka" target="_blank" rel="noopener" style="color:var(--blue)">discord.gg/hWxTCnyVka</a>).</p>
+
+    <h2>2. Hébergement</h2>
+    <p>Le site et ses fonctions API sont hébergés sur l'infrastructure cloud <strong>Vercel Inc.</strong>, 340 S Lemon Ave #4133, Walnut, CA 91789, USA.</p>
+
+    <h2>3. Données personnelles</h2>
+    <p>Les informations collectées lors de l'inscription ou du paiement (adresse email, identifiant Discord, historique de commandes) sont strictement nécessaires à la gestion de votre compte, à la livraison des services et à la sécurité des transactions.</p>
+
+    <h2>4. Paiements sécurisés</h2>
+    <p>Les transactions par carte bancaire et Apple Pay sont traitées via <strong>Stripe</strong> selon les normes de sécurité PCI-DSS en vigueur.</p>
+  </div>
+</div>
+</body>
+</html>

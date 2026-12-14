@@ -120,7 +120,14 @@ html[data-theme="dark"] .icon-sun { display: block; } html[data-theme="dark"] .i
 }
 @media (max-width: 600px) { .nav-wallet-pill { display: none !important; } }
 
-.wrap { max-width: 960px; margin: 0 auto; padding: 34px 20px 64px; }
+.wrap {
+  max-width: 960px; margin: 0 auto; padding: 34px 20px 64px;
+  animation: yonixPageEnter 0.44s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes yonixPageEnter {
+  0% { opacity: 0; transform: translateY(14px) scale(0.985); filter: blur(6px); }
+  100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
 
 .ck-grid {
   display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start;

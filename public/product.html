@@ -122,7 +122,19 @@ html[data-theme="dark"] .icon-sun { display: block; } html[data-theme="dark"] .i
 @media (max-width: 600px) { .nav-wallet-pill { display: none !important; } }
 
 /* Main Container */
-.wrap { max-width: 1060px; margin: 0 auto; padding: 30px 24px 72px; }
+.wrap {
+  max-width: 1060px; margin: 0 auto; padding: 30px 24px 72px;
+  animation: yonixPageEnter 0.44s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes yonixPageEnter {
+  0% { opacity: 0; transform: translateY(14px) scale(0.985); filter: blur(6px); }
+  100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+body.yonix-page-leaving {
+  opacity: 0; transform: scale(0.985) translateY(6px); filter: blur(6px);
+  transition: opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1), transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), filter 0.2s ease;
+  pointer-events: none;
+}
 
 /* Rounded Liquid Glass Breadcrumb */
 .crumb {
@@ -605,7 +617,12 @@ html[data-theme="dark"] .icon-sun { display: block; } html[data-theme="dark"] .i
         ...bf
       }]));
     } catch (e) {}
-    window.location.href = '/checkout.html?mode=direct';
+    document.body.classList.add('yonix-page-leaving');
+    setTimeout(() => { window.location.href = '/checkout.html?mode=direct'; }, 190);
+  });
+
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted) document.body.classList.remove('yonix-page-leaving');
   });
 
   window.switchInfoTab = function(tab, btn) {

@@ -7529,6 +7529,13 @@ html[data-theme="dark"] .rv-filter-btn.active {
   opacity: 0.22;
   pointer-events: none;
 }
+body.yonix-page-leaving {
+  opacity: 0 !important;
+  transform: scale(0.985) translateY(6px);
+  filter: blur(6px);
+  transition: opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1), transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), filter 0.22s ease;
+  pointer-events: none;
+}
 </style>
 </head>
 <body>
@@ -9453,7 +9460,7 @@ window.closeDialogSmooth = function closeDialogSmooth(dlg) {
         ...(orderPayload.clientEmail ? { clientEmail: orderPayload.clientEmail } : {})
       };
       sessionStorage.setItem('yonix_direct_checkout', JSON.stringify([directItem]));
-      window.location.href = '/checkout.html?mode=direct';
+      smoothNavigate('/checkout.html?mode=direct');
       return;
     } catch (e) {}
 
@@ -10418,8 +10425,16 @@ function setBuyBtnLabel(text) {
   else $('#dlgBuy').textContent = text;
 }
 
+function smoothNavigate(url) {
+  document.body.classList.add('yonix-page-leaving');
+  setTimeout(() => { window.location.href = url; }, 200);
+}
+window.addEventListener('pageshow', (e) => {
+  if (e.persisted) document.body.classList.remove('yonix-page-leaving');
+});
+
 function openProduct(id, initialTierIdx = null) {
-  window.location.href = `/product.html?id=${encodeURIComponent(id)}`;
+  smoothNavigate(`/product.html?id=${encodeURIComponent(id)}`);
   return;
   curProd = PRODUCTS.find(p => p.id === id);
   if (!curProd) return;
@@ -12397,7 +12412,7 @@ window.toast = toast;
   };
   window.checkoutCart = function() {
     if (!cart.length) return;
-    window.location.href = '/checkout.html?mode=cart';
+    smoothNavigate('/checkout.html?mode=cart');
     return;
     if (!window.CURRENT_USER_EMAIL) {
       if (window.closeCart) window.closeCart();

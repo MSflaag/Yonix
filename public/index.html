@@ -1032,9 +1032,12 @@ html[data-theme="dark"] .nav.scrolled .nav-in {
 .search-btn {
   position: absolute;
   right: 6px;
-  top: 50%;
-  transform: translateY(-50%);
-  padding: 9px 18px;
+  top: 6px;
+  bottom: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 18px;
   border-radius: 999px;
   font-weight: 600;
   font-size: 13.5px;
@@ -7865,7 +7868,7 @@ html[data-theme="light"] .cube-tile img {
     <!-- SEARCH BAR BELOW BUNDLE OFFER -->
     <div class="search-wrap rv" style="margin: 0 auto 36px;">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-      <input id="searchInput" type="search" placeholder="Rechercher un service… (GTA 6, Gemini, Photoshop, Spotify…)" autocomplete="off">
+      <input id="searchInput" type="search" placeholder="Rechercher un service" autocomplete="off">
       <button class="search-btn" onclick="applySearch()">Rechercher</button>
     </div>
 

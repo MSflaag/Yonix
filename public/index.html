@@ -75,10 +75,10 @@
   } catch (e) {}
 })();
 </script>
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="shortcut icon" href="/favicon.ico">
-<link rel="icon" id="dynamicFavicon" type="image/png" sizes="192x192" href="/logos/Yonix.png?v=3">
-<link rel="apple-touch-icon" sizes="180x180" href="/logos/Yonix.png?v=3">
+<link rel="icon" href="/favicon.ico?v=4" sizes="any">
+<link rel="shortcut icon" href="/favicon.ico?v=4">
+<link rel="icon" id="dynamicFavicon" type="image/png" sizes="192x192" href="/logos/Yonix-192.png?v=4">
+<link rel="apple-touch-icon" sizes="180x180" href="/logos/Yonix-192.png?v=4">
 <style>
 :root {
   --bg: #FAFBFF;
@@ -7789,7 +7789,7 @@ html[data-theme="light"] .cube-tile img {
               <span>GTA 6 PS5</span>
             </a>
             <a href="#boutique" class="cube-tile">
-              <img class="js-gemini-logo" src="/logos/Yonix.png?v=3" alt="Gemini Pro+">
+              <img class="js-gemini-logo" src="/logos/Yonix.png?v=4" alt="Gemini Pro+">
               <span>Gemini Pro+</span>
             </a>
             <a href="#boutique" class="cube-tile">
@@ -7813,7 +7813,7 @@ html[data-theme="light"] .cube-tile img {
               <span>Disney+</span>
             </a>
             <a href="#boutique" class="cube-tile">
-              <img class="js-chatgpt-logo" src="/logos/Yonix.png?v=3" alt="ChatGPT">
+              <img class="js-chatgpt-logo" src="/logos/Yonix.png?v=4" alt="ChatGPT">
               <span>ChatGPT</span>
             </a>
             <a href="#boutique" class="cube-tile">
@@ -8198,7 +8198,7 @@ html[data-theme="light"] .cube-tile img {
     <div class="roul-wheel-ring">
       <svg class="roul-wheel-svg" id="roulWheelSvg" viewBox="0 0 200 200" aria-hidden="true"></svg>
       <div class="roul-hub">
-        <img class="js-yonix-logo" src="/logos/Yonix.png?v=3" alt="YONIX">
+        <img class="js-yonix-logo" src="/logos/Yonix.png?v=4" alt="YONIX">
       </div>
     </div>
   </div>
@@ -8642,7 +8642,7 @@ const SPOOFER_SVG = `<svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3
 </svg>`;
 
 /* Populate brand and product logos from new colorful assets */
-RES_IMGS.Yonix = '/logos/Yonix.png?v=3';
+RES_IMGS.Yonix = '/logos/Yonix.png?v=4';
 RES_IMGS.gta6 = '/logos/gta6.png';
 RES_IMGS.gemini = '/logos/gemini.png';
 RES_IMGS.adobe = '/logos/adobe.png';
@@ -8655,13 +8655,20 @@ RES_IMGS.netflix = '/logos/netflix.png';
 RES_IMGS.crunchyroll = '/logos/crunchyroll.png';
 RES_IMGS.canva = '/logos/canva.png';
 RES_IMGS.disneyplus = '/logos/disneyplus.png';
-$$('.js-yonix-logo').forEach(el => { el.src = RES_IMGS.Yonix; });
+$$('.js-yonix-logo').forEach(el => {
+  if (el.closest('.brand-mark')) {
+    el.src = '/logos/Yonix-72.png?v=4';
+    el.srcset = '/logos/Yonix-72.png?v=4 1x, /logos/Yonix-144.png?v=4 2x';
+  } else {
+    el.src = RES_IMGS.Yonix;
+  }
+});
 $$('.js-gemini-logo').forEach(el => { el.src = RES_IMGS.gemini; });
 $$('.js-chatgpt-logo').forEach(el => { el.src = RES_IMGS.chatgpt; });
 $$('.js-cs2-logo').forEach(el => { el.src = RES_IMGS.csgo; });
 $$('.js-cheat-preview').forEach(el => { el.src = RES_IMGS.cheat_preview; });
 const fav = $('#dynamicFavicon');
-if (fav && RES_IMGS.Yonix) fav.href = RES_IMGS.Yonix;
+if (fav) fav.href = '/logos/Yonix-192.png?v=4';
 
 /* ===== PRODUCTS (Streamlined & Concise Official Services) ===== */
 const PRODUCTS = [
@@ -9504,7 +9511,7 @@ window.closeDialogSmooth = function closeDialogSmooth(dlg) {
         name: orderPayload.productName || 'Service YONIX',
         tier: orderPayload.tierName || 'Accès officiel',
         price: orderPayload.unitPriceRaw || orderPayload.basePriceRaw || orderPayload.priceRaw || '0€',
-        img: orderPayload.img || '/logos/Yonix.png?v=3',
+        img: orderPayload.img || '/logos/Yonix.png?v=4',
         quantity: orderPayload.quantity || 1,
         ...(orderPayload.downloadFile ? { downloadFile: orderPayload.downloadFile } : {}),
         ...(orderPayload.clientPrenom ? { clientPrenom: orderPayload.clientPrenom } : {}),
@@ -10554,7 +10561,7 @@ function openProduct(id, initialTierIdx = null) {
 
   const vis = $('#dlgVis');
   vis.style.background = vTheme.bg;
-  const logoSrc = curProd.img || '/logos/Yonix.png?v=3';
+  const logoSrc = curProd.img || '/logos/Yonix.png?v=4';
   vis.innerHTML = `
     ${vTheme.banner ? `<img class="dlg-vis-bg-img" src="${vTheme.banner}" alt="${curProd.name}">` : ''}
     <div class="dlg-vis-overlay"></div>

@@ -162,43 +162,27 @@
   transform: scale(1.06);
 }
 
-/* Multi-Reel Grid Layouts (True 1 / 3 / 5 / 10 Distinct CS2 Roulettes) */
+/* Full-Width Stacked Vertical Roulettes (1 / 3 / 5 / 10 perfectly aligned along center axis) */
 .bx-roulette-shell {
   position: relative;
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
   margin-bottom: 20px;
 }
-.bx-roulette-shell.cols-3 {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-.bx-roulette-shell.cols-5 {
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-}
-.bx-roulette-shell.cols-5 > .bx-lane:nth-child(1),
-.bx-roulette-shell.cols-5 > .bx-lane:nth-child(2),
-.bx-roulette-shell.cols-5 > .bx-lane:nth-child(3) { grid-column: span 2; }
-.bx-roulette-shell.cols-5 > .bx-lane:nth-child(4),
-.bx-roulette-shell.cols-5 > .bx-lane:nth-child(5) { grid-column: span 3; }
+.bx-roulette-shell.cols-1,
+.bx-roulette-shell.cols-3,
+.bx-roulette-shell.cols-5,
 .bx-roulette-shell.cols-10 {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-}
-@media (max-width: 1020px) {
-  .bx-roulette-shell.cols-3 { grid-template-columns: 1fr; }
-  .bx-roulette-shell.cols-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .bx-roulette-shell.cols-5 > .bx-lane { grid-column: span 1 !important; }
-  .bx-roulette-shell.cols-5 > .bx-lane:last-child { grid-column: span 2 !important; }
-}
-@media (max-width: 720px) {
-  .bx-roulette-shell.cols-5,
-  .bx-roulette-shell.cols-10 { grid-template-columns: 1fr; }
-  .bx-roulette-shell.cols-5 > .bx-lane:last-child { grid-column: span 1 !important; }
+  display: flex;
+  flex-direction: column;
+  width: 100%;
 }
 
 .bx-lane {
   position: relative;
+  width: 100%;
   height: 162px;
   border-radius: 22px;
   background: var(--bx-lane-bg);
@@ -213,7 +197,8 @@
   border-color: var(--stop-color, var(--bx-blue));
   box-shadow: 0 0 28px var(--stop-glow, rgba(78, 124, 255, 0.45)), inset 0 0 22px rgba(255, 255, 255, 0.08);
 }
-.bx-lane.compact { height: 112px; border-radius: 18px; }
+.bx-lane.compact-3 { height: 130px; border-radius: 20px; }
+.bx-lane.compact { height: 116px; border-radius: 18px; }
 .bx-lane.ultra { height: 98px; border-radius: 16px; }
 .bx-lane::before,
 .bx-lane::after {
@@ -221,18 +206,18 @@
   position: absolute;
   top: 0;
   bottom: 0;
-  width: 76px;
+  width: 96px;
   z-index: 12;
   pointer-events: none;
 }
 .bx-lane.compact::before,
 .bx-lane.compact::after,
 .bx-lane.ultra::before,
-.bx-lane.ultra::after { width: 42px; }
+.bx-lane.ultra::after { width: 64px; }
 .bx-lane::before { left: 0; background: linear-gradient(90deg, var(--bx-lane-fade), transparent); }
 .bx-lane::after { right: 0; background: linear-gradient(270deg, var(--bx-lane-fade), transparent); }
 @media (max-width: 640px) {
-  .bx-lane::before, .bx-lane::after { width: 32px; }
+  .bx-lane::before, .bx-lane::after { width: 34px; }
 }
 
 .bx-lane-num {
@@ -316,9 +301,16 @@
   overflow: hidden;
   transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
+.bx-lane.compact-3 .bx-slot {
+  width: 118px;
+  height: 104px;
+  padding: 8px 7px;
+  border-radius: 14px;
+}
+.bx-lane.compact-3 .bx-slot img { width: 36px; height: 36px; margin-bottom: 5px; }
 .bx-lane.compact .bx-slot {
-  width: 112px;
-  height: 92px;
+  width: 110px;
+  height: 94px;
   padding: 7px 6px;
   border-radius: 13px;
 }
@@ -459,7 +451,10 @@
 .bx-cube3d-wrap {
   position: relative;
   width: var(--cs, 128px);
-  height: var(--cs, 128px);
+  height: calc(var(--cs, 128px) * 0.87);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
   transform-style: preserve-3d;
   opacity: 0;
   will-change: transform, opacity;
@@ -904,9 +899,7 @@
 
   <!-- Stage Header -->
   <section class="bx-stage-head">
-    <div class="bx-box-visual">
-      <img id="boxHeroImg" src="/logos/boxes/box-starter.png" alt="Miaouss Box">
-    </div>
+    <div id="boxHero3DHost" aria-label="Modèle 3D interactif de la box" title="Glisse pour tourner · Clique pour relancer la chute"></div>
     <h1 id="boxTitle">Chargement…</h1>
     <div class="bx-stage-meta">
       <span id="boxCatBadge" class="bx-rar-pill" data-rarity="rare">Box</span>
@@ -1052,6 +1045,7 @@
 
 <script src="/yonix-nav-fx.js"></script>
 <script src="/yonix-sfx.js"></script>
+<script src="/box-3d.js"></script>
 <script src="/boxes-fx.js"></script>
 <script src="/yonix-music.js"></script>
 <script>
@@ -1106,16 +1100,18 @@
       return;
     }
     const modeCls = mult === 10 ? 'cols-10' : mult === 5 ? 'cols-5' : mult === 3 ? 'cols-3' : 'cols-1';
-    const laneCls = mult === 10 ? 'ultra' : mult > 1 ? 'compact' : '';
+    const laneCls = mult === 10 ? 'ultra' : mult === 5 ? 'compact' : mult === 3 ? 'compact-3' : '';
+    const slotW = mult === 10 ? 98 : mult === 5 ? 110 : mult === 3 ? 118 : 132;
+    const step = slotW + 10;
     shell.className = 'bx-roulette-shell ' + modeCls;
 
     const lanes = [];
     for (let l = 0; l < mult; l++) {
       const items = [];
-      for (let i = 0; i < 20; i++) {
+      for (let i = 0; i < 24; i++) {
         items.push(pool[(i + l * 3) % pool.length]);
       }
-      const offset = -240 - (l % 3) * 60;
+      const offset = -Math.round((l % 3) * (step * 0.45) + step * 2);
       lanes.push(`
         <div class="bx-lane ${laneCls}">
           ${mult > 1 ? `<span class="bx-lane-num">#${l + 1}</span>` : ''}
@@ -1267,7 +1263,10 @@
     userState = data.userState || null;
 
     document.title = `YONIX — ${currentBox.name}`;
-    document.getElementById('boxHeroImg').src = currentBox.image;
+    const heroHost = document.getElementById('boxHero3DHost');
+    if (heroHost && window.YonixBox3D) {
+      window.YonixBox3D.mountHeroStage(heroHost, currentBox);
+    }
     document.getElementById('boxTitle').textContent = currentBox.name;
     document.getElementById('boxUnitPriceLbl').textContent = `Prix unitaire : ${fmtEur(currentBox.price)}`;
     const cat = (data.categories || []).find((c) => c.id === currentBox.category);
@@ -1343,7 +1342,8 @@
 
     const shell = document.getElementById('rouletteShell');
     const isMob = window.innerWidth < 680;
-    const theme = getCrateTheme(currentBox?.category);
+    const preset = window.YonixBox3D ? window.YonixBox3D.getPreset(currentBox) : null;
+    const theme = preset ? { edge: preset.edge, glow: preset.glow } : getCrateTheme(currentBox?.category);
     const size = count === 1 ? (isMob ? 106 : 138)
       : count <= 3 ? (isMob ? 74 : 104)
       : count <= 5 ? (isMob ? 64 : 88)
@@ -1351,6 +1351,16 @@
     const dropDur = count === 1 ? 460 : count <= 5 ? 390 : 320;
     const stagger = count === 1 ? 0 : count <= 3 ? 165 : count <= 5 ? 115 : 78;
     const imgUrl = esc(currentBox?.image || '/logos/boxes/box-starter.png');
+    const modelMarkup = (window.YonixBox3D && currentBox)
+      ? window.YonixBox3D.createModelHtml(currentBox, size)
+      : `<div class="bx-cube3d">
+          <div class="bx-face bx-f-front"><img src="${imgUrl}" alt=""></div>
+          <div class="bx-face bx-f-back"><img src="${imgUrl}" alt=""></div>
+          <div class="bx-face bx-f-right"><img src="${imgUrl}" alt=""></div>
+          <div class="bx-face bx-f-left"><img src="${imgUrl}" alt=""></div>
+          <div class="bx-face bx-f-top"><img src="${imgUrl}" alt=""></div>
+          <div class="bx-face bx-f-bottom"></div>
+        </div>`;
 
     shell.className = 'bx-roulette-shell cols-1';
     shell.innerHTML = `
@@ -1361,16 +1371,7 @@
             <div class="bx-drop-slot" id="bds-${idx}" style="--drop-delay:${idx * stagger}ms;--drop-dur:${dropDur}ms">
               <div class="bx-drop-floor"></div>
               <div class="bx-shockwave"></div>
-              <div class="bx-cube3d-wrap">
-                <div class="bx-cube3d">
-                  <div class="bx-face bx-f-front"><img src="${imgUrl}" alt=""></div>
-                  <div class="bx-face bx-f-back"><img src="${imgUrl}" alt=""></div>
-                  <div class="bx-face bx-f-right"><img src="${imgUrl}" alt=""></div>
-                  <div class="bx-face bx-f-left"><img src="${imgUrl}" alt=""></div>
-                  <div class="bx-face bx-f-top"><img src="${imgUrl}" alt=""></div>
-                  <div class="bx-face bx-f-bottom"></div>
-                </div>
-              </div>
+              <div class="bx-cube3d-wrap">${modelMarkup}</div>
             </div>
           `).join('')}
         </div>
@@ -1467,8 +1468,8 @@
     } else {
       const n = reels.length;
       const modeCls = n >= 10 ? 'cols-10' : n >= 5 ? 'cols-5' : n >= 3 ? 'cols-3' : 'cols-1';
-      const laneCls = n >= 10 ? 'ultra' : n > 1 ? 'compact' : '';
-      const slotW = n >= 10 ? 98 : n > 1 ? 112 : 132;
+      const laneCls = n >= 10 ? 'ultra' : n >= 5 ? 'compact' : n >= 3 ? 'compact-3' : '';
+      const slotW = n >= 10 ? 98 : n >= 5 ? 110 : n >= 3 ? 118 : 132;
       const gap = 10;
       const step = slotW + gap;
       const padLeft = 10;

@@ -900,6 +900,65 @@ dialog.mg-dlg::backdrop { background: var(--bx-backdrop); backdrop-filter: blur(
   font-size: 13.5px;
   outline: none;
 }
+.mg-adm-adj {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr auto auto;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 12px;
+  padding: 12px;
+  border-radius: 16px;
+  background: var(--bx-surface);
+  border: 1px solid var(--bx-border);
+}
+@media (max-width: 720px) {
+  .mg-adm-adj { grid-template-columns: 1fr; }
+}
+@media (max-width: 880px) {
+  .mg-stage { order: -1; }
+}
+@media (max-width: 600px) {
+  .mg-hero { padding: 15px 14px; border-radius: 20px; gap: 12px; margin-bottom: 16px; }
+  .mg-hero-mascot { width: 46px; height: 46px; }
+  .mg-hero-title h1 { font-size: 21px; }
+  .mg-hero-title p { font-size: 12px; }
+  .mg-hero-actions { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+  #mgSfxToggleBtn { grid-column: 1 / -1; width: 100%; height: 36px !important; }
+  .mg-hero-actions .bx-btn-coral,
+  .mg-hero-actions .bx-btn-ghost { width: 100%; padding: 0 10px; height: 38px; font-size: 12.5px; justify-content: center; }
+  .mg-token-chip { height: 34px; padding: 0 10px; font-size: 12px; }
+  .mg-grid { gap: 10px; margin-bottom: 18px; }
+  .mg-card { padding: 10px; border-radius: 18px; }
+  .mg-card-art { margin-bottom: 8px; border-radius: 13px; }
+  .mg-card-status, .mg-card-rtp { top: 6px; font-size: 9px; padding: 2px 6px; }
+  .mg-card-status { left: 6px; }
+  .mg-card-rtp { right: 6px; }
+  .mg-card-name { font-size: 14.5px; }
+  .mg-card-pill { font-size: 10px; padding: 2px 8px; }
+  .mg-card-desc { font-size: 11px; line-height: 1.32; }
+  .mg-arena { padding: 12px; gap: 12px; border-radius: 20px; }
+  .mg-ctrl-panel { padding: 12px; gap: 11px; border-radius: 16px; }
+  .mg-bet-box input, .mg-input { font-size: 16px !important; }
+  .mg-stage { min-height: 295px; padding: 13px 10px; border-radius: 18px; }
+  .mg-stage-statbar { font-size: 11.5px; padding: 7px 10px; margin-bottom: 12px; }
+  .mines-grid { gap: 6px; }
+  .mines-cell { border-radius: 11px; }
+  .bj-table { padding: 12px 9px; gap: 12px; border-radius: 18px; }
+  .bj-cards { min-height: 94px; gap: 7px; }
+  .bj-card { width: 64px; height: 92px; padding: 6px; border-radius: 10px; }
+  .bj-card-corner { font-size: 12.5px; }
+  .tw-stack { gap: 5px; }
+  .tw-row { gap: 5px; grid-template-columns: 46px repeat(var(--tw-cols, 3), minmax(0, 1fr)) !important; }
+  .tw-row-tag { font-size: 10px; padding-right: 3px; }
+  .tw-tile { height: 35px; border-radius: 9px; font-size: 11px; }
+  .plinko-bins { gap: 2px; }
+  .plinko-bin { font-size: 7.5px; padding: 4px 1px; border-radius: 5px; letter-spacing: -0.04em; overflow: hidden; white-space: nowrap; }
+  .mg-pack-grid { grid-template-columns: 1fr; }
+  .mg-panel { padding: 14px; border-radius: 18px; }
+}
+@media (max-width: 440px) {
+  #navWalletPill { display: none !important; }
+}
 </style>
 </head>
 <body>
@@ -1479,7 +1538,7 @@ dialog.mg-dlg::backdrop { background: var(--bx-backdrop); backdrop-filter: blur(
           }
           return `<button type="button" class="${cls}" ${isCurrent ? `onclick="window.__towersPick(${c})"` : 'disabled'}>${lbl}</button>`;
         }).join('');
-        return `<div class="tw-row ${isCurrent ? 'is-current' : isCleared ? 'is-cleared' : ''}" style="grid-template-columns:60px repeat(${cols}, 1fr)">
+        return `<div class="tw-row ${isCurrent ? 'is-current' : isCleared ? 'is-cleared' : ''}" style="--tw-cols:${cols};grid-template-columns:60px repeat(${cols}, 1fr)">
           <span class="tw-row-tag">x${mult.toFixed(2)}</span>
           ${tiles}
         </div>`;
@@ -1715,7 +1774,7 @@ dialog.mg-dlg::backdrop { background: var(--bx-backdrop); backdrop-filter: blur(
     if (admPanel && admHost && Array.isArray(adminTickets)) {
       admPanel.style.display = 'block';
       const adjBar = `
-        <div style="display:grid;grid-template-columns:1.5fr 1fr 1fr auto auto;gap:8px;align-items:center;margin-bottom:12px;padding:12px;border-radius:16px;background:var(--bx-surface);border:1px solid var(--bx-border)">
+        <div class="mg-adm-adj">
           <input type="email" class="mg-input" id="mgAdmTokEmail" placeholder="Email joueur">
           <input type="number" class="mg-input" id="mgAdmTokAmt" min="1" step="50" placeholder="Jetons (ex: 500)">
           <input type="text" class="mg-input" id="mgAdmTokReason" placeholder="Motif" value="Ajustement Admin">

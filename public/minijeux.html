@@ -378,8 +378,8 @@ html[data-theme="light"] .mg-card {
   font-weight: 800;
 }
 .mg-chip-row {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 6px;
 }
 .mg-mini-btn {
@@ -507,16 +507,35 @@ html[data-theme="dark"] .mg-seg-btn.active {
 .mg-stage {
   border-radius: 22px;
   padding: 20px;
-  background: radial-gradient(circle at 50% 25%, rgba(23, 39, 82, 0.92), rgba(9, 15, 34, 0.96));
-  border: 1px solid rgba(147, 197, 253, 0.18);
+  background: radial-gradient(circle at 50% 25%, rgba(23, 39, 82, 0.94), rgba(8, 14, 32, 0.98));
+  border: 1px solid rgba(147, 197, 253, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10);
   color: #F8FAFC;
-  min-height: 410px;
+  min-height: 430px;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   position: relative;
   overflow: hidden;
+}
+.mg-stage.is-shake {
+  animation: mgStageShake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+@keyframes mgStageShake {
+  10%, 90% { transform: translate3d(-2px, 0, 0); }
+  20%, 80% { transform: translate3d(4px, 0, 0); }
+  30%, 50%, 70% { transform: translate3d(-6px, 0, 0); }
+  40%, 60% { transform: translate3d(6px, 0, 0); }
+}
+@keyframes mgPopReveal {
+  0%   { transform: scale(0.76); filter: brightness(1.6); }
+  55%  { transform: scale(1.10); }
+  100% { transform: scale(1); filter: brightness(1); }
+}
+@keyframes mgPulseRing {
+  0%   { box-shadow: 0 0 0 0 rgba(78, 124, 255, 0.55); }
+  100% { box-shadow: 0 0 0 14px rgba(78, 124, 255, 0); }
 }
 .mg-stage-statbar {
   width: 100%;
@@ -525,58 +544,84 @@ html[data-theme="dark"] .mg-seg-btn.active {
   justify-content: space-between;
   gap: 10px;
   flex-wrap: wrap;
-  margin-bottom: 14px;
-  padding: 8px 12px;
+  margin-bottom: 16px;
+  padding: 9px 14px;
   border-radius: 14px;
   background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.10);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   font-size: 12.5px;
 }
 
-/* Mines 5x5 Board */
+/* Mines 5x5 Tactile Glass Pods */
 .mines-grid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 9px;
-  width: min(370px, 100%);
+  gap: 10px;
+  width: min(390px, 100%);
 }
 .mines-cell {
   aspect-ratio: 1 / 1;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  border-radius: 15px;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.04));
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-bottom: 3px solid rgba(5, 10, 26, 0.58);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.18);
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: transform 0.16s ease, background 0.18s ease, border-color 0.18s ease;
+  transition: transform 0.14s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
 }
 .mines-cell:hover:not(:disabled) {
   transform: translateY(-2px);
-  background: rgba(78, 124, 255, 0.22);
-  border-color: rgba(147, 197, 253, 0.45);
+  background: linear-gradient(155deg, rgba(78, 124, 255, 0.28), rgba(78, 124, 255, 0.12));
+  border-color: rgba(147, 197, 253, 0.55);
+  box-shadow: 0 8px 20px rgba(78, 124, 255, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+.mines-cell:active:not(:disabled) {
+  transform: translateY(1px) scale(0.96);
 }
 .mines-cell.is-safe {
-  background: linear-gradient(145deg, rgba(59, 130, 246, 0.34), rgba(34, 197, 94, 0.24));
-  border-color: rgba(147, 197, 253, 0.72);
-  box-shadow: 0 0 20px rgba(78, 124, 255, 0.35);
+  background: radial-gradient(circle at 50% 35%, rgba(56, 189, 248, 0.42), rgba(37, 99, 235, 0.24));
+  border-color: rgba(125, 211, 252, 0.80);
+  border-bottom: 2px solid rgba(37, 99, 235, 0.65);
+  box-shadow: 0 0 22px rgba(56, 189, 248, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.4);
 }
 .mines-cell.is-bomb {
-  background: linear-gradient(145deg, rgba(239, 68, 68, 0.40), rgba(147, 51, 234, 0.30));
-  border-color: rgba(248, 113, 113, 0.85);
-  box-shadow: 0 0 24px rgba(239, 68, 68, 0.45);
+  background: radial-gradient(circle at 50% 40%, rgba(249, 115, 22, 0.52), rgba(147, 51, 234, 0.38));
+  border-color: rgba(251, 146, 60, 0.90);
+  border-bottom: 2px solid rgba(185, 28, 28, 0.7);
+  box-shadow: 0 0 26px rgba(249, 115, 22, 0.55);
 }
-.mines-cell.is-dim { opacity: 0.48; }
+.mines-cell.is-new {
+  animation: mgPopReveal 0.32s cubic-bezier(0.22, 1, 0.36, 1), mgPulseRing 0.55s ease-out;
+}
+.mines-cell.is-dim { opacity: 0.42; }
 
-/* Blackjack Table */
+/* Blackjack Emerald Felt Table */
 .bj-table {
   width: 100%;
-  max-width: 540px;
+  max-width: 580px;
+  padding: 20px 16px;
+  border-radius: 26px;
+  background: radial-gradient(ellipse at 50% 48%, rgba(16, 185, 129, 0.16), rgba(6, 78, 59, 0.10) 60%, rgba(15, 23, 42, 0.22) 100%);
+  border: 1.5px solid rgba(52, 211, 153, 0.26);
+  box-shadow: inset 0 0 36px rgba(16, 185, 129, 0.10);
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 18px;
   align-items: center;
+}
+.bj-felt-rule {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(110, 231, 183, 0.55);
+  border: 1px dashed rgba(110, 231, 183, 0.22);
+  padding: 4px 14px;
+  border-radius: 999px;
 }
 .bj-hand-wrap {
   width: 100%;
@@ -585,7 +630,7 @@ html[data-theme="dark"] .mg-seg-btn.active {
 .bj-hand-title {
   font-size: 12px;
   font-weight: 800;
-  color: #94A3B8;
+  color: #CBD5E1;
   margin-bottom: 10px;
   display: flex;
   align-items: center;
@@ -593,45 +638,57 @@ html[data-theme="dark"] .mg-seg-btn.active {
   gap: 8px;
 }
 .bj-score {
-  padding: 2px 10px;
+  padding: 3px 11px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   color: #FFFFFF;
+  font-weight: 900;
 }
 .bj-cards {
   display: flex;
   justify-content: center;
   gap: 10px;
   flex-wrap: wrap;
-  min-height: 106px;
+  min-height: 118px;
 }
 .bj-card {
-  width: 74px;
-  height: 106px;
-  border-radius: 13px;
-  background: linear-gradient(160deg, #FFFFFF, #E2E8F0);
+  width: 82px;
+  height: 118px;
+  border-radius: 14px;
+  background: linear-gradient(160deg, #FFFFFF, #EDF2F7);
+  border: 1px solid rgba(255, 255, 255, 0.95);
   color: #0F172A;
-  padding: 8px;
+  padding: 8px 9px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   font-weight: 900;
-  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45);
-  animation: bjDealIn 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.48), inset 0 1px 0 #FFFFFF;
+  animation: bjDealIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
+.bj-card-corner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 18px;
+  line-height: 1;
+}
+.bj-card-corner.is-bot { align-self: flex-end; transform: rotate(180deg); }
 @keyframes bjDealIn {
-  from { opacity: 0; transform: translateY(-10px) scale(0.92); }
-  to   { opacity: 1; transform: translateY(0) scale(1); }
+  from { opacity: 0; transform: translate3d(14px, -16px, 0) scale(0.88) rotate(-4deg); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
 }
 .bj-card.is-red { color: #DC2626; }
 .bj-card.is-back {
-  background: linear-gradient(145deg, #1E3A8A, #0F172A);
-  border: 1.5px solid rgba(147, 197, 253, 0.45);
-  color: #93C5FD;
+  background: repeating-linear-gradient(45deg, rgba(30, 58, 138, 0.9), rgba(30, 58, 138, 0.9) 6px, rgba(37, 99, 235, 0.78) 6px, rgba(37, 99, 235, 0.78) 12px);
+  border: 2px solid rgba(191, 219, 254, 0.7);
+  color: #FFFFFF;
   align-items: center;
   justify-content: center;
-  font-size: 13px;
-  letter-spacing: 0.08em;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
 }
 .bj-actions-row {
   display: flex;
@@ -640,90 +697,138 @@ html[data-theme="dark"] .mg-seg-btn.active {
   justify-content: center;
 }
 .bj-banner {
-  padding: 8px 16px;
+  padding: 9px 18px;
   border-radius: 999px;
-  font-size: 13px;
-  font-weight: 800;
+  font-size: 13.5px;
+  font-weight: 900;
+  animation: mgPopReveal 0.34s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.bj-banner.win  { background: rgba(34, 197, 94, 0.22); border: 1px solid rgba(74, 222, 128, 0.55); color: #86EFAC; }
-.bj-banner.lose { background: rgba(239, 68, 68, 0.22); border: 1px solid rgba(248, 113, 113, 0.55); color: #FCA5A5; }
-.bj-banner.push { background: rgba(148, 163, 184, 0.22); border: 1px solid rgba(203, 213, 225, 0.45); color: #E2E8F0; }
+.bj-banner.win  { background: rgba(34, 197, 94, 0.24); border: 1px solid rgba(74, 222, 128, 0.65); color: #86EFAC; box-shadow: 0 0 24px rgba(34, 197, 94, 0.25); }
+.bj-banner.lose { background: rgba(239, 68, 68, 0.24); border: 1px solid rgba(248, 113, 113, 0.65); color: #FCA5A5; }
+.bj-banner.push { background: rgba(148, 163, 184, 0.24); border: 1px solid rgba(203, 213, 225, 0.50); color: #E2E8F0; }
 
-/* Towers Stack */
+/* Towers Neon Arcade Stack */
 .tw-stack {
-  width: min(410px, 100%);
+  width: min(430px, 100%);
   display: flex;
   flex-direction: column-reverse;
   gap: 7px;
 }
 .tw-row {
   display: grid;
-  gap: 7px;
+  gap: 8px;
   align-items: center;
 }
 .tw-row-tag {
-  font-size: 11px;
+  font-size: 11.5px;
   font-weight: 800;
-  color: #94A3B8;
+  color: #64748B;
   text-align: right;
-  padding-right: 4px;
+  padding-right: 6px;
+  transition: color 0.2s ease;
 }
+.tw-row.is-cleared .tw-row-tag { color: #86EFAC; }
+.tw-row.is-current .tw-row-tag { color: #F472B6; }
 .tw-tile {
-  height: 39px;
-  border-radius: 11px;
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  height: 41px;
+  border-radius: 12px;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.04));
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-bottom: 2.5px solid rgba(5, 10, 26, 0.5);
   color: #E2E8F0;
   font-weight: 800;
   font-size: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: 5px;
   cursor: pointer;
-  transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+  transition: transform 0.15s ease, border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
 }
 .tw-row.is-current .tw-tile {
-  background: linear-gradient(145deg, rgba(139, 92, 246, 0.26), rgba(236, 72, 153, 0.20));
-  border-color: rgba(236, 72, 153, 0.65);
-  box-shadow: 0 0 14px rgba(236, 72, 153, 0.25);
+  background: linear-gradient(145deg, rgba(168, 85, 247, 0.30), rgba(236, 72, 153, 0.24));
+  border-color: rgba(244, 114, 182, 0.72);
+  box-shadow: 0 0 16px rgba(236, 72, 153, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.28);
 }
-.tw-row.is-current .tw-tile:hover { transform: translateY(-2px); }
+.tw-row.is-current .tw-tile:hover { transform: translateY(-2px); box-shadow: 0 0 22px rgba(236, 72, 153, 0.48); }
 .tw-tile.is-safe {
-  background: rgba(34, 197, 94, 0.24);
-  border-color: rgba(74, 222, 128, 0.7);
+  background: linear-gradient(145deg, rgba(34, 197, 94, 0.32), rgba(16, 185, 129, 0.20));
+  border-color: rgba(74, 222, 128, 0.80);
   color: #86EFAC;
 }
 .tw-tile.is-bomb {
-  background: rgba(239, 68, 68, 0.30);
-  border-color: rgba(248, 113, 113, 0.8);
+  background: linear-gradient(145deg, rgba(239, 68, 68, 0.38), rgba(147, 51, 234, 0.28));
+  border-color: rgba(248, 113, 113, 0.85);
   color: #FCA5A5;
 }
+.tw-tile.is-new { animation: mgPopReveal 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
 
 /* Plinko Canvas Stage */
+.plinko-wrap {
+  position: relative;
+  width: min(520px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
 #plinkoCanvas {
-  width: min(500px, 100%);
+  width: 100%;
   height: auto;
   display: block;
 }
 .plinko-bins {
-  width: min(490px, 100%);
+  width: 100%;
   display: grid;
-  gap: 3px;
+  gap: 4px;
   margin-top: 6px;
 }
 .plinko-bin {
-  padding: 5px 2px;
-  border-radius: 7px;
+  padding: 6px 2px;
+  border-radius: 8px;
   font-size: 10px;
-  font-weight: 800;
+  font-weight: 900;
   text-align: center;
-  background: rgba(59, 130, 246, 0.22);
-  border: 1px solid rgba(96, 165, 250, 0.38);
+  background: linear-gradient(180deg, rgba(59, 130, 246, 0.30), rgba(37, 99, 235, 0.16));
+  border: 1px solid rgba(96, 165, 250, 0.42);
+  border-bottom: 2.5px solid rgba(30, 58, 138, 0.65);
   color: #E0F2FE;
-  transition: transform 0.2s ease, background 0.2s ease;
+  transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), background 0.18s ease, box-shadow 0.18s ease;
 }
-.plinko-bin.is-hot { background: rgba(249, 115, 22, 0.32); border-color: rgba(251, 146, 60, 0.6); color: #FFEDD5; }
-.plinko-bin.is-hit { transform: scale(1.12) translateY(3px); background: #22C55E; color: #FFFFFF; border-color: #86EFAC; }
+.plinko-bin.is-mid {
+  background: linear-gradient(180deg, rgba(139, 92, 246, 0.34), rgba(109, 40, 217, 0.18));
+  border-color: rgba(167, 139, 250, 0.55);
+  color: #EDE9FE;
+}
+.plinko-bin.is-hot {
+  background: linear-gradient(180deg, rgba(249, 115, 22, 0.45), rgba(234, 88, 12, 0.25));
+  border-color: rgba(251, 146, 60, 0.72);
+  color: #FFEDD5;
+}
+.plinko-bin.is-hit {
+  transform: translateY(4px) scale(1.12);
+  background: linear-gradient(135deg, #22C55E, #16A34A);
+  color: #FFFFFF;
+  border-color: #86EFAC;
+  box-shadow: 0 0 18px rgba(34, 197, 94, 0.65);
+}
+.plinko-pop {
+  position: absolute;
+  bottom: 34px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(56, 189, 248, 0.6);
+  color: #7DD3FC;
+  font-size: 11.5px;
+  font-weight: 900;
+  pointer-events: none;
+  animation: plinkoPopUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes plinkoPopUp {
+  0%   { opacity: 0; transform: translate(-50%, 6px) scale(0.8); }
+  20%  { opacity: 1; transform: translate(-50%, -6px) scale(1.06); }
+  100% { opacity: 0; transform: translate(-50%, -34px) scale(0.96); }
+}
 
 /* Bottom Feeds */
 .mg-boards {
@@ -840,6 +945,7 @@ dialog.mg-dlg::backdrop { background: var(--bx-backdrop); backdrop-filter: blur(
     <div class="mg-hero-actions">
       <button type="button" class="bx-btn-coral" onclick="openBankModal('topup')">Recharger (Stripe)</button>
       <button type="button" class="bx-btn-ghost" onclick="openBankModal('withdraw')">Retirer / Convertir</button>
+      <button type="button" class="mg-mini-btn" id="mgSfxToggleBtn" onclick="window.__toggleSfx()" style="height:40px;padding:0 15px"></button>
     </div>
   </section>
 
@@ -933,10 +1039,132 @@ dialog.mg-dlg::backdrop { background: var(--bx-backdrop); backdrop-filter: blur(
   let plinkoRisk = 'medium';
   let bjLastResult = null;
   let lastMinesBoard = null;
+  let lastMinesCell = -1;
   let lastTowersBoard = null;
-  let lastPlinkoHit = null;
+  let lastTowersRow = -1;
+  let plinkoBalls = [];
+  let plinkoFlashes = [];
+  let plinkoRaf = null;
+  let plinkoQueue = Promise.resolve();
   let busy = false;
   let activeBankTab = 'topup';
+
+  // ─── STUDIO WEB AUDIO SFX ENGINE (Zero-latency procedural audio) ───
+  const YonixSFX = (() => {
+    let ctx = null;
+    let muted = false;
+    try { muted = localStorage.getItem('yonix_sfx_muted') === '1'; } catch (_) {}
+
+    function ac() {
+      if (muted) return null;
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      if (!ctx) ctx = new AC();
+      if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+      return ctx;
+    }
+
+    function tone(freq, dur, type = 'sine', vol = 0.14, delay = 0, endFreq = null) {
+      const c = ac();
+      if (!c) return;
+      const t0 = c.currentTime + delay;
+      const osc = c.createOscillator();
+      const g = c.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, t0);
+      if (endFreq) osc.frequency.exponentialRampToValueAtTime(Math.max(20, endFreq), t0 + dur);
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.linearRampToValueAtTime(vol, t0 + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      osc.connect(g);
+      g.connect(c.destination);
+      osc.start(t0);
+      osc.stop(t0 + dur + 0.03);
+    }
+
+    function noise(dur, filterFreq, filterType = 'lowpass', vol = 0.18, endFreq = null) {
+      const c = ac();
+      if (!c) return;
+      const len = Math.floor(c.sampleRate * dur);
+      const buf = c.createBuffer(1, len, c.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+      const src = c.createBufferSource();
+      src.buffer = buf;
+      const flt = c.createBiquadFilter();
+      flt.type = filterType;
+      flt.frequency.setValueAtTime(filterFreq, c.currentTime);
+      if (endFreq) flt.frequency.exponentialRampToValueAtTime(Math.max(40, endFreq), c.currentTime + dur);
+      const g = c.createGain();
+      g.gain.setValueAtTime(vol, c.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + dur);
+      src.connect(flt);
+      flt.connect(g);
+      g.connect(c.destination);
+      src.start();
+    }
+
+    return {
+      isMuted: () => muted,
+      toggle() {
+        muted = !muted;
+        try { localStorage.setItem('yonix_sfx_muted', muted ? '1' : '0'); } catch (_) {}
+        if (!muted) this.click();
+        return muted;
+      },
+      click() { tone(520, 0.055, 'triangle', 0.08, 0, 260); },
+      gem(streak = 1) {
+        const scale = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66, 1318.5, 1567.98];
+        const base = scale[Math.min(scale.length - 1, Math.max(0, streak - 1))];
+        tone(base, 0.16, 'sine', 0.15, 0);
+        tone(base * 1.5, 0.22, 'triangle', 0.09, 0.04);
+      },
+      bomb() {
+        tone(140, 0.42, 'sawtooth', 0.22, 0, 28);
+        tone(90, 0.50, 'sine', 0.25, 0, 24);
+        noise(0.55, 1100, 'lowpass', 0.30, 85);
+      },
+      cashout() {
+        [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, idx) => tone(f, 0.20, 'triangle', 0.12, idx * 0.055));
+      },
+      card() {
+        noise(0.065, 2200, 'bandpass', 0.14);
+        tone(220, 0.04, 'sine', 0.06, 0, 140);
+      },
+      win(isBig = false) {
+        const notes = isBig ? [523.25, 659.25, 783.99, 1046.5, 1318.5] : [440, 554.37, 659.25, 880];
+        notes.forEach((f, i) => tone(f, 0.24, 'triangle', 0.12, i * 0.065));
+      },
+      lose() {
+        tone(220, 0.18, 'triangle', 0.11, 0, 140);
+        tone(160, 0.28, 'sine', 0.12, 0.10, 95);
+      },
+      climb(floor = 1) {
+        const f = 360 * Math.pow(1.12, Math.max(0, floor - 1));
+        tone(f, 0.14, 'sine', 0.14, 0, f * 1.25);
+        tone(f * 2, 0.14, 'triangle', 0.06, 0.03);
+      },
+      peg(row = 0) {
+        const f = 640 + row * 38 + (Math.random() * 24 - 12);
+        tone(f, 0.045, 'sine', 0.065, 0, f * 0.86);
+      },
+      slot(mult = 1) {
+        if (mult >= 4) this.cashout();
+        else if (mult >= 1) { tone(660, 0.13, 'triangle', 0.12, 0); tone(880, 0.18, 'sine', 0.10, 0.05); }
+        else tone(260, 0.11, 'sine', 0.07, 0, 170);
+      },
+    };
+  })();
+
+  function syncSfxBtn() {
+    const btn = document.getElementById('mgSfxToggleBtn');
+    if (!btn) return;
+    const m = YonixSFX.isMuted();
+    btn.innerHTML = m
+      ? '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg><span>Son : OFF</span>'
+      : '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg><span>Son : ON</span>';
+  }
+  window.__toggleSfx = () => { YonixSFX.toggle(); syncSfxBtn(); };
 
   const GAME_META_FALLBACK = [
     { id: 'mines',     name: 'Mines',     tagline: 'Évite les bombes cachées et encaisse à tout moment.',     theme: 'violet-orange', rtp: '97.0 %', image: '/logos/minijeux/mines.webp',     available: true },
@@ -1138,6 +1366,14 @@ dialog.mg-dlg::backdrop { background: var(--bx-backdrop); backdrop-filter: blur(
     }
   }
 
+  function pulseStageShake() {
+    const st = document.getElementById('gameStageHost');
+    if (!st) return;
+    st.classList.remove('is-shake');
+    void st.offsetWidth;
+    st.classList.add('is-shake');
+  }
+
   function renderStage() {
     const stage = document.getElementById('gameStageHost');
     if (activeGame === 'mines') {
@@ -1148,26 +1384,28 @@ dialog.mg-dlg::backdrop { background: var(--bx-backdrop); backdrop-filter: blur(
       const cells = Array.from({ length: 25 }, (_, i) => {
         const isMine = mines.includes(i);
         const isRev = rev.has(i);
+        const isNew = (i === lastMinesCell) ? ' is-new' : '';
         let cls = 'mines-cell';
         let inner = '';
         if (g && isRev) {
-          cls += ' is-safe';
-          inner = '<svg width="24" height="24" viewBox="0 0 24 24" fill="#60A5FA" stroke="#E0F2FE" stroke-width="1.6"><polygon points="6 3 18 3 22 9 12 21 2 9"/></svg>';
+          cls += ' is-safe' + isNew;
+          inner = '<svg width="26" height="26" viewBox="0 0 24 24" fill="#38BDF8" stroke="#E0F2FE" stroke-width="1.5"><polygon points="6 3 18 3 22 9 12 21 2 9"/><polyline points="2 9 22 9" fill="none"/></svg>';
         } else if (!g && show) {
           if (isMine) {
-            cls += ' is-bomb' + (isRev ? '' : ' is-dim');
-            inner = '<svg width="22" height="22" viewBox="0 0 24 24" fill="#F97316" stroke="#FDE68A" stroke-width="1.8"><circle cx="11" cy="13" r="7"/><path d="M16 7l3-3"/></svg>';
+            cls += ' is-bomb' + (isRev ? isNew : ' is-dim');
+            inner = '<svg width="25" height="25" viewBox="0 0 24 24" fill="#FB923C" stroke="#FEF08A" stroke-width="1.7"><circle cx="11" cy="13" r="6.5"/><path d="M15.5 8.5L18.5 5.5" fill="none"/><path d="M19 3l1 2 2 1-2 1-1 2-1-2-2-1 2-1z" fill="#FDE047" stroke="none"/></svg>';
           } else {
             cls += ' is-safe' + (isRev ? '' : ' is-dim');
-            inner = '<svg width="22" height="22" viewBox="0 0 24 24" fill="#60A5FA" stroke="#E0F2FE" stroke-width="1.6"><polygon points="6 3 18 3 22 9 12 21 2 9"/></svg>';
+            inner = '<svg width="23" height="23" viewBox="0 0 24 24" fill="#38BDF8" stroke="#E0F2FE" stroke-width="1.5"><polygon points="6 3 18 3 22 9 12 21 2 9"/></svg>';
           }
         }
         return `<button type="button" class="${cls}" ${g && !isRev ? `onclick="window.__minesPick(${i})"` : 'disabled'}>${inner}</button>`;
       }).join('');
+      const gemsFound = g ? g.revealed.length : 0;
       stage.innerHTML = `
         <div class="mg-stage-statbar">
-          <span>Grille Mines <b>5×5</b></span>
-          <span>${g ? `Prochain palier : <b>x${g.nextMult.toFixed(2)}</b>` : 'Clique "Lancer Mines" pour commencer'}</span>
+          <span>Grille <b>5×5</b> · ${g ? `<b>${gemsFound}</b> gemme${gemsFound > 1 ? 's' : ''}` : `<b>${minesCount}</b> mine${minesCount > 1 ? 's' : ''}`}</span>
+          <span>${g ? `Multiplicateur : <b style="color:#38BDF8">x${g.currentMult.toFixed(2)}</b> · Prochain : <b>x${g.nextMult.toFixed(2)}</b>` : 'Clique sur "Lancer Mines" pour jouer'}</span>
         </div>
         <div class="mines-grid">${cells}</div>
       `;
@@ -1178,13 +1416,14 @@ dialog.mg-dlg::backdrop { background: var(--bx-backdrop); backdrop-filter: blur(
       const playerCards = g ? g.player : (res ? res.player : [{ r: 'K', s: '♥' }, { r: 'A', s: '♦' }]);
       const dTotal = g ? g.dealerVisibleTotal : (res ? res.dealerTotal : '?');
       const pTotal = g ? g.playerTotal : (res ? res.playerTotal : '21');
-      const cardHtml = (c) => {
-        if (c.hidden) return `<div class="bj-card is-back">YONIX</div>`;
+      const cardHtml = (c, idx) => {
+        const delay = `style="animation-delay:${idx * 75}ms"`;
+        if (c.hidden) return `<div class="bj-card is-back" ${delay}>YONIX</div>`;
         const isRed = c.s === '♥' || c.s === '♦';
-        return `<div class="bj-card ${isRed ? 'is-red' : ''}">
-          <div style="font-size:15px">${esc(c.r)}</div>
-          <div style="font-size:24px;text-align:center">${esc(c.s)}</div>
-          <div style="font-size:15px;text-align:right">${esc(c.r)}</div>
+        return `<div class="bj-card ${isRed ? 'is-red' : ''}" ${delay}>
+          <div class="bj-card-corner"><span>${esc(c.r)}</span><span style="font-size:11px">${esc(c.s)}</span></div>
+          <div style="font-size:26px;text-align:center;line-height:1">${esc(c.s)}</div>
+          <div class="bj-card-corner is-bot"><span>${esc(c.r)}</span><span style="font-size:11px">${esc(c.s)}</span></div>
         </div>`;
       };
       let banner = '';
@@ -1199,7 +1438,7 @@ dialog.mg-dlg::backdrop { background: var(--bx-backdrop); backdrop-filter: blur(
             <div class="bj-hand-title"><span>Croupier Miaouss</span><span class="bj-score">${dTotal}</span></div>
             <div class="bj-cards">${dealerCards.map(cardHtml).join('')}</div>
           </div>
-          ${banner}
+          ${banner || '<div class="bj-felt-rule">Blackjack paie 3 pour 2 · Croupier à 17</div>'}
           <div class="bj-hand-wrap">
             <div class="bj-hand-title"><span>Ta main</span><span class="bj-score">${pTotal}</span></div>
             <div class="bj-cards">${playerCards.map(cardHtml).join('')}</div>
@@ -1219,20 +1458,28 @@ dialog.mg-dlg::backdrop { background: var(--bx-backdrop); backdrop-filter: blur(
       const rowsHtml = Array.from({ length: rows }, (_, r) => {
         const mult = Math.floor(0.97 * Math.pow(stepFactor, r + 1) * 100) / 100;
         const isCurrent = g && r === level;
+        const isCleared = show && r < (show.picks?.length || 0) && !((show.revealedBombs?.[r] || []).includes(show.picks?.[r]));
+        const isNewRow = r === lastTowersRow;
         const pickedCol = show?.picks?.[r];
         const rowBombs = show?.revealedBombs?.[r] || [];
         const tiles = Array.from({ length: cols }, (_, c) => {
           let cls = 'tw-tile';
           let lbl = isCurrent ? 'Choisir' : '';
           if (show && r < (show.picks?.length || 0)) {
-            if (rowBombs.includes(c)) { cls += ' is-bomb'; lbl = 'Piège'; }
-            else if (pickedCol === c) { cls += ' is-safe'; lbl = 'Gemme'; }
+            if (rowBombs.includes(c)) {
+              cls += ' is-bomb' + (isNewRow && pickedCol === c ? ' is-new' : '');
+              lbl = '<svg width="16" height="16" viewBox="0 0 24 24" fill="#FB7185" stroke="#FECDD3" stroke-width="1.8"><circle cx="12" cy="13" r="6"/><path d="M16 7l3-3" fill="none"/></svg>';
+            } else if (pickedCol === c) {
+              cls += ' is-safe' + (isNewRow ? ' is-new' : '');
+              lbl = '<svg width="16" height="16" viewBox="0 0 24 24" fill="#4ADE80" stroke="#DCFCE7" stroke-width="1.6"><polygon points="6 3 18 3 22 9 12 21 2 9"/></svg>';
+            }
           } else if (!g && show && rowBombs.includes(c)) {
-            cls += ' is-bomb'; lbl = 'Piège';
+            cls += ' is-bomb';
+            lbl = '<svg width="14" height="14" viewBox="0 0 24 24" fill="#FB7185" opacity="0.65"><circle cx="12" cy="12" r="5.5"/></svg>';
           }
           return `<button type="button" class="${cls}" ${isCurrent ? `onclick="window.__towersPick(${c})"` : 'disabled'}>${lbl}</button>`;
         }).join('');
-        return `<div class="tw-row ${isCurrent ? 'is-current' : ''}" style="grid-template-columns:56px repeat(${cols}, 1fr)">
+        return `<div class="tw-row ${isCurrent ? 'is-current' : isCleared ? 'is-cleared' : ''}" style="grid-template-columns:60px repeat(${cols}, 1fr)">
           <span class="tw-row-tag">x${mult.toFixed(2)}</span>
           ${tiles}
         </div>`;
@@ -1240,8 +1487,8 @@ dialog.mg-dlg::backdrop { background: var(--bx-backdrop); backdrop-filter: blur(
 
       stage.innerHTML = `
         <div class="mg-stage-statbar">
-          <span>Tour ${rows} étages</span>
-          <span>${g ? `Prochain étage : <b>x${g.nextMult.toFixed(2)}</b>` : 'Gravis la tour sans toucher les pièges'}</span>
+          <span>Tour <b>${rows} étages</b></span>
+          <span>${g ? `Étage ${g.level}/${rows} · Prochain : <b style="color:#F472B6">x${g.nextMult.toFixed(2)}</b>` : 'Choisis ta difficulté et lance l\'ascension'}</span>
         </div>
         <div class="tw-stack">${rowsHtml}</div>
       `;
@@ -1250,27 +1497,46 @@ dialog.mg-dlg::backdrop { background: var(--bx-backdrop); backdrop-filter: blur(
       stage.innerHTML = `
         <div class="mg-stage-statbar">
           <span>Plinko · <b>${plinkoRows} lignes</b></span>
-          <span>Risque : <b>${plinkoRisk.toUpperCase()}</b></span>
+          <span>Multiplicateur max : <b style="color:#38BDF8">x${Math.max(...tbl)}</b> · Multi-billes actif</span>
         </div>
-        <canvas id="plinkoCanvas" width="520" height="330"></canvas>
-        <div class="plinko-bins" style="grid-template-columns:repeat(${tbl.length}, minmax(0, 1fr))">
-          ${tbl.map((m, i) => `<div class="plinko-bin ${m >= 4 ? 'is-hot' : ''} ${lastPlinkoHit === i ? 'is-hit' : ''}">${m}x</div>`).join('')}
+        <div class="plinko-wrap" id="plinkoWrap">
+          <canvas id="plinkoCanvas" width="520" height="330"></canvas>
+          <div class="plinko-bins" id="plinkoBinsRow" style="grid-template-columns:repeat(${tbl.length}, minmax(0, 1fr))">
+            ${tbl.map((m, i) => `<div class="plinko-bin ${m >= 4 ? 'is-hot' : m >= 1.4 ? 'is-mid' : ''}" data-bin="${i}">${m}x</div>`).join('')}
+          </div>
         </div>
       `;
       drawPlinkoBoard();
     }
   }
 
-  function drawPlinkoBoard(ballPos = null) {
+  function getPlinkoLayout(rows, W, H) {
+    const topY = 26, botY = H - 18;
+    const rowStep = (botY - topY) / rows;
+    const pegSpacing = Math.min(28, (W - 44) / (rows + 2));
+    return { topY, botY, rowStep, pegSpacing };
+  }
+
+  function drawPlinkoBoard() {
     const cv = document.getElementById('plinkoCanvas');
     if (!cv) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const W = 520, H = 330;
+    if (cv.width !== W * dpr || cv.height !== H * dpr) {
+      cv.width = W * dpr;
+      cv.height = H * dpr;
+    }
     const ctx = cv.getContext('2d');
-    const W = cv.width, H = cv.height;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
-    const topY = 26, botY = H - 22;
-    const rowStep = (botY - topY) / plinkoRows;
-    const pegSpacing = Math.min(28, (W - 44) / (plinkoRows + 2));
 
+    const now = performance.now();
+    const { topY, rowStep, pegSpacing } = getPlinkoLayout(plinkoRows, W, H);
+
+    // Purge expired flashes
+    plinkoFlashes = plinkoFlashes.filter((f) => now - f.t < 280);
+
+    // Draw Pegs
     for (let r = 0; r < plinkoRows; r++) {
       const pegsInRow = r + 3;
       const y = topY + r * rowStep;
@@ -1279,20 +1545,40 @@ dialog.mg-dlg::backdrop { background: var(--bx-backdrop); backdrop-filter: blur(
       for (let c = 0; c < pegsInRow; c++) {
         const x = startX + c * pegSpacing;
         ctx.beginPath();
-        ctx.arc(x, y, Math.max(2.6, pegSpacing * 0.14), 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(191, 219, 254, 0.85)';
+        ctx.arc(x, y, Math.max(2.8, pegSpacing * 0.145), 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(203, 213, 225, 0.88)';
         ctx.fill();
       }
     }
 
-    if (ballPos) {
+    // Draw Expanding Peg Hit Ripples
+    for (const f of plinkoFlashes) {
+      const p = (now - f.t) / 280;
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, 4 + p * 12, 0, Math.PI * 2);
+      ctx.strokeStyle = `rgba(56, 189, 248, ${(1 - p) * 0.85})`;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+
+    // Draw Active Falling Balls + Comet Trails
+    for (const b of plinkoBalls) {
+      for (let t = 0; t < b.trail.length; t++) {
+        const pt = b.trail[t];
+        const alpha = ((t + 1) / b.trail.length) * 0.36;
+        const rad = 2.5 + ((t + 1) / b.trail.length) * 3.8;
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, rad, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(56, 189, 248, ${alpha})`;
+        ctx.fill();
+      }
       ctx.save();
       ctx.beginPath();
-      ctx.arc(ballPos.x, ballPos.y, 12, 0, Math.PI * 2);
+      ctx.arc(b.x, b.y, 12, 0, Math.PI * 2);
       ctx.fillStyle = 'rgba(56, 189, 248, 0.28)';
       ctx.fill();
       ctx.beginPath();
-      ctx.arc(ballPos.x, ballPos.y, 6.5, 0, Math.PI * 2);
+      ctx.arc(b.x, b.y, 6.4, 0, Math.PI * 2);
       ctx.fillStyle = '#38BDF8';
       ctx.shadowColor = '#06B6D4';
       ctx.shadowBlur = 14;
@@ -1301,15 +1587,76 @@ dialog.mg-dlg::backdrop { background: var(--bx-backdrop); backdrop-filter: blur(
     }
   }
 
-  function animatePlinkoPath(drop) {
-    const cv = document.getElementById('plinkoCanvas');
-    if (!cv) return;
-    const W = cv.width, H = cv.height;
-    const topY = 26, botY = H - 22;
-    const rowStep = (botY - topY) / drop.rows;
-    const pegSpacing = Math.min(28, (W - 44) / (drop.rows + 2));
+  function stepPlinkoLoop(now) {
+    if (activeGame !== 'plinko') {
+      plinkoBalls = [];
+      plinkoRaf = null;
+      return;
+    }
+    const W = 520, H = 330;
+    const survivors = [];
 
-    const pts = [{ x: W / 2, y: 10 }];
+    for (const b of plinkoBalls) {
+      const elapsed = now - b.start;
+      const p = Math.min(1, elapsed / b.totalMs);
+      const segF = p * (b.pts.length - 1);
+      const idx = Math.min(b.pts.length - 2, Math.floor(segF));
+      const t = segF - idx;
+
+      while (b.lastRowHit < idx && b.lastRowHit < b.drop.rows) {
+        const r = b.lastRowHit;
+        b.lastRowHit++;
+        if (r >= 0) {
+          const hitPt = b.pts[r + 1] || b.pts[idx];
+          plinkoFlashes.push({ x: hitPt.x, y: hitPt.y, t: now });
+          YonixSFX.peg(r);
+        }
+      }
+
+      const pA = b.pts[idx], pB = b.pts[idx + 1];
+      const arcY = -Math.sin(t * Math.PI) * 7;
+      b.x = pA.x + (pB.x - pA.x) * t;
+      b.y = pA.y + (pB.y - pA.y) * t + arcY;
+      b.trail.push({ x: b.x, y: b.y });
+      if (b.trail.length > 8) b.trail.shift();
+
+      if (p < 1) {
+        survivors.push(b);
+      } else {
+        YonixSFX.slot(b.drop.mult);
+        const binEl = document.querySelector(`#plinkoBinsRow .plinko-bin[data-bin="${b.drop.bin}"]`);
+        if (binEl) {
+          binEl.classList.remove('is-hit');
+          void binEl.offsetWidth;
+          binEl.classList.add('is-hit');
+          setTimeout(() => binEl.classList.remove('is-hit'), 380);
+        }
+        const wrap = document.getElementById('plinkoWrap');
+        if (wrap && b.drop.payoutTokens > 0) {
+          const pop = document.createElement('div');
+          pop.className = 'plinko-pop';
+          pop.style.left = `${(b.x / W) * 100}%`;
+          pop.textContent = `+${b.drop.payoutTokens} J (x${b.drop.mult})`;
+          wrap.appendChild(pop);
+          setTimeout(() => pop.remove(), 920);
+        }
+        if (typeof b.onLanded === 'function') b.onLanded();
+      }
+    }
+
+    plinkoBalls = survivors;
+    drawPlinkoBoard();
+    if (plinkoBalls.length > 0 || plinkoFlashes.length > 0) {
+      plinkoRaf = requestAnimationFrame(stepPlinkoLoop);
+    } else {
+      plinkoRaf = null;
+    }
+  }
+
+  function animatePlinkoPath(drop, onLanded) {
+    const W = 520, H = 330;
+    const { topY, rowStep, pegSpacing } = getPlinkoLayout(drop.rows, W, H);
+    const pts = [{ x: W / 2 + (Math.random() * 4 - 2), y: 10 }];
     let offset = 0;
     for (let r = 0; r < drop.rows; r++) {
       offset += drop.path[r] === 1 ? 0.5 : -0.5;
@@ -1318,26 +1665,18 @@ dialog.mg-dlg::backdrop { background: var(--bx-backdrop); backdrop-filter: blur(
         y: topY + (r + 1) * rowStep,
       });
     }
-
-    const totalMs = 1150;
-    const start = performance.now();
-    function frame(now) {
-      const p = Math.min(1, (now - start) / totalMs);
-      const segF = p * (pts.length - 1);
-      const idx = Math.min(pts.length - 2, Math.floor(segF));
-      const t = segF - idx;
-      const a = pts[idx], b = pts[idx + 1];
-      const arcY = -Math.sin(t * Math.PI) * 6;
-      drawPlinkoBoard({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t + arcY });
-      if (p < 1) {
-        requestAnimationFrame(frame);
-      } else {
-        lastPlinkoHit = drop.bin;
-        renderStage();
-        if (drop.mult >= 1) toast(`Plinko x${drop.mult} : +${drop.payoutTokens} Jetons`);
-      }
-    }
-    requestAnimationFrame(frame);
+    plinkoBalls.push({
+      drop,
+      pts,
+      x: pts[0].x,
+      y: pts[0].y,
+      trail: [],
+      lastRowHit: -1,
+      start: performance.now(),
+      totalMs: drop.rows >= 16 ? 1250 : drop.rows >= 12 ? 1050 : 880,
+      onLanded,
+    });
+    if (!plinkoRaf) plinkoRaf = requestAnimationFrame(stepPlinkoLoop);
   }
 
   function renderArena() {
@@ -1424,35 +1763,51 @@ dialog.mg-dlg::backdrop { background: var(--bx-backdrop); backdrop-filter: blur(
     }
   };
 
-  // Interactive handlers
-  window.__setMinesCount = (n) => { minesCount = n; renderControls(); };
+  // Interactive handlers with SFX & Animations
+  window.__setMinesCount = (n) => { YonixSFX.click(); minesCount = n; renderControls(); renderStage(); };
   window.__minesStart = async () => {
     if (busy) return; busy = true;
+    YonixSFX.click();
     lastMinesBoard = null;
+    lastMinesCell = -1;
     const d = await apiPost({ action: 'mines_start', betTokens, minesCount });
     if (d && userState) userState.activeMines = d.game;
     busy = false; renderArena(); renderFeeds();
   };
   window.__minesPick = async (cell) => {
     if (busy) return; busy = true;
+    lastMinesCell = cell;
     const d = await apiPost({ action: 'mines_pick', cellIndex: cell });
     if (d && userState) {
-      if (d.status === 'playing') userState.activeMines = d.game;
-      else {
+      if (d.status === 'playing') {
+        userState.activeMines = d.game;
+        YonixSFX.gem(d.game.revealed.length);
+      } else {
         userState.activeMines = null;
         lastMinesBoard = d.game;
-        if (d.status === 'lost') toast('Mine touchée !', true);
-        else if (d.status === 'cashed_out') toast(`Grille complétée : +${d.payoutTokens} Jetons ✓`);
+        if (d.status === 'lost') {
+          YonixSFX.bomb();
+          toast('Mine touchée !', true);
+          renderArena();
+          pulseStageShake();
+        } else if (d.status === 'cashed_out') {
+          YonixSFX.cashout();
+          toast(`Grille complétée : +${d.payoutTokens} Jetons ✓`);
+          renderArena();
+        }
+        busy = false; renderFeeds(); return;
       }
     }
     busy = false; renderArena(); renderFeeds();
   };
   window.__minesCashout = async () => {
     if (busy) return; busy = true;
+    lastMinesCell = -1;
     const d = await apiPost({ action: 'mines_cashout' });
     if (d && userState) {
       userState.activeMines = null;
       lastMinesBoard = d.game;
+      YonixSFX.cashout();
       toast(`Encaissé x${d.mult.toFixed(2)} : +${d.payoutTokens} Jetons ✓`);
     }
     busy = false; renderArena(); renderFeeds();
@@ -1460,72 +1815,107 @@ dialog.mg-dlg::backdrop { background: var(--bx-backdrop); backdrop-filter: blur(
 
   window.__bjDeal = async () => {
     if (busy) return; busy = true;
+    YonixSFX.card();
     bjLastResult = null;
     const d = await apiPost({ action: 'bj_deal', betTokens });
     if (d && userState) {
-      if (d.status === 'playing') userState.activeBlackjack = d.game;
-      else { userState.activeBlackjack = null; bjLastResult = d.result; }
+      if (d.status === 'playing') {
+        userState.activeBlackjack = d.game;
+        setTimeout(() => YonixSFX.card(), 120);
+      } else {
+        userState.activeBlackjack = null;
+        bjLastResult = d.result;
+        if (d.result?.outcome === 'blackjack' || d.result?.outcome === 'win') YonixSFX.win(d.result.outcome === 'blackjack');
+        else if (d.result?.outcome === 'lose' || d.result?.outcome === 'bust') YonixSFX.lose();
+      }
     }
     busy = false; renderArena(); renderFeeds();
   };
   window.__bjAction = async (act) => {
     if (busy) return; busy = true;
+    YonixSFX.card();
     const d = await apiPost({ action: act });
     if (d && userState) {
-      if (d.status === 'playing') userState.activeBlackjack = d.game;
-      else { userState.activeBlackjack = null; bjLastResult = d.result; }
+      if (d.status === 'playing') {
+        userState.activeBlackjack = d.game;
+      } else {
+        userState.activeBlackjack = null;
+        bjLastResult = d.result;
+        if (d.result?.outcome === 'blackjack' || d.result?.outcome === 'win') YonixSFX.win(d.result.outcome === 'blackjack');
+        else if (d.result?.outcome === 'lose' || d.result?.outcome === 'bust') YonixSFX.lose();
+        else YonixSFX.click();
+      }
     }
     busy = false; renderArena(); renderFeeds();
   };
 
-  window.__setTowersMode = (m) => { towersMode = m; renderControls(); renderStage(); };
+  window.__setTowersMode = (m) => { YonixSFX.click(); towersMode = m; renderControls(); renderStage(); };
   window.__towersStart = async () => {
     if (busy) return; busy = true;
+    YonixSFX.click();
     lastTowersBoard = null;
+    lastTowersRow = -1;
     const d = await apiPost({ action: 'towers_start', betTokens, mode: towersMode });
     if (d && userState) userState.activeTowers = d.game;
     busy = false; renderArena();
   };
   window.__towersPick = async (col) => {
     if (busy) return; busy = true;
+    lastTowersRow = userState?.activeTowers?.level ?? -1;
     const d = await apiPost({ action: 'towers_pick', colIndex: col });
     if (d && userState) {
-      if (d.status === 'playing') userState.activeTowers = d.game;
-      else {
+      if (d.status === 'playing') {
+        userState.activeTowers = d.game;
+        YonixSFX.climb(d.game.level);
+      } else {
         userState.activeTowers = null;
         lastTowersBoard = d.game;
-        if (d.status === 'lost') toast('Piège touché !', true);
-        else toast(`Tour terminée : +${d.payoutTokens} Jetons ✓`);
+        if (d.status === 'lost') {
+          YonixSFX.bomb();
+          toast('Piège touché !', true);
+          renderArena();
+          pulseStageShake();
+        } else {
+          YonixSFX.cashout();
+          toast(`Tour terminée : +${d.payoutTokens} Jetons ✓`);
+          renderArena();
+        }
+        busy = false; renderFeeds(); return;
       }
     }
     busy = false; renderArena(); renderFeeds();
   };
   window.__towersCashout = async () => {
     if (busy) return; busy = true;
+    lastTowersRow = -1;
     const d = await apiPost({ action: 'towers_cashout' });
     if (d && userState) {
       userState.activeTowers = null;
       lastTowersBoard = d.game;
+      YonixSFX.cashout();
       toast(`Encaissé x${d.mult.toFixed(2)} : +${d.payoutTokens} Jetons ✓`);
     }
     busy = false; renderArena(); renderFeeds();
   };
 
   window.__setPlinkoOpts = (r, k) => {
+    YonixSFX.click();
     if (r) plinkoRows = r;
     if (k) plinkoRisk = k;
-    lastPlinkoHit = null;
+    plinkoBalls = [];
     renderArena();
   };
-  window.__plinkoDrop = async () => {
-    if (busy) return; busy = true;
-    lastPlinkoHit = null;
-    const d = await apiPost({ action: 'plinko_drop', betTokens, rows: plinkoRows, risk: plinkoRisk });
-    if (d?.drop) {
-      animatePlinkoPath(d.drop);
-      renderFeeds();
-    }
-    busy = false;
+  window.__plinkoDrop = () => {
+    YonixSFX.click();
+    const curBet = betTokens, curRows = plinkoRows, curRisk = plinkoRisk;
+    plinkoQueue = plinkoQueue.then(async () => {
+      const d = await apiPost({ action: 'plinko_drop', betTokens: curBet, rows: curRows, risk: curRisk });
+      if (d?.drop) {
+        animatePlinkoPath(d.drop, () => {
+          renderFeeds();
+        });
+      }
+    }).catch(() => {});
   };
 
   // Bank Modal
@@ -1630,6 +2020,7 @@ dialog.mg-dlg::backdrop { background: var(--bx-backdrop); backdrop-filter: blur(
   };
 
   async function init() {
+    syncSfxBtn();
     renderGamesGrid();
     renderArena();
     try {

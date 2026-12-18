@@ -36,12 +36,12 @@
         gap: 7px;
         padding: 9px 14px;
         border-radius: 999px;
-        background: var(--glass-bg, rgba(255,255,255,0.72));
+        background: var(--glass-bg, var(--bx-card, rgba(255,255,255,0.78)));
         backdrop-filter: blur(22px) saturate(180%);
         -webkit-backdrop-filter: blur(22px) saturate(180%);
-        border: var(--glass-border, 1px solid rgba(255,255,255,0.45));
+        border: 1px solid var(--bx-border-glass, rgba(255,255,255,0.45));
         box-shadow: 0 8px 24px rgba(10,16,32,0.18);
-        color: var(--ink, #111827);
+        color: var(--ink, var(--bx-ink, #111827));
         font-size: 12.5px;
         font-weight: 700;
         cursor: pointer;

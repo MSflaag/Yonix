@@ -4,10 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>YONIX — Mon Inventaire Miaouss Boxes</title>
-<meta name="theme-color" content="#FAFBFF">
+<meta name="theme-color" content="#0A0E17" id="metaThemeColor">
 <link rel="icon" href="/favicon.ico?v=8" sizes="any">
 <link rel="apple-touch-icon" sizes="180x180" href="/logos/Yonix-192.png?v=8">
 <link rel="icon" type="image/png" href="/logos/Yonix-48.png?v=8">
+<script>
+(function(){
+  try {
+    var saved = localStorage.getItem('yonix_theme');
+    var theme = (saved === 'light' || saved === 'dark') ? saved : 'dark';
+    document.documentElement.setAttribute('data-theme', theme);
+    var m = document.getElementById('metaThemeColor');
+    if (m) m.setAttribute('content', theme === 'dark' ? '#0A0E17' : '#FAFBFF');
+  } catch (e) {
+    document.documentElement.setAttribute('data-theme', 'dark');
+  }
+})();
+</script>
 <link rel="stylesheet" href="/boxes-theme.css">
 <style>
 .inv-head {
@@ -70,7 +83,7 @@
   height: 36px;
   padding: 0 12px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.88);
+  background: var(--bx-input-bg);
   border: 1px solid var(--bx-border);
   font-size: 12.5px;
   font-weight: 700;
@@ -131,8 +144,8 @@
   width: 62px;
   height: 62px;
   border-radius: 14px;
-  background: rgba(239, 246, 255, 0.85);
-  border: 1px solid rgba(78, 124, 255, 0.20);
+  background: var(--bx-soft-tint);
+  border: 1px solid rgba(78, 124, 255, 0.22);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -148,7 +161,7 @@
   justify-content: space-between;
   padding: 9px 12px;
   border-radius: 12px;
-  background: rgba(15, 23, 42, 0.04);
+  background: var(--bx-surface-2);
   border: 1px solid var(--bx-border);
   font-size: 12.5px;
   margin-bottom: 14px;
@@ -167,14 +180,14 @@
   gap: 8px;
   padding: 9px 12px;
   border-radius: 12px;
-  background: rgba(239, 246, 255, 0.92);
-  border: 1px solid rgba(37, 99, 235, 0.30);
+  background: var(--bx-soft-tint);
+  border: 1px solid rgba(78, 124, 255, 0.34);
   font-size: 12.5px;
   font-weight: 800;
 }
 .inv-key-code {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  color: #1D4ED8;
+  color: var(--bx-blue-ink);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -196,6 +209,10 @@
       <a href="/profile">Mon Profil</a>
     </nav>
     <div class="bx-nav-right">
+      <button type="button" class="bx-theme-btn" onclick="window.BoxFX?.toggleTheme()" aria-label="Basculer thème clair / sombre" title="Mode sombre / clair">
+        <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
       <a href="/inventory" class="bx-pill">
         <span>Disponibles</span>
         <b id="navInvCount" style="color:var(--bx-blue)">0</b>

@@ -4,12 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>YONIX — Miaouss Boxes</title>
-<meta name="theme-color" content="#FAFBFF">
+<meta name="theme-color" content="#0A0E17" id="metaThemeColor">
 <link rel="icon" href="/favicon.ico?v=8" sizes="any">
 <link rel="apple-touch-icon" sizes="180x180" href="/logos/Yonix-192.png?v=8">
 <link rel="icon" type="image/png" href="/logos/Yonix-48.png?v=8">
+<script>
+(function(){
+  try {
+    var saved = localStorage.getItem('yonix_theme');
+    var theme = (saved === 'light' || saved === 'dark') ? saved : 'dark';
+    document.documentElement.setAttribute('data-theme', theme);
+    var m = document.getElementById('metaThemeColor');
+    if (m) m.setAttribute('content', theme === 'dark' ? '#0A0E17' : '#FAFBFF');
+  } catch (e) {
+    document.documentElement.setAttribute('data-theme', 'dark');
+  }
+})();
+</script>
 <link rel="stylesheet" href="/boxes-theme.css">
-<script src="/boxes-catalog.js"></script>
 <style>
 .bx-head-bar {
   display: flex;
@@ -87,7 +99,7 @@
   padding: 26px 30px;
   border-radius: 24px;
   background: radial-gradient(circle at 88% 42%, rgba(78, 124, 255, 0.18), transparent 56%),
-              rgba(255, 255, 255, 0.80);
+              var(--bx-card);
   backdrop-filter: var(--bx-blur);
   -webkit-backdrop-filter: var(--bx-blur);
   border: 1px solid var(--bx-border-glass);
@@ -98,7 +110,7 @@
 .bx-featured:hover {
   border-color: var(--bx-border-glow);
   transform: translateY(-2px);
-  box-shadow: 0 24px 56px rgba(37, 99, 235, 0.16), inset 0 1px 0 rgba(255,255,255,1);
+  box-shadow: 0 24px 56px rgba(37, 99, 235, 0.18);
 }
 .bx-featured-art {
   width: 148px;
@@ -129,9 +141,9 @@
   width: 30px;
   height: 30px;
   border-radius: 9px;
-  background: rgba(255,255,255,0.92);
+  background: var(--bx-slot-bg);
   border: 1px solid var(--bx-border);
-  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -298,7 +310,7 @@
   gap: 10px;
   padding: 9px 12px;
   border-radius: 13px;
-  background: rgba(255,255,255,0.68);
+  background: var(--bx-row-bg);
   border: 1px solid var(--bx-border);
   font-size: 13px;
 }
@@ -321,6 +333,10 @@
       <a href="/profile">Mon Profil</a>
     </nav>
     <div class="bx-nav-right">
+      <button type="button" class="bx-theme-btn" onclick="window.BoxFX?.toggleTheme()" aria-label="Basculer thème clair / sombre" title="Mode sombre / clair">
+        <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
       <a href="/inventory" class="bx-pill">
         <span>Inventaire</span>
         <b id="navInvCount" style="color:var(--bx-blue)">0</b>
@@ -496,65 +512,32 @@
     if (recent.length) document.getElementById('recentDropsList').innerHTML = recent.slice(0, 10).map(rowHtml).join('');
   }
 
-  function applyBoxesData(d, triggerWarning) {
-    if (!d) return;
-    allBoxes = d.boxes || [];
-    cats = d.categories || window.YONIX_BOX_CATEGORIES || [];
-    userState = d.userState || null;
-
-    if (userState) {
-      document.getElementById('navWalletValue').textContent = fmtEur(userState.walletBalance);
-      document.getElementById('navInvCount').textContent = String(userState.inventoryCount || 0);
-      if (userState.isAdmin) document.getElementById('navAdminBtn').style.display = 'inline-flex';
-    }
-
-    const feat = allBoxes.find((b) => b.featured) || allBoxes[0];
-    renderFeatured(feat);
-    renderCats();
-    renderGrid();
-    renderDrops(d.recentDrops || [], d.topDrops || []);
-
-    if (triggerWarning) ensureWarningAccepted(userState, false);
-  }
-
   async function init() {
-    // 1. Instant 0ms render from prefetched cache OR static boxes-catalog.js
-    let renderedInstant = false;
-    try {
-      const raw = sessionStorage.getItem('yonix_boxes_cache_v2');
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (parsed?.data?.boxes?.length) {
-          applyBoxesData(parsed.data, false);
-          renderedInstant = true;
-        }
-      }
-    } catch (_) {}
-
-    if (!renderedInstant && Array.isArray(window.YONIX_BOXES_CATALOG)) {
-      applyBoxesData({
-        boxes: window.YONIX_BOXES_CATALOG,
-        categories: window.YONIX_BOX_CATEGORIES || [],
-        recentDrops: [],
-        topDrops: [],
-        userState: null,
-      }, false);
-      renderedInstant = true;
-    }
-
-    // 2. Background hydrate live API (stocks, user wallet/history, recent drops)
     try {
       const r = await fetch('/api/boxes', {
         credentials: 'same-origin',
         headers: getToken() ? { 'x-yonix-token': getToken() } : {},
       });
       const d = await r.json();
-      try { sessionStorage.setItem('yonix_boxes_cache_v2', JSON.stringify({ ts: Date.now(), data: d })); } catch (_) {}
-      applyBoxesData(d, true);
-    } catch (e) {
-      if (!renderedInstant) {
-        document.getElementById('boxesGrid').innerHTML = `<div style="grid-column:1/-1;text-align:center;color:#DC2626">Erreur de chargement des boxes.</div>`;
+      allBoxes = d.boxes || [];
+      cats = d.categories || [];
+      userState = d.userState || null;
+
+      if (userState) {
+        document.getElementById('navWalletValue').textContent = fmtEur(userState.walletBalance);
+        document.getElementById('navInvCount').textContent = String(userState.inventoryCount || 0);
+        if (userState.isAdmin) document.getElementById('navAdminBtn').style.display = 'inline-flex';
       }
+
+      const feat = allBoxes.find((b) => b.featured) || allBoxes[0];
+      renderFeatured(feat);
+      renderCats();
+      renderGrid();
+      renderDrops(d.recentDrops || [], d.topDrops || []);
+
+      await ensureWarningAccepted(userState, false);
+    } catch (e) {
+      document.getElementById('boxesGrid').innerHTML = `<div style="grid-column:1/-1;text-align:center;color:#DC2626">Erreur de chargement des boxes.</div>`;
     }
   }
 

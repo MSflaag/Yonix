@@ -75,11 +75,11 @@
         scrollbar-width: none;
         padding: 5px !important;
         border-radius: 18px !important;
-        background: rgba(255, 255, 255, 0.72) !important;
+        background: var(--bx-card, rgba(255, 255, 255, 0.72)) !important;
         backdrop-filter: blur(22px) saturate(190%) !important;
         -webkit-backdrop-filter: blur(22px) saturate(190%) !important;
-        border: 1px solid rgba(255, 255, 255, 0.92) !important;
-        box-shadow: 0 10px 28px -8px rgba(15, 23, 42, 0.10), inset 0 1px 0 rgba(255, 255, 255, 1) !important;
+        border: 1px solid var(--bx-border-glass, rgba(255, 255, 255, 0.92)) !important;
+        box-shadow: var(--bx-shadow, 0 10px 28px -8px rgba(15, 23, 42, 0.10)) !important;
         gap: 4px !important;
       }
       .ynx-glass-bar::-webkit-scrollbar { display: none; }
@@ -93,7 +93,7 @@
         flex-shrink: 0;
       }
       .ynx-glass-bar > button.active {
-        color: #1D4ED8 !important;
+        color: var(--bx-blue-ink, #1D4ED8) !important;
         font-weight: 800 !important;
       }
       .ynx-bar-glider {
@@ -116,6 +116,11 @@
           transform 0.52s cubic-bezier(0.22, 1.28, 0.36, 1),
           width 0.46s cubic-bezier(0.22, 1.2, 0.36, 1),
           opacity 0.2s ease;
+      }
+      html[data-theme="dark"] .ynx-bar-glider {
+        background: linear-gradient(165deg, rgba(78, 124, 255, 0.28), rgba(37, 99, 235, 0.16));
+        border-color: rgba(147, 197, 253, 0.38);
+        box-shadow: 0 6px 18px rgba(37, 99, 235, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.22);
       }
       .ynx-bar-glider.is-ready { opacity: 1; }
 
@@ -421,7 +426,8 @@
         { href: '/#faq', label: 'FAQ', match: false },
         { href: '/profile', label: 'Mon Profil', match: p.startsWith('/profile') },
       ];
-      drawer.innerHTML = items.map((it) => `<a href="${it.href}" class="${it.match ? 'active' : ''}">${it.label}</a>`).join('');
+      drawer.innerHTML = items.map((it) => `<a href="${it.href}" class="${it.match ? 'active' : ''}">${it.label}</a>`).join('') +
+        `<button type="button" id="ynxDrawerThemeBtn" style="display:flex;align-items:center;justify-content:space-between;padding:11px 14px;border-radius:13px;font-size:14.5px;font-weight:700;color:inherit;background:transparent;border:none;cursor:pointer;text-align:left;width:100%"><span>Thème (Sombre / Clair)</span></button>`;
       document.body.appendChild(backdrop);
       document.body.appendChild(drawer);
 
@@ -429,6 +435,20 @@
         drawer.classList.remove('open');
         backdrop.classList.remove('open');
       };
+      const themeBtnDrawer = document.getElementById('ynxDrawerThemeBtn');
+      if (themeBtnDrawer) {
+        themeBtnDrawer.addEventListener('click', () => {
+          if (window.BoxFX?.toggleTheme) window.BoxFX.toggleTheme();
+          else if (typeof window.toggleTheme === 'function') window.toggleTheme();
+          else {
+            const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+            const next = cur === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', next);
+            try { localStorage.setItem('yonix_theme', next); } catch (_) {}
+          }
+          close();
+        });
+      }
       ham.addEventListener('click', (e) => {
         e.stopPropagation();
         const open = !drawer.classList.contains('open');
@@ -476,62 +496,4 @@
       } else {
         initNavbarLiquid();
       }
-
-      // Background preloader for Miaouss Boxes (/boxes, /box, API & 3D assets -> 0ms render)
-      (function setupBoxesPreload() {
-        let preloaded = false;
-        function runPreload() {
-          if (preloaded) return;
-          preloaded = true;
-          try {
-            ['/boxes-theme.css', '/boxes-catalog.js', '/boxes-fx.js', '/boxes', '/box'].forEach((href) => {
-              if (!document.querySelector(`link[rel="prefetch"][href="${href}"]`)) {
-                const l = document.createElement('link');
-                l.rel = 'prefetch';
-                l.href = href;
-                document.head.appendChild(l);
-              }
-            });
-            [
-              '/logos/boxes/box-limited.png',
-              '/logos/boxes/box-starter.png',
-              '/logos/boxes/box-premium.png',
-              '/logos/boxes/box-rare.png',
-              '/logos/boxes/box-legendary.png',
-              '/logos/boxes/box-exclusive.png',
-              '/logos/miaouss/miaouss-warning.png',
-              '/logos/miaouss/miaouss-2.png',
-              '/logos/miaouss/miaouss-coins.png',
-            ].forEach((src) => { const im = new Image(); im.src = src; });
-
-            if (!location.pathname.startsWith('/boxes') && !location.pathname.startsWith('/box')) {
-              const tok = (() => { try { return localStorage.getItem('yonix_token') || sessionStorage.getItem('yonix_token') || ''; } catch (_) { return ''; } })();
-              fetch('/api/boxes', {
-                credentials: 'same-origin',
-                headers: tok ? { 'x-yonix-token': tok } : {},
-              })
-                .then((r) => (r.ok ? r.json() : null))
-                .then((d) => {
-                  if (d && Array.isArray(d.boxes)) {
-                    try {
-                      sessionStorage.setItem('yonix_boxes_cache_v2', JSON.stringify({ ts: Date.now(), data: d }));
-                    } catch (_) {}
-                  }
-                })
-                .catch(() => {});
-            }
-          } catch (_) {}
-        }
-
-        // Trigger gently after idle AND immediately on hover/touch of any /boxes link
-        if (typeof requestIdleCallback === 'function') requestIdleCallback(runPreload, { timeout: 1200 });
-        else setTimeout(runPreload, 450);
-
-        document.addEventListener('pointerover', (e) => {
-          if (e.target.closest('a[href^="/boxes"], a[href^="/box"]')) runPreload();
-        }, { passive: true });
-        document.addEventListener('touchstart', (e) => {
-          if (e.target.closest('a[href^="/boxes"], a[href^="/box"]')) runPreload();
-        }, { passive: true });
-      })();
     })();

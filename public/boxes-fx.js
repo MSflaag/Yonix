@@ -96,6 +96,16 @@
     },
     esc: (s) => String(s || '').replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m])),
     fmtEur: (n) => Number(n || 0).toFixed(2).replace('.', ',') + ' €',
+    toggleTheme: () => {
+      const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      const next = cur === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem('yonix_theme', next); } catch (_) {}
+      const m = document.getElementById('metaThemeColor');
+      if (m) m.setAttribute('content', next === 'dark' ? '#0A0E17' : '#FAFBFF');
+      if (window.BoxFX?.toast) window.BoxFX.toast(next === 'dark' ? 'Mode sombre activé' : 'Mode clair activé');
+      return next;
+    },
   };
 
   // Ambient liquid-glass blue dust particles + burst helper
@@ -176,23 +186,23 @@
         dlg.className = 'bx-modal';
         dlg.innerHTML = `
           <div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px">
-            <img src="/logos/miaouss/miaouss-warning.png" alt="Miaouss Prévention" style="width:128px;height:128px;object-fit:contain;filter:drop-shadow(0 10px 22px rgba(15,23,42,0.22))">
-            <span style="padding:4px 12px;border-radius:999px;background:rgba(220,38,38,0.10);border:1px solid rgba(220,38,38,0.32);color:#DC2626;font-size:11.5px;font-weight:800;letter-spacing:0.04em;text-transform:uppercase">Prévention Miaouss · 18+</span>
+            <img src="/logos/miaouss/miaouss-warning.png" alt="Miaouss Prévention" style="width:128px;height:128px;object-fit:contain;filter:drop-shadow(0 10px 22px rgba(15,23,42,0.28))">
+            <span style="padding:4px 12px;border-radius:999px;background:rgba(220,38,38,0.12);border:1px solid rgba(220,38,38,0.34);color:var(--bx-danger);font-size:11.5px;font-weight:800;letter-spacing:0.04em;text-transform:uppercase">Prévention Miaouss · 18+</span>
             <h2 style="font-size:21px;font-weight:800;line-height:1.2;color:var(--bx-ink)">Joue responsable sur Miaouss Boxes</h2>
             <p style="font-size:13.5px;color:var(--bx-muted);line-height:1.5;max-width:380px">
               Miaouss te prévient : les tirages sont aléatoires et rares pour le profit. Ne mise que l'argent que tu peux te permettre de perdre. Le solde boutique n'est jamais misable.
             </p>
-            <div style="width:100%;background:rgba(239,246,255,0.75);border:1px solid rgba(78,124,255,0.22);border-radius:14px;padding:12px;text-align:left">
+            <div style="width:100%;background:var(--bx-soft-tint);border:1px solid rgba(78,124,255,0.26);border-radius:14px;padding:12px;text-align:left">
               <label style="display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12.5px;font-weight:700;margin-bottom:10px;color:var(--bx-ink)">
                 <span>Limite journalière max (€)</span>
-                <input id="warnLimitInput" type="number" min="5" max="2500" step="5" value="${Number(userState?.dailyLimit) || 250}" style="width:94px;padding:6px 10px;border-radius:9px;background:#FFFFFF;border:1px solid var(--bx-border-glow);color:var(--bx-ink);text-align:right;font-weight:800">
+                <input id="warnLimitInput" type="number" min="5" max="2500" step="5" value="${Number(userState?.dailyLimit) || 250}" style="width:94px;padding:6px 10px;border-radius:9px;background:var(--bx-input-bg);border:1px solid var(--bx-border-glow);color:var(--bx-ink);text-align:right;font-weight:800">
               </label>
               <label style="display:flex;align-items:flex-start;gap:9px;font-size:12.5px;color:var(--bx-ink);cursor:pointer">
                 <input id="warnAgeCheck" type="checkbox" style="margin-top:3px;accent-color:#2563EB;width:16px;height:16px">
                 <span>Je certifie avoir <b>18 ans ou plus</b> et j'accepte ces règles de jeu responsable.</span>
               </label>
             </div>
-            <div id="warnErr" style="display:none;color:#DC2626;font-size:12px;font-weight:700"></div>
+            <div id="warnErr" style="display:none;color:var(--bx-danger);font-size:12px;font-weight:700"></div>
             <div style="display:flex;gap:10px;width:100%;margin-top:4px">
               <a href="/" class="bx-btn-ghost" style="flex:1">Quitter</a>
               <button type="button" id="warnAcceptBtn" class="bx-btn-coral" style="flex:1.6">J'ai compris</button>

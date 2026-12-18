@@ -4,12 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>YONIX — Ouverture Miaouss Box</title>
-<meta name="theme-color" content="#FAFBFF">
+<meta name="theme-color" content="#0A0E17" id="metaThemeColor">
 <link rel="icon" href="/favicon.ico?v=8" sizes="any">
 <link rel="apple-touch-icon" sizes="180x180" href="/logos/Yonix-192.png?v=8">
 <link rel="icon" type="image/png" href="/logos/Yonix-48.png?v=8">
+<script>
+(function(){
+  try {
+    var saved = localStorage.getItem('yonix_theme');
+    var theme = (saved === 'light' || saved === 'dark') ? saved : 'dark';
+    document.documentElement.setAttribute('data-theme', theme);
+    var m = document.getElementById('metaThemeColor');
+    if (m) m.setAttribute('content', theme === 'dark' ? '#0A0E17' : '#FAFBFF');
+  } catch (e) {
+    document.documentElement.setAttribute('data-theme', 'dark');
+  }
+})();
+</script>
 <link rel="stylesheet" href="/boxes-theme.css">
-<script src="/boxes-catalog.js"></script>
 <style>
 .bx-subbar {
   display: flex;
@@ -28,13 +40,13 @@
   color: var(--bx-muted);
   padding: 7px 14px;
   border-radius: 999px;
-  background: rgba(255,255,255,0.78);
+  background: var(--bx-pill-bg);
   backdrop-filter: blur(14px);
   border: 1px solid var(--bx-border);
-  box-shadow: 0 4px 12px rgba(15,23,42,0.05);
+  box-shadow: 0 4px 12px rgba(15,23,42,0.06);
   transition: all 0.18s ease;
 }
-.bx-back-link:hover { color: var(--bx-ink); border-color: var(--bx-border-glow); background: #FFFFFF; }
+.bx-back-link:hover { color: var(--bx-ink); border-color: var(--bx-border-glow); background: var(--bx-pill-hover); }
 
 .bx-controls-row {
   display: flex;
@@ -49,16 +61,16 @@
   height: 36px;
   padding: 0 14px;
   border-radius: 999px;
-  background: rgba(255,255,255,0.78);
+  background: var(--bx-pill-bg);
   backdrop-filter: blur(14px);
   border: 1px solid var(--bx-border);
-  box-shadow: 0 4px 12px rgba(15,23,42,0.05);
+  box-shadow: 0 4px 12px rgba(15,23,42,0.06);
   font-size: 12.5px;
   font-weight: 700;
   color: var(--bx-muted);
   transition: all 0.2s ease;
 }
-.bx-toggle-btn:hover { color: var(--bx-ink); border-color: var(--bx-border-glow); background: #FFFFFF; }
+.bx-toggle-btn:hover { color: var(--bx-ink); border-color: var(--bx-border-glow); background: var(--bx-pill-hover); }
 .bx-toggle-btn.on {
   color: #FFFFFF;
   background: linear-gradient(135deg, var(--bx-coral-2), var(--bx-blue));
@@ -134,14 +146,14 @@
   justify-content: center;
   font-size: 13px;
   font-weight: 800;
-  background: rgba(255,255,255,0.82);
+  background: var(--bx-pill-bg);
   backdrop-filter: blur(14px);
   border: 1px solid var(--bx-border);
   box-shadow: 0 4px 12px rgba(15,23,42,0.06);
   color: var(--bx-muted);
   transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.bx-mult:hover { color: var(--bx-ink); border-color: var(--bx-border-glow); transform: translateY(-1px); background: #FFFFFF; }
+.bx-mult:hover { color: var(--bx-ink); border-color: var(--bx-border-glow); transform: translateY(-1px); background: var(--bx-pill-hover); }
 .bx-mult.active {
   background: linear-gradient(135deg, var(--bx-coral-2), var(--bx-blue));
   border-color: rgba(255, 255, 255, 0.4);
@@ -162,12 +174,12 @@
   position: relative;
   height: 158px;
   border-radius: 22px;
-  background: rgba(255, 255, 255, 0.72);
+  background: var(--bx-lane-bg);
   backdrop-filter: var(--bx-blur);
   -webkit-backdrop-filter: var(--bx-blur);
   border: 1px solid var(--bx-border-glass);
   overflow: hidden;
-  box-shadow: inset 0 2px 18px rgba(78, 124, 255, 0.10), 0 18px 44px -12px rgba(15, 23, 42, 0.14);
+  box-shadow: inset 0 2px 18px rgba(78, 124, 255, 0.10), 0 18px 44px -12px rgba(15, 23, 42, 0.16);
 }
 .bx-lane.compact { height: 112px; border-radius: 18px; }
 .bx-lane::before,
@@ -180,8 +192,8 @@
   z-index: 12;
   pointer-events: none;
 }
-.bx-lane::before { left: 0; background: linear-gradient(90deg, rgba(246,249,255,0.96), transparent); }
-.bx-lane::after { right: 0; background: linear-gradient(270deg, rgba(246,249,255,0.96), transparent); }
+.bx-lane::before { left: 0; background: linear-gradient(90deg, var(--bx-lane-fade), transparent); }
+.bx-lane::after { right: 0; background: linear-gradient(270deg, var(--bx-lane-fade), transparent); }
 @media (max-width: 640px) {
   .bx-lane::before, .bx-lane::after { width: 42px; }
 }
@@ -193,7 +205,7 @@
   z-index: 16;
   padding: 2px 8px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.90);
+  background: var(--bx-slot-bg);
   border: 1px solid var(--bx-border);
   font-size: 11px;
   font-weight: 800;
@@ -253,10 +265,10 @@
   height: 126px;
   flex-shrink: 0;
   border-radius: 16px;
-  background: rgba(255, 255, 255, 0.88);
-  border: 1px solid rgba(15, 23, 42, 0.08);
+  background: var(--bx-slot-bg);
+  border: 1px solid var(--bx-border);
   border-bottom: 3px solid var(--rc, #64748B);
-  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255,255,255,1);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -286,7 +298,7 @@
 }
 .bx-slot.winner {
   border-color: var(--rc, #2563EB);
-  background: #FFFFFF;
+  background: var(--bx-card-strong);
   box-shadow: 0 0 26px var(--rglow, rgba(78,124,255,0.45)), inset 0 0 14px var(--rbg, rgba(78,124,255,0.12));
   transform: scale(1.06);
   z-index: 4;
@@ -340,9 +352,9 @@
 .bx-fast-card {
   padding: 16px 12px;
   border-radius: 16px;
-  background: rgba(255, 255, 255, 0.92);
+  background: var(--bx-card-strong);
   border: 1px solid var(--rc, var(--bx-border));
-  box-shadow: 0 10px 24px var(--rglow, rgba(15,23,42,0.08));
+  box-shadow: 0 10px 24px var(--rglow, rgba(15,23,42,0.10));
   text-align: center;
   animation: bxPopWin 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -495,7 +507,7 @@
   gap: 10px;
   padding: 8px 12px;
   border-radius: 13px;
-  background: rgba(255,255,255,0.72);
+  background: var(--bx-row-bg);
   border: 1px solid var(--bx-border);
   font-size: 12.5px;
 }
@@ -539,14 +551,14 @@
   height: 42px;
   padding: 0 13px;
   border-radius: 12px;
-  background: #FFFFFF;
+  background: var(--bx-input-bg);
   border: 1px solid var(--bx-border);
   color: var(--bx-ink);
   font-size: 13.5px;
   font-weight: 600;
   outline: none;
 }
-.bx-input:focus { border-color: var(--bx-blue); box-shadow: 0 0 0 3px rgba(78,124,255,0.14); }
+.bx-input:focus { border-color: var(--bx-blue); box-shadow: 0 0 0 3px rgba(78,124,255,0.16); }
 .bx-field-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
 .bx-saved-card {
@@ -555,7 +567,7 @@
   justify-content: space-between;
   padding: 10px 12px;
   border-radius: 12px;
-  background: rgba(255,255,255,0.85);
+  background: var(--bx-row-bg);
   border: 1px solid var(--bx-border);
   margin-bottom: 8px;
   cursor: pointer;
@@ -565,7 +577,7 @@
 }
 .bx-saved-card.selected {
   border-color: var(--bx-blue);
-  background: rgba(239, 246, 255, 0.92);
+  background: var(--bx-soft-tint);
 }
 
 .bx-reveal-grid {
@@ -579,9 +591,9 @@
 .bx-reveal-item {
   padding: 14px 10px;
   border-radius: 16px;
-  background: rgba(255, 255, 255, 0.92);
+  background: var(--bx-card-strong);
   border: 1px solid var(--rc, var(--bx-border));
-  box-shadow: 0 8px 22px var(--rglow, rgba(15,23,42,0.08));
+  box-shadow: 0 8px 22px var(--rglow, rgba(15,23,42,0.10));
   text-align: center;
 }
 .bx-reveal-item img { width: 46px; height: 46px; object-fit: contain; margin-bottom: 7px; }
@@ -602,6 +614,10 @@
       <a href="/profile">Mon Profil</a>
     </nav>
     <div class="bx-nav-right">
+      <button type="button" class="bx-theme-btn" onclick="window.BoxFX?.toggleTheme()" aria-label="Basculer thème clair / sombre" title="Mode sombre / clair">
+        <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
       <a href="/inventory" class="bx-pill">
         <span>Inventaire</span>
         <b id="navInvCount" style="color:var(--bx-blue)">0</b>
@@ -706,7 +722,7 @@
     <h3 style="font-size:18px;font-weight:900">Paiement réel requis</h3>
     <button type="button" id="closePayModal" style="font-size:20px;color:var(--bx-muted)">✕</button>
   </div>
-  <div style="padding:12px 14px;border-radius:14px;background:rgba(239,246,255,0.9);border:1px solid rgba(78,124,255,0.28);margin-bottom:14px;font-size:12.5px">
+  <div style="padding:12px 14px;border-radius:14px;background:var(--bx-soft-tint);border:1px solid rgba(78,124,255,0.28);margin-bottom:14px;font-size:12.5px">
     <div style="display:flex;justify-content:space-between;font-weight:800">
       <span id="paySummaryName">Box</span>
       <span id="paySummaryTotal" style="color:var(--bx-coral)">0,00 €</span>
@@ -973,69 +989,30 @@
     }
   }
 
-  function applySingleBoxData(data, initialRenderOnly) {
-    if (!data || !data.box) return;
+  async function loadPage() {
+    const id = getBoxIdFromUrl();
+    const res = await fetch('/api/boxes?id=' + encodeURIComponent(id), { headers: authHeaders() });
+    const data = await res.json();
+    if (!res.ok || !data.box) {
+      document.getElementById('boxTitle').textContent = data.error || 'Miaouss Box introuvable';
+      return;
+    }
     currentBox = data.box;
-    raritiesMap = data.rarities || window.YONIX_BOX_RARITIES || {};
-    if (data.userState !== undefined) userState = data.userState;
+    raritiesMap = data.rarities || {};
+    userState = data.userState || null;
 
     document.title = `YONIX — ${currentBox.name}`;
     document.getElementById('boxHeroImg').src = currentBox.image;
     document.getElementById('boxTitle').textContent = currentBox.name;
     document.getElementById('boxUnitPriceLbl').textContent = `Prix unitaire : ${fmtEur(currentBox.price)}`;
-    const catList = data.categories || window.YONIX_BOX_CATEGORIES || [];
-    const cat = catList.find((c) => c.id === currentBox.category);
+    const cat = (data.categories || []).find((c) => c.id === currentBox.category);
     document.getElementById('boxCatBadge').textContent = cat ? cat.label : currentBox.category;
 
     applyUserState();
-    if (!isSpinning) renderPreviewReel();
+    renderPreviewReel();
     renderWhatsInside();
     renderDropLists(data.recentDrops || []);
     updateCtaAndTotals();
-    if (!initialRenderOnly && userState) ensureWarningAccepted(userState, false);
-  }
-
-  async function loadPage() {
-    const id = getBoxIdFromUrl();
-
-    // 1. Instant 0ms render from prefetched sessionStorage cache OR static boxes-catalog.js
-    try {
-      const raw = sessionStorage.getItem('yonix_boxes_cache_v2');
-      if (raw) {
-        const cached = JSON.parse(raw)?.data;
-        const found = cached?.boxes?.find((b) => b.id === id);
-        if (found) {
-          applySingleBoxData({
-            box: found,
-            categories: cached.categories,
-            rarities: cached.rarities,
-            recentDrops: cached.recentDrops || [],
-            userState: cached.userState || null,
-          }, true);
-        }
-      }
-    } catch (_) {}
-
-    if (!currentBox && Array.isArray(window.YONIX_BOXES_CATALOG)) {
-      const found = window.YONIX_BOXES_CATALOG.find((b) => b.id === id);
-      if (found) {
-        applySingleBoxData({
-          box: found,
-          categories: window.YONIX_BOX_CATEGORIES,
-          rarities: window.YONIX_BOX_RARITIES,
-          recentDrops: [],
-        }, true);
-      }
-    }
-
-    // 2. Live API hydrate
-    const res = await fetch('/api/boxes?id=' + encodeURIComponent(id), { headers: authHeaders() });
-    const data = await res.json();
-    if (!res.ok || !data.box) {
-      if (!currentBox) document.getElementById('boxTitle').textContent = data.error || 'Miaouss Box introuvable';
-      return;
-    }
-    applySingleBoxData(data, false);
 
     // Handle Stripe return (?session_id=cs_...)
     const sp = new URLSearchParams(location.search);
@@ -1275,13 +1252,13 @@
 
   document.getElementById('btnOpenBox').addEventListener('click', async () => {
     if (isSpinning || !currentBox) return;
-    if (!getToken() && (!userState || !userState.email)) {
+    if (!userState || !userState.email) {
       location.href = '/login.html?redirect=' + encodeURIComponent(location.pathname + location.search);
       return;
     }
     const ok = await ensureWarningAccepted(userState, false);
     if (!ok) return;
-    if (userState) userState.ageVerified = true;
+    userState.ageVerified = true;
     document.getElementById('payErr').style.display = 'none';
     document.getElementById('payModal').showModal();
     if (window.YonixSyncGlider) requestAnimationFrame(() => window.YonixSyncGlider(document.getElementById('payTabsBar'), '.bx-pay-tab.active', false));

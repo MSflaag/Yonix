@@ -75,10 +75,10 @@
   } catch (e) {}
 })();
 </script>
-<link rel="icon" href="/favicon.ico?v=5" sizes="any">
-<link rel="shortcut icon" href="/favicon.ico?v=5">
-<link rel="icon" id="dynamicFavicon" type="image/png" sizes="192x192" href="/logos/Yonix-192.png?v=5">
-<link rel="apple-touch-icon" sizes="180x180" href="/logos/Yonix-192.png?v=5">
+<link rel="icon" href="/favicon.ico?v=6" sizes="any">
+<link rel="shortcut icon" href="/favicon.ico?v=6">
+<link rel="icon" id="dynamicFavicon" type="image/png" sizes="192x192" href="/logos/Yonix-192.png?v=6">
+<link rel="apple-touch-icon" sizes="180x180" href="/logos/Yonix-192.png?v=6">
 <style>
 :root {
   --bg: #FAFBFF;
@@ -463,9 +463,9 @@ a {
   padding: 0 max(24px, calc((100vw - 1200px) / 2));
   margin-inline: auto;
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  grid-template-columns: auto 1fr auto;
   align-items: center;
-  gap: 20px;
+  gap: 16px;
   border-radius: 0px;
   background: var(--glass-bg);
   backdrop-filter: var(--glass-blur);
@@ -485,10 +485,10 @@ a {
 }
 
 .nav.scrolled .nav-in {
-  width: min(980px, 100%);
-  max-width: 980px;
+  width: min(1080px, 100%);
+  max-width: 1080px;
   height: 58px;
-  padding: 0 16px 0 22px;
+  padding: 0 14px 0 18px;
   border-radius: 40px;
   background: var(--glass-bg);
   backdrop-filter: var(--glass-blur);
@@ -543,7 +543,6 @@ html[data-theme="dark"] .nav.scrolled .nav-in {
   display: block;
   border-radius: 0;
   image-rendering: auto;
-  transform: translateZ(0);
 }
 
 .nav-links {
@@ -555,11 +554,12 @@ html[data-theme="dark"] .nav.scrolled .nav-in {
 }
 
 .nav-links a {
-  padding: 8px 16px;
+  padding: 8px 14px;
   border-radius: 999px;
   color: var(--ink-secondary);
   font-weight: 600;
   font-size: 14.5px;
+  white-space: nowrap;
   transition: color 0.2s ease, background-color 0.2s ease;
 }
 
@@ -573,7 +573,42 @@ html[data-theme="dark"] .nav.scrolled .nav-in {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 9px;
+  gap: 8px;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
+
+.nav-wallet-pill {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(245, 158, 11, 0.36);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  line-height: 1;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+.nav-wallet-pill:hover {
+  border-color: #F59E0B;
+  background: rgba(245, 158, 11, 0.22);
+  transform: translateY(-1px);
+}
+.nav-wallet-pill b {
+  color: #D97706;
+}
+html[data-theme="dark"] .nav-wallet-pill b {
+  color: #FBBF24;
+}
+@media (max-width: 1080px) {
+  .nav-wallet-pill .wallet-lbl { display: none; }
 }
 
 /* Language Picker */
@@ -700,6 +735,7 @@ html[data-theme="dark"] .nav.scrolled .nav-in {
   justify-content: center;
   width: 40px;
   height: 40px;
+  flex-shrink: 0;
   border-radius: 999px;
   background: var(--white);
   border: 1px solid var(--border);
@@ -5969,6 +6005,7 @@ html[data-theme="dark"] .pcard-stock-pill.is-available {
     gap: 6px;
   }
   .nav-login,
+  .nav-wallet-pill,
   .nav-purchase-cta {
     display: none !important;
   }
@@ -7663,7 +7700,7 @@ html[data-theme="light"] .cube-tile img {
 <header class="nav" id="nav">
   <div class="nav-in">
     <a class="brand" href="/" data-nav="top" aria-label="Yonix accueil">
-      <span class="brand-mark"><img class="js-yonix-logo" src="/logos/Yonix-nav.png?v=5" alt="Yonix logo"></span>
+      <span class="brand-mark"><img class="js-yonix-logo" src="/logos/Yonix-80.png?v=6" alt="Yonix logo"></span>
       <span>YONIX</span>
     </a>
 
@@ -7712,9 +7749,9 @@ html[data-theme="light"] .cube-tile img {
         </div>
       </div>
 
-      <a href="/profile" class="nav-wallet-pill" id="navWalletPill" style="display:none;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:rgba(78,124,255,0.12);border:1px solid rgba(78,124,255,0.25);color:var(--ink);font-size:12.5px;font-weight:700;text-decoration:none;transition:all 0.2s ease;">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12V8H6a2 2 0 0 1-2-2c0-1.1.9-2 2-2h12v4"/><path d="M4 6v12c0 1.1.9 2 2 2h14v-4"/><path d="M18 12a2 2 0 0 0-2 2c0 1.1.9 2 2 2h4v-4h-4z"/></svg>
-        <span>Crédits : <b id="navWalletValue" style="color:var(--blue)">0,00 €</b></span>
+      <a href="/profile" class="nav-wallet-pill" id="navWalletPill" title="Mon Solde Crédits Yonix">
+        <img src="/logos/miaouss/miaouss-coins.png" alt="" style="width:17px;height:17px;object-fit:contain;flex-shrink:0">
+        <span><span class="wallet-lbl">Crédits : </span><b id="navWalletValue">0,00 €</b></span>
       </a>
       <button class="nav-login" id="navLoginBtn" onclick="openAuth()" aria-label="Se connecter">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
@@ -7791,7 +7828,7 @@ html[data-theme="light"] .cube-tile img {
               <span>GTA 6 PS5</span>
             </a>
             <a href="#boutique" class="cube-tile">
-              <img class="js-gemini-logo" src="/logos/Yonix.png?v=5" alt="Gemini Pro+">
+              <img class="js-gemini-logo" src="/logos/Yonix.png?v=6" alt="Gemini Pro+">
               <span>Gemini Pro+</span>
             </a>
             <a href="#boutique" class="cube-tile">
@@ -7815,7 +7852,7 @@ html[data-theme="light"] .cube-tile img {
               <span>Disney+</span>
             </a>
             <a href="#boutique" class="cube-tile">
-              <img class="js-chatgpt-logo" src="/logos/Yonix.png?v=5" alt="ChatGPT">
+              <img class="js-chatgpt-logo" src="/logos/Yonix.png?v=6" alt="ChatGPT">
               <span>ChatGPT</span>
             </a>
             <a href="#boutique" class="cube-tile">
@@ -8161,7 +8198,7 @@ html[data-theme="light"] .cube-tile img {
 <footer>
   <div class="wrap foot-grid">
     <a class="foot-brand" href="/" data-nav="top">
-      <span class="brand-mark"><img class="js-yonix-logo" src="/logos/Yonix-nav.png?v=5" alt="Yonix"></span>
+      <span class="brand-mark"><img class="js-yonix-logo" src="/logos/Yonix-80.png?v=6" alt="Yonix"></span>
       <span>YONIX</span>
     </a>
     <nav aria-label="Pied de page">
@@ -8200,7 +8237,7 @@ html[data-theme="light"] .cube-tile img {
     <div class="roul-wheel-ring">
       <svg class="roul-wheel-svg" id="roulWheelSvg" viewBox="0 0 200 200" aria-hidden="true"></svg>
       <div class="roul-hub">
-        <img class="js-yonix-logo" src="/logos/Yonix.png?v=5" alt="YONIX">
+        <img class="js-yonix-logo" src="/logos/Yonix.png?v=6" alt="YONIX">
       </div>
     </div>
   </div>
@@ -8644,7 +8681,7 @@ const SPOOFER_SVG = `<svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3
 </svg>`;
 
 /* Populate brand and product logos from new colorful assets */
-RES_IMGS.Yonix = '/logos/Yonix.png?v=5';
+RES_IMGS.Yonix = '/logos/Yonix.png?v=6';
 RES_IMGS.gta6 = '/logos/gta6.png';
 RES_IMGS.gemini = '/logos/gemini.png';
 RES_IMGS.adobe = '/logos/adobe.png';
@@ -8660,7 +8697,7 @@ RES_IMGS.disneyplus = '/logos/disneyplus.png';
 $$('.js-yonix-logo').forEach(el => {
   if (el.closest('.brand-mark')) {
     el.removeAttribute('srcset');
-    el.src = '/logos/Yonix-nav.png?v=5';
+    el.src = '/logos/Yonix-80.png?v=6';
   } else {
     el.src = RES_IMGS.Yonix;
   }
@@ -8670,7 +8707,7 @@ $$('.js-chatgpt-logo').forEach(el => { el.src = RES_IMGS.chatgpt; });
 $$('.js-cs2-logo').forEach(el => { el.src = RES_IMGS.csgo; });
 $$('.js-cheat-preview').forEach(el => { el.src = RES_IMGS.cheat_preview; });
 const fav = $('#dynamicFavicon');
-if (fav) fav.href = '/logos/Yonix-192.png?v=5';
+if (fav) fav.href = '/logos/Yonix-192.png?v=6';
 
 /* ===== PRODUCTS (Streamlined & Concise Official Services) ===== */
 const PRODUCTS = [
@@ -9524,7 +9561,7 @@ window.closeDialogSmooth = function closeDialogSmooth(dlg) {
         name: orderPayload.productName || 'Service YONIX',
         tier: orderPayload.tierName || 'Accès officiel',
         price: orderPayload.unitPriceRaw || orderPayload.basePriceRaw || orderPayload.priceRaw || '0€',
-        img: orderPayload.img || '/logos/Yonix.png?v=5',
+        img: orderPayload.img || '/logos/Yonix.png?v=6',
         quantity: orderPayload.quantity || 1,
         ...(orderPayload.downloadFile ? { downloadFile: orderPayload.downloadFile } : {}),
         ...(orderPayload.clientPrenom ? { clientPrenom: orderPayload.clientPrenom } : {}),
@@ -10574,7 +10611,7 @@ function openProduct(id, initialTierIdx = null) {
 
   const vis = $('#dlgVis');
   vis.style.background = vTheme.bg;
-  const logoSrc = curProd.img || '/logos/Yonix.png?v=5';
+  const logoSrc = curProd.img || '/logos/Yonix.png?v=6';
   vis.innerHTML = `
     ${vTheme.banner ? `<img class="dlg-vis-bg-img" src="${vTheme.banner}" alt="${curProd.name}">` : ''}
     <div class="dlg-vis-overlay"></div>

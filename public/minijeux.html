@@ -815,10 +815,60 @@ html[data-theme="dark"] .mg-seg-btn.active {
   100% { transform: translateY(0); filter: brightness(1); }
 }
 
+/* Gains & Bénéfices Bar (Jetons + €) sous chaque mini-jeu */
+.mg-profit-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: -10px 0 22px;
+}
+@media (max-width: 720px) {
+  .mg-profit-strip { grid-template-columns: 1fr; gap: 9px; margin: -6px 0 18px; }
+}
+.mg-profit-card {
+  padding: 13px 16px;
+  border-radius: 18px;
+  background: var(--bx-card);
+  backdrop-filter: var(--bx-blur);
+  -webkit-backdrop-filter: var(--bx-blur);
+  border: 1px solid var(--bx-border-glass);
+  box-shadow: var(--bx-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.mg-profit-lbl {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--bx-muted);
+}
+.mg-profit-val {
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: var(--bx-ink);
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.mg-profit-eur {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--bx-blue-ink);
+}
+.mg-profit-card.is-pos .mg-profit-val,
+.mg-profit-card.is-pos .mg-profit-eur { color: #22C55E; }
+.mg-profit-card.is-neg .mg-profit-val,
+.mg-profit-card.is-neg .mg-profit-eur { color: #F87171; }
+.mg-profit-sub { font-size: 11.5px; color: var(--bx-muted); font-weight: 600; }
+
 /* Plinko Canvas Stage */
 .plinko-wrap {
   position: relative;
-  width: min(520px, 100%);
+  width: min(540px, 100%);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -831,15 +881,18 @@ html[data-theme="dark"] .mg-seg-btn.active {
 .plinko-bins {
   width: 100%;
   display: grid;
-  gap: 4px;
-  margin-top: 6px;
+  gap: 3px;
+  margin: 4px auto 0;
+  box-sizing: border-box;
 }
 .plinko-bin {
-  padding: 6px 2px;
-  border-radius: 8px;
-  font-size: 10px;
+  padding: 6px 1px;
+  border-radius: 7px;
+  font-size: 9.5px;
   font-weight: 900;
   text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
   background: linear-gradient(180deg, rgba(59, 130, 246, 0.30), rgba(37, 99, 235, 0.16));
   border: 1px solid rgba(96, 165, 250, 0.42);
   border-bottom: 2.5px solid rgba(30, 58, 138, 0.65);
@@ -1096,6 +1149,9 @@ dialog.mg-dlg::backdrop { background: var(--bx-backdrop); backdrop-filter: blur(
     <div class="mg-stage" id="gameStageHost"></div>
   </section>
 
+  <!-- Gains & Bénéfices en Jetons + € sous chaque mini-jeu -->
+  <section class="mg-profit-strip" id="mgProfitStrip" aria-label="Gains et bénéfices"></section>
+
   <!-- Feed, History & Tickets -->
   <section class="mg-boards">
     <div class="mg-panel">
@@ -1199,7 +1255,7 @@ dialog.mg-dlg::backdrop { background: var(--bx-backdrop); backdrop-filter: blur(
     { id: 'mines',     name: 'Mines',     tagline: 'Évite les bombes cachées et encaisse à tout moment.',     theme: 'violet-orange', rtp: '97.0 %', image: '/logos/minijeux/mines.webp',     available: true },
     { id: 'blackjack', name: 'Blackjack', tagline: 'Approche 21 sans dépasser face au croupier Miaouss.',   theme: 'emerald',       rtp: '99.4 %', image: '/logos/minijeux/blackjack.webp', available: true },
     { id: 'towers',    name: 'Towers',    tagline: 'Gravis les 8 étages sans tomber sur les pièges.',         theme: 'violet-pink',   rtp: '97.0 %', image: '/logos/minijeux/towers.webp',    available: true },
-    { id: 'plinko',    name: 'Plinko',    tagline: 'Lâche la bille bleue à travers les plots et vise les bords.', theme: 'blue-cyan', rtp: '99.0 %', image: '/logos/minijeux/plinko.webp', available: true },
+    { id: 'plinko',    name: 'Plinko',    tagline: 'Lâche la bille bleue à travers les plots et vise les bords.', theme: 'blue-cyan', rtp: '96.5 %', image: '/logos/minijeux/plinko.webp', available: true },
   ];
 
   function authHeaders() {
@@ -1316,13 +1372,17 @@ dialog.mg-dlg::backdrop { background: var(--bx-backdrop); backdrop-filter: blur(
             ${[1, 3, 5, 10, 15].map((n) => `<button type="button" class="mg-seg-btn ${minesCount === n ? 'active' : ''}" ${locked ? 'disabled' : ''} onclick="window.__setMinesCount(${n})">${n}</button>`).join('')}
           </div>
         </div>
-        ${g ? `
+        ${g ? (() => {
+          const pot = Number(g.potentialPayout || 0);
+          const net = pot - Number(g.betTokens || 0);
+          return `
           <div style="padding:10px 12px;border-radius:14px;background:rgba(34,197,94,0.12);border:1px solid rgba(34,197,94,0.34);font-size:13px">
             Multiplicateur : <b>x${g.currentMult.toFixed(2)}</b><br>
-            Gain actuel : <b>${g.potentialPayout} Jetons</b>
+            Gain actuel : <b>${pot} J (${fmtEur(pot / 100)})</b><br>
+            Bénéfice : <b style="color:${net >= 0 ? '#22C55E' : '#F87171'}">${net >= 0 ? '+' : ''}${net} J (${net >= 0 ? '+' : ''}${fmtEur(net / 100)})</b>
           </div>
-          <button type="button" class="mg-play-btn is-cashout" onclick="window.__minesCashout()" ${g.revealed.length ? '' : 'disabled'}>Encaisser ${g.potentialPayout} Jetons</button>
-        ` : `<button type="button" class="mg-play-btn" onclick="window.__minesStart()">Lancer Mines</button>`}
+          <button type="button" class="mg-play-btn is-cashout" onclick="window.__minesCashout()" ${g.revealed.length ? '' : 'disabled'}>Encaisser ${pot} J (${fmtEur(pot / 100)})</button>`;
+        })() : `<button type="button" class="mg-play-btn" onclick="window.__minesStart()">Lancer Mines</button>`}
       `;
     } else if (activeGame === 'blackjack') {
       const g = userState?.activeBlackjack;
@@ -1352,17 +1412,21 @@ dialog.mg-dlg::backdrop { background: var(--bx-backdrop); backdrop-filter: blur(
             `).join('')}
           </div>
         </div>
-        ${g ? `
+        ${g ? (() => {
+          const pot = Number(g.potentialPayout || 0);
+          const net = pot - Number(g.betTokens || 0);
+          return `
           <div style="padding:10px 12px;border-radius:14px;background:rgba(236,72,153,0.12);border:1px solid rgba(236,72,153,0.34);font-size:13px">
             Étage : <b>${g.level} / ${g.rows}</b> · <b>x${g.currentMult.toFixed(2)}</b><br>
-            Gain : <b>${g.potentialPayout} Jetons</b>
+            Gain : <b>${pot} J (${fmtEur(pot / 100)})</b><br>
+            Bénéfice : <b style="color:${net >= 0 ? '#22C55E' : '#F87171'}">${net >= 0 ? '+' : ''}${net} J (${net >= 0 ? '+' : ''}${fmtEur(net / 100)})</b>
           </div>
-          <button type="button" class="mg-play-btn is-cashout" onclick="window.__towersCashout()" ${g.level > 0 ? '' : 'disabled'}>Encaisser ${g.potentialPayout} Jetons</button>
-        ` : `<button type="button" class="mg-play-btn" onclick="window.__towersStart()">Démarrer l'ascension</button>`}
+          <button type="button" class="mg-play-btn is-cashout" onclick="window.__towersCashout()" ${g.level > 0 ? '' : 'disabled'}>Encaisser ${pot} J (${fmtEur(pot / 100)})</button>`;
+        })() : `<button type="button" class="mg-play-btn" onclick="window.__towersStart()">Démarrer l'ascension</button>`}
       `;
     } else if (activeGame === 'plinko') {
       host.innerHTML = `
-        <div style="font-size:17px;font-weight:900">Plinko · Fair 99%</div>
+        <div style="font-size:17px;font-weight:900">Plinko · Fair 96.5%</div>
         ${commonBetHtml(false)}
         <div>
           <div class="mg-field-lbl"><span>Lignes</span><b>${plinkoRows}</b></div>
@@ -1560,14 +1624,21 @@ dialog.mg-dlg::backdrop { background: var(--bx-backdrop); backdrop-filter: blur(
       `;
     } else if (activeGame === 'plinko') {
       const tbl = (cfg.plinkoTables?.[plinkoRows]?.[plinkoRisk]) || [10, 3, 1.6, 1.4, 1.1, 1, 0.5, 1, 1.1, 1.4, 1.6, 3, 10];
+      const wts = cfg.plinkoWeights?.[plinkoRows]?.[plinkoRisk];
+      const edgeOddsTxt = wts
+        ? ` · Bords max : <b style="color:#FBBF24">${(((wts[0] + wts[wts.length - 1]) / wts.reduce((a, b) => a + b, 0)) * 100).toFixed(2).replace('.', ',')} %</b>`
+        : '';
+      const W = 540, H = 340;
+      const { pegSpacing } = getPlinkoLayout(plinkoRows, W, H);
+      const binsWidthPct = Math.min(100, (((plinkoRows + 1) * pegSpacing) / W) * 100);
       stage.innerHTML = `
         <div class="mg-stage-statbar">
           <span>Plinko · <b>${plinkoRows} lignes</b></span>
-          <span>Multiplicateur max : <b style="color:#38BDF8">x${Math.max(...tbl)}</b> · Multi-billes actif</span>
+          <span>Max : <b style="color:#38BDF8">x${Math.max(...tbl)}</b>${edgeOddsTxt}</span>
         </div>
         <div class="plinko-wrap" id="plinkoWrap">
-          <canvas id="plinkoCanvas" width="520" height="330"></canvas>
-          <div class="plinko-bins" id="plinkoBinsRow" style="grid-template-columns:repeat(${tbl.length}, minmax(0, 1fr))">
+          <canvas id="plinkoCanvas" width="${W}" height="${H}"></canvas>
+          <div class="plinko-bins" id="plinkoBinsRow" style="width:${binsWidthPct.toFixed(2)}%;grid-template-columns:repeat(${tbl.length}, minmax(0, 1fr))">
             ${tbl.map((m, i) => `<div class="plinko-bin ${m >= 4 ? 'is-hot' : m >= 1.4 ? 'is-mid' : ''}" data-bin="${i}">${m}x</div>`).join('')}
           </div>
         </div>
@@ -1577,9 +1648,9 @@ dialog.mg-dlg::backdrop { background: var(--bx-backdrop); backdrop-filter: blur(
   }
 
   function getPlinkoLayout(rows, W, H) {
-    const topY = 26, botY = H - 18;
+    const topY = 26, botY = H - 14;
     const rowStep = (botY - topY) / rows;
-    const pegSpacing = Math.min(28, (W - 44) / (rows + 2));
+    const pegSpacing = Math.min(34, (W - 36) / (rows + 2));
     return { topY, botY, rowStep, pegSpacing };
   }
 
@@ -1587,7 +1658,7 @@ dialog.mg-dlg::backdrop { background: var(--bx-backdrop); backdrop-filter: blur(
     const cv = document.getElementById('plinkoCanvas');
     if (!cv) return;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const W = 520, H = 330;
+    const W = 540, H = 340;
     if (cv.width !== W * dpr || cv.height !== H * dpr) {
       cv.width = W * dpr;
       cv.height = H * dpr;
@@ -1597,7 +1668,22 @@ dialog.mg-dlg::backdrop { background: var(--bx-backdrop); backdrop-filter: blur(
     ctx.clearRect(0, 0, W, H);
 
     const now = performance.now();
-    const { topY, rowStep, pegSpacing } = getPlinkoLayout(plinkoRows, W, H);
+    const { topY, botY, rowStep, pegSpacing } = getPlinkoLayout(plinkoRows, W, H);
+
+    // Subtle vertical landing funnel guides aligned directly with the bins below
+    const binsTotalW = (plinkoRows + 1) * pegSpacing;
+    const funnelLeft = (W - binsTotalW) / 2;
+    const guideTop = topY + (plinkoRows - 1) * rowStep + 4;
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.16)';
+    ctx.lineWidth = 1;
+    for (let i = 0; i <= plinkoRows + 1; i++) {
+      const gx = funnelLeft + i * pegSpacing;
+      ctx.beginPath();
+      ctx.moveTo(gx, guideTop);
+      ctx.lineTo(gx, H);
+      ctx.stroke();
+    }
+    void botY;
 
     // Purge expired flashes
     plinkoFlashes = plinkoFlashes.filter((f) => now - f.t < 280);
@@ -1611,8 +1697,8 @@ dialog.mg-dlg::backdrop { background: var(--bx-backdrop); backdrop-filter: blur(
       for (let c = 0; c < pegsInRow; c++) {
         const x = startX + c * pegSpacing;
         ctx.beginPath();
-        ctx.arc(x, y, Math.max(2.8, pegSpacing * 0.145), 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(203, 213, 225, 0.88)';
+        ctx.arc(x, y, Math.max(2.6, pegSpacing * 0.135), 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(226, 232, 240, 0.90)';
         ctx.fill();
       }
     }
@@ -1659,7 +1745,7 @@ dialog.mg-dlg::backdrop { background: var(--bx-backdrop); backdrop-filter: blur(
       plinkoRaf = null;
       return;
     }
-    const W = 520, H = 330;
+    const W = 540, H = 340;
     const survivors = [];
 
     for (const b of plinkoBalls) {
@@ -1702,9 +1788,9 @@ dialog.mg-dlg::backdrop { background: var(--bx-backdrop); backdrop-filter: blur(
           const pop = document.createElement('div');
           pop.className = 'plinko-pop';
           pop.style.left = `${(b.x / W) * 100}%`;
-          pop.textContent = `+${b.drop.payoutTokens} J (x${b.drop.mult})`;
+          pop.textContent = `+${b.drop.payoutTokens} J (${fmtEur(b.drop.payoutTokens / 100)})`;
           wrap.appendChild(pop);
-          setTimeout(() => pop.remove(), 920);
+          setTimeout(() => pop.remove(), 980);
         }
         if (typeof b.onLanded === 'function') b.onLanded();
       }
@@ -1720,7 +1806,7 @@ dialog.mg-dlg::backdrop { background: var(--bx-backdrop); backdrop-filter: blur(
   }
 
   function animatePlinkoPath(drop, onLanded) {
-    const W = 520, H = 330;
+    const W = 540, H = 340;
     const { topY, rowStep, pegSpacing } = getPlinkoLayout(drop.rows, W, H);
     const pts = [{ x: W / 2 + (Math.random() * 4 - 2), y: 10 }];
     let offset = 0;
@@ -1745,18 +1831,97 @@ dialog.mg-dlg::backdrop { background: var(--bx-backdrop); backdrop-filter: blur(
     if (!plinkoRaf) plinkoRaf = requestAnimationFrame(stepPlinkoLoop);
   }
 
+  function fmtSignedEur(tok) {
+    const n = Number(tok) || 0;
+    return `${n >= 0 ? '+' : '-'}${fmtEur(Math.abs(n) / 100)}`;
+  }
+  function fmtSignedTok(tok) {
+    const n = Math.round(Number(tok) || 0);
+    return `${n >= 0 ? '+' : ''}${n.toLocaleString('fr-FR')} J`;
+  }
+
+  function renderProfitStrip() {
+    const host = document.getElementById('mgProfitStrip');
+    if (!host) return;
+    const gameNames = { mines: 'Mines', blackjack: 'Blackjack', towers: 'Towers', plinko: 'Plinko' };
+    const label = gameNames[activeGame] || activeGame;
+    const matchRe = activeGame === 'mines' ? /^Mines/i
+      : activeGame === 'blackjack' ? /^Blackjack/i
+      : activeGame === 'towers' ? /^Towers/i
+      : /^Plinko/i;
+
+    const hist = (userState?.history || []).filter((h) => matchRe.test(String(h.game || '')));
+    const totalBet = hist.reduce((s, h) => s + (Number(h.betTokens) || 0), 0);
+    const totalOut = hist.reduce((s, h) => s + (Number(h.payoutTokens) || 0), 0);
+    const totalNet = totalOut - totalBet;
+
+    let lastOut = 0;
+    let lastBet = 0;
+    let lastLabel = 'Dernier gain (' + label + ')';
+    let lastSub = hist.length ? 'Dernière partie terminée' : 'Aucune partie encore';
+
+    if (activeGame === 'mines' && userState?.activeMines) {
+      lastOut = Number(userState.activeMines.potentialPayout || 0);
+      lastBet = Number(userState.activeMines.betTokens || 0);
+      lastLabel = 'Gain potentiel (Mines en cours)';
+      lastSub = `Mise : ${lastBet.toLocaleString('fr-FR')} J (${fmtEur(lastBet / 100)})`;
+    } else if (activeGame === 'towers' && userState?.activeTowers) {
+      lastOut = Number(userState.activeTowers.potentialPayout || 0);
+      lastBet = Number(userState.activeTowers.betTokens || 0);
+      lastLabel = 'Gain potentiel (Towers en cours)';
+      lastSub = `Mise : ${lastBet.toLocaleString('fr-FR')} J (${fmtEur(lastBet / 100)})`;
+    } else if (hist.length) {
+      lastOut = Number(hist[0].payoutTokens || 0);
+      lastBet = Number(hist[0].betTokens || 0);
+      lastSub = `Mise : ${lastBet.toLocaleString('fr-FR')} J (${fmtEur(lastBet / 100)})`;
+    }
+
+    const lastNet = lastOut - lastBet;
+    const netCls = (lastBet === 0 && lastOut === 0) ? '' : lastNet > 0 ? 'is-pos' : lastNet < 0 ? 'is-neg' : '';
+    const totCls = hist.length === 0 ? '' : totalNet > 0 ? 'is-pos' : totalNet < 0 ? 'is-neg' : '';
+
+    host.innerHTML = `
+      <div class="mg-profit-card">
+        <span class="mg-profit-lbl">${esc(lastLabel)}</span>
+        <div class="mg-profit-val">
+          <span>${lastOut.toLocaleString('fr-FR')} J</span>
+          <span class="mg-profit-eur">${fmtEur(lastOut / 100)}</span>
+        </div>
+        <span class="mg-profit-sub">${esc(lastSub)}</span>
+      </div>
+      <div class="mg-profit-card ${netCls}">
+        <span class="mg-profit-lbl">Bénéfice partie (${esc(label)})</span>
+        <div class="mg-profit-val">
+          <span>${(lastBet === 0 && lastOut === 0) ? '0 J' : fmtSignedTok(lastNet)}</span>
+          <span class="mg-profit-eur">${(lastBet === 0 && lastOut === 0) ? '0,00 €' : fmtSignedEur(lastNet)}</span>
+        </div>
+        <span class="mg-profit-sub">100 Jetons = 1,00 €</span>
+      </div>
+      <div class="mg-profit-card ${totCls}">
+        <span class="mg-profit-lbl">Bénéfice cumulé (${esc(label)})</span>
+        <div class="mg-profit-val">
+          <span>${hist.length === 0 ? '0 J' : fmtSignedTok(totalNet)}</span>
+          <span class="mg-profit-eur">${hist.length === 0 ? '0,00 €' : fmtSignedEur(totalNet)}</span>
+        </div>
+        <span class="mg-profit-sub">${hist.length} partie${hist.length > 1 ? 's' : ''} récente${hist.length > 1 ? 's' : ''}</span>
+      </div>
+    `;
+  }
+
   function renderArena() {
     renderControls();
     renderStage();
+    renderProfitStrip();
   }
 
   function renderFeeds() {
+    renderProfitStrip();
     const feedEl = document.getElementById('liveFeedHost');
     if (recentFeed.length) {
       feedEl.innerHTML = recentFeed.slice(0, 10).map((f) => `
         <div class="mg-log-row">
           <span><b>${esc(f.game)}</b> · ${esc(f.userMask || 'Joueur')}</span>
-          <span style="color:#22C55E;font-weight:800">x${Number(f.mult || 1).toFixed(2)} (+${Number(f.payoutTokens || 0)} J)</span>
+          <span style="color:#22C55E;font-weight:800">x${Number(f.mult || 1).toFixed(2)} (+${Number(f.payoutTokens || 0)} J · ${fmtEur((Number(f.payoutTokens || 0)) / 100)})</span>
         </div>
       `).join('');
     }
@@ -1768,12 +1933,15 @@ dialog.mg-dlg::backdrop { background: var(--bx-backdrop); backdrop-filter: blur(
           <span style="font-weight:800;color:${t.status === 'paid' ? '#22C55E' : t.status === 'refunded' ? '#F59E0B' : '#60A5FA'}">${esc(t.status)}</span>
         </div>
       `).join('');
-      const histHtml = (userState.history || []).slice(0, 8).map((h) => `
+      const histHtml = (userState.history || []).slice(0, 8).map((h) => {
+        const net = (Number(h.payoutTokens) || 0) - (Number(h.betTokens) || 0);
+        const col = net > 0 ? '#22C55E' : net < 0 ? '#F87171' : '#94A3B8';
+        return `
         <div class="mg-log-row">
-          <span><b>${esc(h.game)}</b> · Mise ${h.betTokens} J</span>
-          <span style="font-weight:800;color:${h.payoutTokens >= h.betTokens ? '#22C55E' : '#94A3B8'}">${h.payoutTokens > 0 ? `+${h.payoutTokens} J` : '0 J'}</span>
-        </div>
-      `).join('');
+          <span><b>${esc(h.game)}</b> · Mise ${h.betTokens} J (${fmtEur((Number(h.betTokens) || 0) / 100)})</span>
+          <span style="font-weight:800;color:${col}">${net >= 0 ? '+' : ''}${net} J (${net >= 0 ? '+' : '-'}${fmtEur(Math.abs(net) / 100)})</span>
+        </div>`;
+      }).join('');
       histEl.innerHTML = (ticketsHtml + histHtml) || '<div style="color:var(--bx-muted);font-size:13px">Aucune partie enregistrée.</div>';
     }
     const admPanel = document.getElementById('adminTicketsPanel');

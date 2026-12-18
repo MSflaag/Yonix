@@ -2101,25 +2101,60 @@ html[data-theme="dark"] .toast.toast-err {
   color: #FFFFFF;
 }
 
+.mail-studio-card {
+  position: relative;
+  border-radius: 24px;
+  padding: 22px;
+  margin-bottom: 24px;
+  background: var(--glass-bg, rgba(255, 255, 255, 0.78));
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid var(--blue-border);
+  box-shadow: 0 20px 48px rgba(37, 99, 235, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  overflow: hidden;
+}
+.mail-studio-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.mail-studio-head-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.mail-studio-mascot {
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 8px 18px rgba(245, 158, 11, 0.32));
+}
 .email-preview-inline {
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 14px 16px;
-  border-radius: 14px;
-  background: linear-gradient(135deg, rgba(17, 22, 35, 0.96), rgba(30, 58, 138, 0.35));
-  border: 1px solid var(--blue-border);
+  gap: 14px;
+  padding: 15px 16px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #0B1224 0%, #1E3A8A 62%, #2563EB 100%);
+  border: 1px solid rgba(147, 197, 253, 0.42);
+  box-shadow: 0 14px 32px rgba(37, 99, 235, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.25);
   color: #F8FAFC;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
   flex-wrap: wrap;
 }
 
 .email-preview-inline-img {
-  width: 64px;
-  height: 64px;
-  border-radius: 14px;
-  background: #0A0E17;
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  width: 66px;
+  height: 66px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
   padding: 8px;
   display: flex;
   align-items: center;
@@ -2131,6 +2166,13 @@ html[data-theme="dark"] .toast.toast-err {
   width: 100%;
   height: 100%;
   object-fit: contain;
+}
+.email-preview-inline-miaouss {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.35));
 }
 
 .preset-msg-chips {
@@ -2838,12 +2880,15 @@ html[data-theme="dark"] .toast.toast-err {
                 <div id="abxOpeningsList" style="max-height:210px;overflow-y:auto;font-size:12px;display:flex;flex-direction:column;gap:6px">Aucune ouverture pour le moment.</div>
               </div>
             </div>
-            <!-- MASTER CAROUSEL OF CATEGORIES & SERVICES TO GIVE / EMAIL TO ANY CLIENT -->
-            <div style="background:var(--bg);border:1.5px solid var(--blue-border);border-radius:18px;padding:20px;margin-bottom:24px">
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px">
-                <div>
-                  <div style="font-size:16px;font-weight:800;color:var(--night)">Carrousel des Catégories &amp; Services à envoyer au client</div>
-                  <div style="font-size:13px;color:var(--gray)">Clique sur n'importe quel service pour préparer automatiquement l'email avec l'image du produit et l'invitation à laisser un avis en direct.</div>
+            <!-- STUDIO EMAIL CLIENT — YONIX × MIAOUSS LIQUID GLASS -->
+            <div class="mail-studio-card">
+              <div class="mail-studio-head">
+                <div class="mail-studio-head-left">
+                  <img src="/logos/miaouss/miaouss-hold.png" alt="Miaouss" class="mail-studio-mascot">
+                  <div>
+                    <div style="font-size:17px;font-weight:900;letter-spacing:-0.02em;color:var(--night)">Studio Email Client · YONIX × Miaouss</div>
+                    <div style="font-size:13px;color:var(--gray)">Choisis un service pour préparer un email Liquid Glass aux couleurs de Yonix avec Miaouss, tes accès et le support Discord 24/7.</div>
+                  </div>
                 </div>
                 <span class="badge-pill badge-email" id="masterSelectedBadge">Service : Basic Fit Ultimate</span>
               </div>
@@ -2864,27 +2909,28 @@ html[data-theme="dark"] .toast.toast-err {
                 <button type="button" class="svc-nav-btn" onclick="scrollCarousel('masterCarouselTrack', 320)" aria-label="Suivant">›</button>
               </div>
 
-              <!-- Live Email Preview Banner with Product Image -->
+              <!-- Live Email Preview Banner (Liquid Glass + Product + Miaouss) -->
               <div class="email-preview-inline" id="masterEmailInlinePreview">
                 <div class="email-preview-inline-img">
                   <img id="masterPreviewImg" src="/logos/basicfit.png" alt="Produit">
                 </div>
-                <div style="flex:1;min-width:220px">
-                  <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:#60A5FA;margin-bottom:2px">Aperçu de l'Email qui sera envoyé au client (avec image produit)</div>
-                  <div style="font-size:15px;font-weight:800;color:#FFFFFF" id="masterPreviewTitle">Basic Fit Ultimate</div>
-                  <div style="font-size:13px;color:#E2E8F0;margin-top:3px" id="masterPreviewMsg">Ton compte Basic Fit Ultimate est activé ! N'hésite pas à repasser commande ou à nous laisser un petit avis juste ici 👇</div>
+                <div style="flex:1;min-width:210px">
+                  <div style="display:inline-block;padding:3px 10px;border-radius:999px;background:rgba(34,197,94,0.22);border:1px solid rgba(134,239,172,0.5);color:#BBF7D0;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:5px">Aperçu · Livraison Officielle YONIX × Miaouss</div>
+                  <div style="font-size:16px;font-weight:900;color:#FFFFFF" id="masterPreviewTitle">Basic Fit Ultimate</div>
+                  <div style="font-size:12.5px;color:#DBEAFE;margin-top:3px;line-height:1.45" id="masterPreviewMsg">Ton service Basic Fit Ultimate est prêt et activé ! Miaouss te remercie pour ta confiance. Notre support Discord est ouvert 24/7.</div>
                 </div>
+                <img src="/logos/miaouss/miaouss-happy.png" alt="Miaouss" class="email-preview-inline-miaouss">
                 <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">
-                  <span style="font-size:11.5px;font-weight:800;padding:6px 12px;border-radius:8px;background:#4E7CFF;color:#FFFFFF">★ Laisser un petit avis juste ici</span>
-                  <button type="button" class="btn-outline" style="padding:5px 11px;font-size:11.5px;background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.2)" onclick="openFullEmailPreview('master')">Voir l'Email complet</button>
+                  <span style="font-size:11px;font-weight:800;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,0.96);color:#1D4ED8">Accéder à mon compte</span>
+                  <button type="button" class="btn-outline" style="padding:5px 12px;font-size:11.5px;border-radius:999px;background:rgba(255,255,255,0.14);color:#FFFFFF;border-color:rgba(255,255,255,0.34)" onclick="openFullEmailPreview('master')">Aperçu complet</button>
                 </div>
               </div>
 
               <!-- Quick Preset Message Chips -->
               <div class="preset-msg-chips">
-                <button type="button" class="preset-msg-chip" onclick="applyMasterPreset('active')">✓ Compte activé + Demande d'avis</button>
-                <button type="button" class="preset-msg-chip" onclick="applyMasterPreset('key')">🔑 Clé / Loader livré + Demande d'avis</button>
-                <button type="button" class="preset-msg-chip" onclick="applyMasterPreset('tech')">⚡ Tech / Méthode livrée + Demande d'avis</button>
+                <button type="button" class="preset-msg-chip" onclick="applyMasterPreset('active')">Compte activé</button>
+                <button type="button" class="preset-msg-chip" onclick="applyMasterPreset('key')">Clé / Loader livré</button>
+                <button type="button" class="preset-msg-chip" onclick="applyMasterPreset('tech')">Accès / Méthode livrée</button>
               </div>
 
               <div class="form-grid">
@@ -2899,8 +2945,8 @@ html[data-theme="dark"] .toast.toast-err {
               </div>
 
               <div class="form-group" style="margin-bottom:10px">
-                <label for="masterCustomMsg">Message personnalisé dans l'email (avec bouton d'avis en direct) :</label>
-                <textarea class="form-input" id="masterCustomMsg" rows="2" oninput="syncMasterInlinePreview()">Ton compte Basic Fit Ultimate est activé ! N'hésite pas à repasser commande ou à nous laisser un petit avis juste ici 👇</textarea>
+                <label for="masterCustomMsg">Message personnalisé de Yonix &amp; Miaouss :</label>
+                <textarea class="form-input" id="masterCustomMsg" rows="2" oninput="syncMasterInlinePreview()">Ton service Basic Fit Ultimate est prêt et activé ! Miaouss te remercie pour ta confiance. Notre support Discord est ouvert 24/7.</textarea>
               </div>
 
               <div class="form-group" style="margin-bottom:12px">
@@ -2909,12 +2955,12 @@ html[data-theme="dark"] .toast.toast-err {
               </div>
 
               <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end">
-                <button type="button" class="btn-outline" onclick="openFullEmailPreview('master')">
-                  <span>Aperçu de l'Email avec image</span>
+                <button type="button" class="btn-outline" style="border-radius:999px" onclick="openFullEmailPreview('master')">
+                  <span>Aperçu complet de l'Email</span>
                 </button>
-                <button type="button" class="btn-blue" id="masterSendEmailBtn" onclick="sendMasterServiceEmail(this)">
+                <button type="button" class="btn-blue" style="border-radius:999px" id="masterSendEmailBtn" onclick="sendMasterServiceEmail(this)">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2L15 22 11 13 2 9l20-7z"/></svg>
-                  <span>Envoyer l'Email avec image produit + Livrer au client</span>
+                  <span>Envoyer l'Email YONIX × Miaouss</span>
                 </button>
               </div>
             </div>
@@ -3917,54 +3963,76 @@ html[data-theme="dark"] .toast.toast-err {
     const box = document.getElementById('masterCustomMsg');
     if (!box) return;
     if (type === 'active') {
-      box.value = `Ton compte ${s.name} est activé ! N'hésite pas à repasser commande ou à nous laisser un petit avis juste ici 👇`;
+      box.value = `Ton service ${s.name} est prêt et activé ! Miaouss te remercie pour ta confiance. Notre support Discord est ouvert 24/7.`;
     } else if (type === 'key') {
-      box.value = `Ta clé / ton accès ${s.name} est activé et prêt à l'emploi ! N'hésite pas à repasser commande ou à nous laisser un petit avis juste ici 👇`;
+      box.value = `Ta clé / ton accès ${s.name} est livré ci-dessous et prêt à l'emploi ! Besoin d'aide ? Rejoins notre support Discord 24/7.`;
     } else if (type === 'tech') {
-      box.value = `Ta méthode / tech ${s.name} est disponible ci-dessous ! N'hésite pas à repasser commande ou à nous laisser un petit avis juste ici 👇`;
+      box.value = `Ton accès / ta méthode ${s.name} est disponible ci-dessous ! Merci de faire confiance à Yonix × Miaouss.`;
     }
     syncMasterInlinePreview();
   };
 
-  function buildClientEmailPreviewHtml({ service, customerEmail, customMessage, deliveredProduct }) {
+  function buildClientEmailPreviewHtml({ service, customerEmail, customMessage, deliveredProduct, deliveredFile }) {
     const site = location.origin;
     const imgUrl = service.img.startsWith('http') ? service.img : (site + service.img);
-    const reviewUrl = `${site}/?review=1&product=${encodeURIComponent(service.name)}&serviceId=${encodeURIComponent(service.id)}&email=${encodeURIComponent(customerEmail || '')}`;
     const storeUrl = `${site}/#boutique`;
+    const gamesUrl = `${site}/minijeux`;
+    const profileUrl = `${site}/profile.html`;
+    const discordUrl = 'https://discord.gg/hWxTCnyVka';
     return `
-      <div style="background:#0A0E17;padding:22px;color:#F8FAFC;font-family:Inter,sans-serif">
-        <div style="background:#111623;border:1px solid #1E2738;border-radius:18px;overflow:hidden">
-          <div style="background:linear-gradient(135deg,#0F172A,#1E3A8A,#4E7CFF);padding:22px 20px;text-align:center">
-            <img src="${site}/logos/Yonix.png?v=8" alt="YONIX" style="width:52px;height:52px;object-fit:cover;border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,0.35);margin:0 auto 10px;display:block">
-            <div style="font-size:19px;font-weight:800;color:#fff">YONIX</div>
-            <div style="font-size:12px;color:#BFDBFE">Livraison &amp; Activation officielle de ta commande</div>
+      <div style="background:linear-gradient(180deg,#EEF3FF 0%,#DCE6FF 100%);padding:22px 14px;color:#0F172A;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif">
+        <div style="max-width:580px;margin:0 auto;background:#FFFFFF;border:1px solid #CBD9FE;border-radius:24px;overflow:hidden;box-shadow:0 20px 50px rgba(37,99,235,0.14)">
+          <div style="background:linear-gradient(135deg,#0B1224 0%,#1E3A8A 55%,#2563EB 100%);padding:22px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px">
+            <div style="display:flex;align-items:center;gap:11px">
+              <img src="${site}/logos/Yonix.png?v=8" alt="YONIX" style="width:44px;height:44px;object-fit:cover;border-radius:12px;border:1px solid rgba(255,255,255,0.3);box-shadow:0 6px 16px rgba(0,0,0,0.32)">
+              <div>
+                <div style="font-size:20px;font-weight:900;color:#FFFFFF;letter-spacing:-0.03em;line-height:1.05">YONIX</div>
+                <div style="font-size:11.5px;color:#BFDBFE;font-weight:600;margin-top:2px">Livraison &amp; Activation officielle</div>
+              </div>
+            </div>
+            <img src="${site}/logos/miaouss/miaouss-happy.png" alt="Miaouss" style="width:68px;height:68px;object-fit:contain">
           </div>
-          <div style="padding:20px;text-align:center">
-            <div style="display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(34,197,94,0.16);border:1px solid rgba(34,197,94,0.4);color:#4ADE80;font-size:11px;font-weight:700;margin-bottom:12px">
-              ✓ ${escHtml(service.catLabel)} · Activé
+          <div style="padding:22px 20px">
+            <div style="background:linear-gradient(180deg,#F5F8FF 0%,#EBF1FF 100%);border:1px solid #C7D7FE;border-radius:18px;padding:18px;text-align:center">
+              <div style="display:inline-block;padding:4px 12px;border-radius:999px;background:#DCFCE7;border:1px solid #86EFAC;color:#15803D;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:12px">
+                ${escHtml(service.catLabel)} · Livré &amp; Activé
+              </div>
+              <div style="width:84px;height:84px;border-radius:20px;background:#FFFFFF;border:1px solid #DBEAFE;box-shadow:0 10px 24px rgba(37,99,235,0.14);padding:10px;margin:0 auto 12px;display:flex;align-items:center;justify-content:center">
+                <img src="${escHtml(imgUrl)}" alt="${escHtml(service.name)}" style="max-width:100%;max-height:100%;object-fit:contain;border-radius:10px">
+              </div>
+              <div style="font-size:19px;font-weight:900;color:#0F172A;letter-spacing:-0.02em">${escHtml(service.name)}</div>
+              ${customerEmail ? `<div style="font-size:12px;color:#475569;margin-top:3px">Destinataire : <strong style="color:#1E3A8A">${escHtml(customerEmail)}</strong></div>` : ''}
             </div>
-            <div style="width:88px;height:88px;border-radius:18px;background:#0D1322;border:1px solid #263147;padding:10px;margin:0 auto 12px;display:flex;align-items:center;justify-content:center">
-              <img src="${escHtml(imgUrl)}" alt="${escHtml(service.name)}" style="max-width:100%;max-height:100%;object-fit:contain">
+
+            <div style="display:flex;gap:11px;align-items:flex-start;margin-top:14px;background:#F8FAFC;border:1px solid #E2E8F0;border-left:4px solid #2563EB;border-radius:14px;padding:13px 14px">
+              <img src="${site}/logos/miaouss/miaouss-2.png" alt="Miaouss" style="width:36px;height:36px;object-fit:contain;border-radius:50%;background:#FEF3C7;border:1px solid #FDE68A;padding:2px;flex-shrink:0">
+              <div>
+                <div style="font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:0.05em;color:#2563EB;margin-bottom:3px">Message de Yonix &amp; Miaouss</div>
+                <div style="font-size:13.5px;color:#1E293B;line-height:1.55">${escHtml(customMessage).replace(/\n/g, '<br>')}</div>
+              </div>
             </div>
-            <div style="font-size:18px;font-weight:800;color:#fff">${escHtml(service.name)}</div>
-            ${customerEmail ? `<div style="font-size:12px;color:#94A3B8;margin-top:2px">Client : <strong style="color:#E2E8F0">${escHtml(customerEmail)}</strong></div>` : ''}
-            <div style="text-align:left;margin-top:16px;background:rgba(78,124,255,0.12);border-left:4px solid #4E7CFF;border-radius:10px;padding:14px;font-size:14px;color:#F1F5F9;line-height:1.55">
-              ${escHtml(customMessage).replace(/\n/g, '<br>')}
-            </div>
+
             ${deliveredProduct ? `
-            <div style="text-align:left;margin-top:14px">
-              <div style="font-size:11px;font-weight:800;text-transform:uppercase;color:#60A5FA;margin-bottom:6px">Tes accès / Ton produit livré :</div>
-              <pre style="margin:0;white-space:pre-wrap;font-family:monospace;font-size:13px;background:#0A0E17;padding:12px;border-radius:10px;border:1px solid #263147;color:#F8FAFC">${escHtml(deliveredProduct)}</pre>
+            <div style="margin-top:14px">
+              <div style="font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:0.05em;color:#1D4ED8;margin-bottom:6px">Tes accès / Informations de livraison</div>
+              <pre style="margin:0;white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:12.5px;background:#0B1224;padding:13px 14px;border-radius:12px;border:1px solid #1E3A8A;color:#F8FAFC">${escHtml(deliveredProduct)}</pre>
             </div>` : ''}
-            <div style="margin-top:18px">
-              <a href="${escHtml(reviewUrl)}" target="_blank" style="display:inline-block;background:#4E7CFF;color:#fff;font-weight:800;font-size:13.5px;padding:12px 22px;border-radius:10px;text-decoration:none;margin-bottom:8px">
-                ★ Laisser un petit avis en direct juste ici
+
+            ${deliveredFile ? `<div style="margin-top:10px;background:#EFF6FF;border:1px solid #BFDBFE;border-radius:10px;padding:9px 12px;font-size:12px;color:#1E40AF;font-weight:700">Fichier joint disponible sur ton compte : ${escHtml(deliveredFile)}</div>` : ''}
+
+            <div style="margin-top:18px;text-align:center">
+              <a href="${escHtml(profileUrl)}" target="_blank" style="display:inline-block;background:linear-gradient(135deg,#2563EB,#4E7CFF);color:#FFFFFF;font-weight:800;font-size:13.5px;padding:12px 24px;border-radius:999px;text-decoration:none;box-shadow:0 8px 20px rgba(37,99,235,0.3);margin-bottom:10px">
+                Accéder à mon compte YONIX
               </a>
-              <br>
-              <a href="${escHtml(storeUrl)}" target="_blank" style="display:inline-block;background:#1E293B;color:#E2E8F0;border:1px solid #334155;font-weight:700;font-size:12.5px;padding:9px 18px;border-radius:9px;text-decoration:none;margin-top:4px">
-                Repasser commande sur YONIX
-              </a>
+              <div style="display:flex;justify-content:center;gap:7px;flex-wrap:wrap">
+                <a href="${escHtml(storeUrl)}" target="_blank" style="display:inline-block;background:#F1F5F9;color:#0F172A;border:1px solid #CBD5E1;font-weight:700;font-size:12px;padding:8px 14px;border-radius:999px;text-decoration:none">Boutique</a>
+                <a href="${escHtml(gamesUrl)}" target="_blank" style="display:inline-block;background:#FEF3C7;color:#92400E;border:1px solid #FDE68A;font-weight:800;font-size:12px;padding:8px 14px;border-radius:999px;text-decoration:none">Mini-Jeux &amp; Boxes</a>
+                <a href="${escHtml(discordUrl)}" target="_blank" style="display:inline-block;background:#EEF2FF;color:#3730A3;border:1px solid #C7D2FE;font-weight:700;font-size:12px;padding:8px 14px;border-radius:999px;text-decoration:none">Support Discord 24/7</a>
+              </div>
             </div>
+          </div>
+          <div style="background:#F8FAFC;border-top:1px solid #E2E8F0;padding:13px 18px;text-align:center;font-size:11.5px;color:#64748B">
+            © 2026 YONIX · <span style="color:#2563EB;font-weight:700">yonix.store</span> · Livraison instantanée &amp; Support Discord 24/7
           </div>
         </div>
       </div>
@@ -3976,28 +4044,30 @@ html[data-theme="dark"] .toast.toast-err {
     let toEmail = document.getElementById('masterClientEmail')?.value.trim() || 'client@icloud.com';
     let msg = document.getElementById('masterCustomMsg')?.value.trim() || svc.defaultMsg;
     let prod = document.getElementById('masterDelivProduct')?.value.trim() || '';
+    let file = document.getElementById('masterDelivFile')?.value.trim() || '';
 
     if (targetId !== 'master') {
       svc = orderSelectedSvcMap[targetId] || ADMIN_SERVICES[0];
       toEmail = document.getElementById('delivEmail_' + targetId)?.value.trim() || '';
       msg = document.getElementById('delivMsg_' + targetId)?.value.trim() || svc.defaultMsg;
       prod = document.getElementById('delivText_' + targetId)?.value.trim() || '';
+      file = document.getElementById('delivFile_' + targetId)?.value.trim() || '';
     }
 
-    const subject = `✅ Ton service ${svc.name} est activé — YONIX`;
+    const subject = `Ton service ${svc.name} est activé — YONIX`;
     document.getElementById('epModalSubject').textContent = subject;
     document.getElementById('epModalTo').textContent = 'Destinataire : ' + (toEmail || 'client@icloud.com');
     const previewHtml = buildClientEmailPreviewHtml({
       service: svc,
       customerEmail: toEmail,
       customMessage: msg,
-      deliveredProduct: prod
+      deliveredProduct: prod,
+      deliveredFile: file
     });
     lastGeneratedEmailHtml = previewHtml;
     document.getElementById('epModalBody').innerHTML = previewHtml;
 
-    const reviewUrl = `${location.origin}/?review=1&product=${encodeURIComponent(svc.name)}&serviceId=${encodeURIComponent(svc.id)}`;
-    const bodyText = `${msg}\n\n${prod ? 'Tes accès / Ton produit :\n' + prod + '\n\n' : ''}⭐ Laisser un petit avis en direct juste ici : ${reviewUrl}\n🛒 Repasser commande : ${location.origin}/#boutique`;
+    const bodyText = `${msg}\n\n${prod ? 'Tes accès / Ton produit :\n' + prod + '\n\n' : ''}Espace client : ${location.origin}/profile.html\nBoutique : ${location.origin}/#boutique\nSupport Discord 24/7 : https://discord.gg/hWxTCnyVka`;
     document.getElementById('epMailtoLink').href = `mailto:${encodeURIComponent(toEmail)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
     document.getElementById('emailPreviewModal').hidden = false;
   };
@@ -4531,17 +4601,18 @@ html[data-theme="dark"] .toast.toast-err {
             <button type="button" class="svc-nav-btn" onclick="scrollCarousel('ordTrack_${escHtml(o.id)}', 280)">›</button>
           </div>
 
-          <!-- Aperçu visuel de l'email avec l'image du produit -->
+          <!-- Aperçu visuel de l'email YONIX × Miaouss -->
           <div class="email-preview-inline" style="margin-bottom:4px">
             <div class="email-preview-inline-img">
               <img id="ordPrevImg_${escHtml(o.id)}" src="${escHtml(matched.img)}" alt="${escHtml(matched.name)}">
             </div>
-            <div style="flex:1;min-width:200px">
-              <div style="font-size:10.5px;font-weight:800;text-transform:uppercase;color:#60A5FA">Email client avec image du produit acheté + bouton d'avis en direct</div>
-              <div style="font-size:14.5px;font-weight:800;color:#fff" id="ordPrevTitle_${escHtml(o.id)}">${escHtml(matched.name)}</div>
-              <div style="font-size:12.5px;color:#E2E8F0;margin-top:2px" id="ordPrevMsg_${escHtml(o.id)}">${escHtml(defaultMsg)}</div>
+            <div style="flex:1;min-width:190px">
+              <div style="font-size:10px;font-weight:800;text-transform:uppercase;color:#BBF7D0;letter-spacing:0.05em">Email YONIX × Miaouss · Livraison officielle</div>
+              <div style="font-size:14.5px;font-weight:900;color:#fff" id="ordPrevTitle_${escHtml(o.id)}">${escHtml(matched.name)}</div>
+              <div style="font-size:12.5px;color:#DBEAFE;margin-top:2px" id="ordPrevMsg_${escHtml(o.id)}">${escHtml(defaultMsg)}</div>
             </div>
-            <button type="button" class="btn-outline" style="padding:6px 12px;font-size:12px;background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.22)" onclick="openFullEmailPreview('${escHtml(o.id)}')">Aperçu complet Email</button>
+            <img src="/logos/miaouss/miaouss-happy.png" alt="Miaouss" class="email-preview-inline-miaouss" style="width:44px;height:44px">
+            <button type="button" class="btn-outline" style="padding:6px 12px;font-size:12px;border-radius:999px;background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.34)" onclick="openFullEmailPreview('${escHtml(o.id)}')">Aperçu complet</button>
           </div>
 
           <div class="form-grid">
@@ -4556,7 +4627,7 @@ html[data-theme="dark"] .toast.toast-err {
           </div>
 
           <div>
-            <label style="font-size:12.5px;font-weight:700;color:var(--ink);display:block;margin-bottom:6px">2. Message d'activation dans l'email (avec lien pour laisser un avis en direct) :</label>
+            <label style="font-size:12.5px;font-weight:700;color:var(--ink);display:block;margin-bottom:6px">2. Message d'activation dans l'email (Yonix &amp; Miaouss) :</label>
             <textarea class="form-input" id="delivMsg_${escHtml(o.id)}" rows="2" oninput="syncOrderInlinePreview('${escHtml(o.id)}')">${escHtml(defaultMsg)}</textarea>
           </div>
 
@@ -4568,7 +4639,7 @@ html[data-theme="dark"] .toast.toast-err {
           <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between">
             <label style="display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--ink);cursor:pointer">
               <input type="checkbox" id="delivSendMail_${escHtml(o.id)}" checked style="width:16px;height:16px;accent-color:var(--blue)">
-              <span>Envoyer l'email au client avec l'image du produit et le lien d'avis en direct</span>
+              <span>Envoyer l'email YONIX × Miaouss au client</span>
             </label>
             <div style="display:flex;gap:8px;flex-wrap:wrap">
               <button type="button" class="btn-outline" onclick="openFullEmailPreview('${escHtml(o.id)}')">Aperçu Email</button>

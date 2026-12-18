@@ -53,6 +53,7 @@ function escapeHtml(s) {
 export function resolveProductLogoPath(serviceIdOrName, fallbackPath) {
   if (fallbackPath && String(fallbackPath).startsWith('/logos/')) return fallbackPath;
   const q = String(serviceIdOrName || '').toLowerCase();
+  if (q.includes('gta')) return '/logos/gta6.png';
   if (q.includes('basic') || q.includes('fit')) return '/logos/basicfit.png';
   if (q.includes('photoshop') || q.includes('adobe')) return '/logos/adobe.png';
   if (q.includes('spotify')) return '/logos/spotify.png';
@@ -71,7 +72,7 @@ export function resolveProductLogoPath(serviceIdOrName, fallbackPath) {
   if (q.includes('qwen')) return '/logos/qwen.png';
   if (q.includes('glm')) return '/logos/glm.png';
   if (q.includes('arena')) return '/logos/arena.png';
-  return '/logos/Yonix.png?v=2';
+  return '/logos/Yonix.png?v=8';
 }
 
 export function buildProductDeliveryEmail({
@@ -89,11 +90,14 @@ export function buildProductDeliveryEmail({
   const site = (origin || SITE_URL).replace(/\/$/, '');
   const logoRel = resolveProductLogoPath(serviceId || serviceName, serviceImage);
   const absProductImg = logoRel.startsWith('http') ? logoRel : `${site}${logoRel}`;
-  const absYonixLogo = `${site}/logos/Yonix.png?v=2`;
-  const reviewUrl = `${site}/?review=1&product=${encodeURIComponent(serviceName || 'Produit YONIX')}&serviceId=${encodeURIComponent(serviceId || '')}&email=${encodeURIComponent(customerEmail || '')}`;
+  const absYonixLogo = `${site}/logos/Yonix.png?v=8`;
+  const absMiaoussHero = `${site}/logos/miaouss/miaouss-happy.png`;
+  const absMiaoussAvatar = `${site}/logos/miaouss/miaouss-2.png`;
+  const discordUrl = 'https://discord.gg/hWxTCnyVka';
   const storeUrl = `${site}/#boutique`;
+  const gamesUrl = `${site}/minijeux`;
   const profileUrl = `${site}/profile.html`;
-  const defaultMsg = `Ton compte / service ${serviceName || 'YONIX'} est activé ! N'hésite pas à repasser commande ou à nous laisser un petit avis juste ici.`;
+  const defaultMsg = `Ton service ${serviceName || 'YONIX'} est prêt et activé ! Miaouss te remercie pour ta confiance. Besoin d'un coup de main ? Notre support Discord est ouvert 24/7.`;
   const msgText = (customMessage || defaultMsg).trim();
   return `<!DOCTYPE html>
 <html lang="fr">
@@ -102,75 +106,117 @@ export function buildProductDeliveryEmail({
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ta commande ${escapeHtml(serviceName)} — YONIX</title>
 </head>
-<body style="margin:0;padding:0;background-color:#0A0E17;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#F8FAFC;">
-  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color:#0A0E17;padding:32px 16px;">
+<body style="margin:0;padding:0;background-color:#EEF3FF;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#0F172A;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:linear-gradient(180deg,#EEF3FF 0%,#DCE6FF 100%);padding:34px 14px;">
     <tr>
       <td align="center">
-        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:580px;background-color:#111623;border:1px solid #1E2738;border-radius:20px;overflow:hidden;box-shadow:0 24px 48px rgba(0,0,0,0.5);">
-          <!-- Header -->
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:600px;background-color:#FFFFFF;border:1px solid #CBD9FE;border-radius:26px;overflow:hidden;box-shadow:0 24px 60px rgba(37,99,235,0.14);">
+          <!-- Header Liquid Glass Bleu + Miaouss -->
           <tr>
-            <td style="background:linear-gradient(135deg,#0F172A 0%,#1E3A8A 60%,#4E7CFF 100%);padding:26px 28px;text-align:center;">
-              <img src="${escapeHtml(absYonixLogo)}" alt="YONIX" width="52" height="52" style="display:block;margin:0 auto 10px;width:52px;height:52px;object-fit:cover;border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,0.35);">
-              <div style="font-size:22px;font-weight:800;letter-spacing:-0.02em;color:#FFFFFF;">YONIX</div>
-              <div style="font-size:13px;color:#BFDBFE;margin-top:4px;font-weight:600;">Livraison &amp; Activation officielle de ta commande</div>
-            </td>
-          </tr>
-
-          <!-- Product Visual Showcase Card -->
-          <tr>
-            <td style="padding:28px 28px 10px;">
-              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color:#161E31;border:1px solid rgba(78,124,255,0.38);border-radius:16px;padding:22px;text-align:center;">
+            <td style="background:linear-gradient(135deg,#0B1224 0%,#1E3A8A 55%,#2563EB 100%);padding:26px 26px 24px;">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
                 <tr>
-                  <td align="center">
-                    <div style="display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(34,197,94,0.16);border:1px solid rgba(34,197,94,0.4);color:#4ADE80;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:14px;">
-                      ✓ ${escapeHtml(serviceCategory || 'Service Activé')} · Livré
-                    </div>
-                    <div style="margin:6px auto 14px;width:96px;height:96px;border-radius:20px;background:#0D1322;border:1px solid #263147;padding:12px;display:flex;align-items:center;justify-content:center;">
-                      <img src="${escapeHtml(absProductImg)}" alt="${escapeHtml(serviceName)}" width="92" height="92" style="display:block;margin:0 auto;max-width:92px;max-height:92px;object-fit:contain;border-radius:12px;">
-                    </div>
-                    <div style="font-size:20px;font-weight:800;color:#FFFFFF;margin-bottom:4px;">${escapeHtml(serviceName || 'Produit YONIX')}</div>
-                    ${customerEmail ? `<div style="font-size:12.5px;color:#94A3B8;">Client : <strong style="color:#E2E8F0;">${escapeHtml(customerEmail)}</strong></div>` : ''}
+                  <td align="left" valign="middle" style="width:72%;">
+                    <table role="presentation" cellspacing="0" cellpadding="0">
+                      <tr>
+                        <td valign="middle" style="padding-right:12px;">
+                          <img src="${escapeHtml(absYonixLogo)}" alt="YONIX" width="46" height="46" style="display:block;width:46px;height:46px;object-fit:cover;border-radius:12px;border:1px solid rgba(255,255,255,0.28);box-shadow:0 8px 18px rgba(0,0,0,0.32);">
+                        </td>
+                        <td valign="middle">
+                          <div style="font-size:21px;font-weight:900;letter-spacing:-0.03em;color:#FFFFFF;line-height:1.05;">YONIX</div>
+                          <div style="font-size:12px;color:#BFDBFE;margin-top:3px;font-weight:600;">Livraison &amp; Activation officielle</div>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                  <td align="right" valign="middle" style="width:28%;">
+                    <img src="${escapeHtml(absMiaoussHero)}" alt="Miaouss" width="76" height="76" style="display:block;width:76px;height:76px;object-fit:contain;margin-left:auto;">
                   </td>
                 </tr>
               </table>
             </td>
           </tr>
 
-          <!-- Personal Message from Admin -->
+          <!-- Status Pill + Product Card -->
           <tr>
-            <td style="padding:14px 28px 8px;">
-              <div style="background:rgba(78,124,255,0.1);border-left:4px solid #4E7CFF;border-radius:10px;padding:16px 18px;font-size:15px;line-height:1.6;color:#F1F5F9;font-weight:500;">
-                ${escapeHtml(msgText).replace(/\n/g, '<br>')}
-              </div>
+            <td style="padding:26px 26px 10px;">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:linear-gradient(180deg,#F5F8FF 0%,#EBF1FF 100%);border:1px solid #C7D7FE;border-radius:20px;padding:22px 20px;text-align:center;">
+                <tr>
+                  <td align="center">
+                    <div style="display:inline-block;padding:5px 14px;border-radius:999px;background:#DCFCE7;border:1px solid #86EFAC;color:#15803D;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:14px;">
+                      ${escapeHtml(serviceCategory || 'Service Officiel')} · Livré &amp; Activé
+                    </div>
+                    <table role="presentation" cellspacing="0" cellpadding="0" style="margin:0 auto 14px;">
+                      <tr>
+                        <td align="center" valign="middle" style="width:94px;height:94px;border-radius:22px;background:#FFFFFF;border:1px solid #DBEAFE;box-shadow:0 12px 28px rgba(37,99,235,0.14);padding:10px;">
+                          <img src="${escapeHtml(absProductImg)}" alt="${escapeHtml(serviceName)}" width="74" height="74" style="display:block;margin:0 auto;max-width:74px;max-height:74px;object-fit:contain;border-radius:12px;">
+                        </td>
+                      </tr>
+                    </table>
+                    <div style="font-size:21px;font-weight:900;color:#0F172A;letter-spacing:-0.02em;margin-bottom:4px;">${escapeHtml(serviceName || 'Produit YONIX')}</div>
+                    ${customerEmail ? `<div style="font-size:12.5px;color:#475569;">Destinataire : <strong style="color:#1E3A8A;">${escapeHtml(customerEmail)}</strong></div>` : ''}
+                  </td>
+                </tr>
+              </table>
             </td>
           </tr>
 
+          <!-- Message Bubble from Yonix & Miaouss -->
+          <tr>
+            <td style="padding:12px 26px 8px;">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#F8FAFC;border:1px solid #E2E8F0;border-left:4px solid #2563EB;border-radius:16px;padding:15px 16px;">
+                <tr>
+                  <td valign="top" style="width:42px;padding-right:11px;">
+                    <img src="${escapeHtml(absMiaoussAvatar)}" alt="Miaouss" width="38" height="38" style="display:block;width:38px;height:38px;object-fit:contain;border-radius:50%;background:#FEF3C7;border:1px solid #FDE68A;padding:2px;">
+                  </td>
+                  <td valign="top">
+                    <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.05em;color:#2563EB;margin-bottom:4px;">Message de Yonix &amp; Miaouss</div>
+                    <div style="font-size:14.5px;line-height:1.58;color:#1E293B;font-weight:500;">
+                      ${escapeHtml(msgText).replace(/\n/g, '<br>')}
+                    </div>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
 
           <!-- Delivered Credentials / Access Box -->
           ${deliveredProduct ? `
           <tr>
-            <td style="padding:14px 28px 8px;">
-              <div style="font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:#60A5FA;margin-bottom:8px;">
-                Tes accès / Ton produit livré :
+            <td style="padding:12px 26px 8px;">
+              <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:#1D4ED8;margin-bottom:7px;">
+                Tes accès / Informations de livraison
               </div>
-              <pre style="margin:0;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px;line-height:1.55;color:#F8FAFC;background:#0A0E17;padding:15px 16px;border-radius:12px;border:1px solid #263147;">${escapeHtml(deliveredProduct)}</pre>
+              <pre style="margin:0;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px;line-height:1.58;color:#F8FAFC;background:#0B1224;padding:15px 16px;border-radius:14px;border:1px solid #1E3A8A;">${escapeHtml(deliveredProduct)}</pre>
             </td>
           </tr>` : ''}
 
-          <!-- CTA Buttons: Leave a Live Review + Reorder -->
+          ${deliveredFile ? `
           <tr>
-            <td style="padding:22px 28px 26px;text-align:center;">
+            <td style="padding:8px 26px 4px;">
+              <div style="background:#EFF6FF;border:1px solid #BFDBFE;border-radius:12px;padding:10px 14px;font-size:12.5px;color:#1E40AF;font-weight:700;">
+                Fichier joint disponible sur ton compte : <span style="font-family:ui-monospace,monospace;">${escapeHtml(deliveredFile)}</span>
+              </div>
+            </td>
+          </tr>` : ''}
+
+          <!-- CTA Buttons -->
+          <tr>
+            <td style="padding:20px 26px 26px;text-align:center;">
               <div style="margin-bottom:12px;">
-                <a href="${escapeHtml(reviewUrl)}" style="display:inline-block;background:#4E7CFF;color:#FFFFFF;font-weight:800;font-size:14.5px;text-decoration:none;padding:14px 26px;border-radius:12px;box-shadow:0 8px 20px rgba(78,124,255,0.35);">
-                  ★ Laisser un petit avis en direct juste ici
+                <a href="${escapeHtml(profileUrl)}" style="display:inline-block;background:linear-gradient(135deg,#2563EB 0%,#4E7CFF 100%);background-color:#2563EB;color:#FFFFFF;font-weight:800;font-size:14.5px;text-decoration:none;padding:13px 28px;border-radius:999px;box-shadow:0 10px 24px rgba(37,99,235,0.32);">
+                  Accéder à mon compte YONIX
                 </a>
               </div>
               <div>
-                <a href="${escapeHtml(storeUrl)}" style="display:inline-block;background:#1E293B;color:#E2E8F0;border:1px solid #334155;font-weight:700;font-size:13.5px;text-decoration:none;padding:11px 22px;border-radius:10px;margin:4px;">
-                  Repasser commande sur YONIX
+                <a href="${escapeHtml(storeUrl)}" style="display:inline-block;background:#F1F5F9;color:#0F172A;border:1px solid #CBD5E1;font-weight:700;font-size:12.5px;text-decoration:none;padding:9px 16px;border-radius:999px;margin:4px;">
+                  Boutique
                 </a>
-                <a href="${escapeHtml(profileUrl)}" style="display:inline-block;background:#1E293B;color:#93C5FD;border:1px solid #334155;font-weight:700;font-size:13.5px;text-decoration:none;padding:11px 22px;border-radius:10px;margin:4px;">
-                  Voir sur mon compte
+                <a href="${escapeHtml(gamesUrl)}" style="display:inline-block;background:#FEF3C7;color:#92400E;border:1px solid #FDE68A;font-weight:800;font-size:12.5px;text-decoration:none;padding:9px 16px;border-radius:999px;margin:4px;">
+                  Mini-Jeux &amp; Boxes
+                </a>
+                <a href="${escapeHtml(discordUrl)}" style="display:inline-block;background:#EEF2FF;color:#3730A3;border:1px solid #C7D2FE;font-weight:700;font-size:12.5px;text-decoration:none;padding:9px 16px;border-radius:999px;margin:4px;">
+                  Support Discord 24/7
                 </a>
               </div>
             </td>
@@ -178,8 +224,8 @@ export function buildProductDeliveryEmail({
 
           <!-- Footer -->
           <tr>
-            <td style="background:#0B0F1A;border-top:1px solid #1E2738;padding:18px 28px;text-align:center;font-size:12px;color:#64748B;">
-              © 2026 YONIX · Livraison instantanée &amp; Support Discord 24/7${sessionId ? ` · Réf: ${escapeHtml(String(sessionId).slice(-10))}` : ''}
+            <td style="background:#F8FAFC;border-top:1px solid #E2E8F0;padding:16px 26px;text-align:center;font-size:12px;color:#64748B;">
+              © 2026 YONIX · <a href="${escapeHtml(site)}" style="color:#2563EB;text-decoration:none;font-weight:700;">yonix.store</a> · Livraison instantanée &amp; Support Discord 24/7${sessionId ? ` · Réf: ${escapeHtml(String(sessionId).slice(-10))}` : ''}
             </td>
           </tr>
         </table>
@@ -899,7 +945,7 @@ export default async function handler(req, res) {
         const serviceImage = resolveProductLogoPath(serviceId || serviceName, body.serviceImage);
         const customMessage = String(
           body.customMessage ||
-          `Ton compte ${serviceName} est activé ! N'hésite pas à repasser commande ou à nous laisser un petit avis juste ici.`
+          `Ton service ${serviceName} est prêt et activé ! Miaouss te remercie pour ta confiance. Notre support Discord est ouvert 24/7.`
         ).trim();
         const deliveredProduct = String(body.deliveredProduct || '').trim();
         const deliveredFile = String(body.deliveredFile || '').trim();
@@ -909,7 +955,7 @@ export default async function handler(req, res) {
         }
 
         const origin = getSiteOrigin(req);
-        const emailSubject = `✅ Ton service ${serviceName} est activé — YONIX`;
+        const emailSubject = `Ton service ${serviceName} est activé — YONIX`;
         const emailHtml = buildProductDeliveryEmail({
           origin,
           customerEmail: targetEmail,
@@ -1044,7 +1090,7 @@ export default async function handler(req, res) {
         });
 
         const origin = getSiteOrigin(req);
-        const emailSubject = `✅ Ton service ${serviceName} est activé — YONIX`;
+        const emailSubject = `Ton service ${serviceName} est activé — YONIX`;
         const emailHtml = buildProductDeliveryEmail({
           origin,
           customerEmail: targetEmail,
@@ -1054,7 +1100,7 @@ export default async function handler(req, res) {
           serviceImage,
           customMessage:
             customMessage ||
-            `Ton compte ${serviceName} est activé ! N'hésite pas à repasser commande ou à nous laisser un petit avis juste ici.`,
+            `Ton service ${serviceName} est prêt et activé ! Miaouss te remercie pour ta confiance. Notre support Discord est ouvert 24/7.`,
           deliveredProduct: productText,
           deliveredFile: fileText,
           sessionId,

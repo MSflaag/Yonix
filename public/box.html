@@ -451,10 +451,7 @@
 .bx-cube3d-wrap {
   position: relative;
   width: var(--cs, 128px);
-  height: calc(var(--cs, 128px) * 0.87);
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
+  height: var(--cs, 128px);
   transform-style: preserve-3d;
   opacity: 0;
   will-change: transform, opacity;
@@ -899,7 +896,9 @@
 
   <!-- Stage Header -->
   <section class="bx-stage-head">
-    <div id="boxHero3DHost" aria-label="Modèle 3D interactif de la box" title="Glisse pour tourner · Clique pour relancer la chute"></div>
+    <div class="bx-box-visual">
+      <img id="boxHeroImg" src="/logos/boxes/box-starter.png" alt="Miaouss Box">
+    </div>
     <h1 id="boxTitle">Chargement…</h1>
     <div class="bx-stage-meta">
       <span id="boxCatBadge" class="bx-rar-pill" data-rarity="rare">Box</span>
@@ -1045,7 +1044,6 @@
 
 <script src="/yonix-nav-fx.js"></script>
 <script src="/yonix-sfx.js"></script>
-<script src="/box-3d.js"></script>
 <script src="/boxes-fx.js"></script>
 <script src="/yonix-music.js"></script>
 <script>
@@ -1263,10 +1261,7 @@
     userState = data.userState || null;
 
     document.title = `YONIX — ${currentBox.name}`;
-    const heroHost = document.getElementById('boxHero3DHost');
-    if (heroHost && window.YonixBox3D) {
-      window.YonixBox3D.mountHeroStage(heroHost, currentBox);
-    }
+    document.getElementById('boxHeroImg').src = currentBox.image;
     document.getElementById('boxTitle').textContent = currentBox.name;
     document.getElementById('boxUnitPriceLbl').textContent = `Prix unitaire : ${fmtEur(currentBox.price)}`;
     const cat = (data.categories || []).find((c) => c.id === currentBox.category);
@@ -1342,8 +1337,7 @@
 
     const shell = document.getElementById('rouletteShell');
     const isMob = window.innerWidth < 680;
-    const preset = window.YonixBox3D ? window.YonixBox3D.getPreset(currentBox) : null;
-    const theme = preset ? { edge: preset.edge, glow: preset.glow } : getCrateTheme(currentBox?.category);
+    const theme = getCrateTheme(currentBox?.category);
     const size = count === 1 ? (isMob ? 106 : 138)
       : count <= 3 ? (isMob ? 74 : 104)
       : count <= 5 ? (isMob ? 64 : 88)
@@ -1351,9 +1345,7 @@
     const dropDur = count === 1 ? 460 : count <= 5 ? 390 : 320;
     const stagger = count === 1 ? 0 : count <= 3 ? 165 : count <= 5 ? 115 : 78;
     const imgUrl = esc(currentBox?.image || '/logos/boxes/box-starter.png');
-    const modelMarkup = (window.YonixBox3D && currentBox)
-      ? window.YonixBox3D.createModelHtml(currentBox, size)
-      : `<div class="bx-cube3d">
+    const modelMarkup = `<div class="bx-cube3d">
           <div class="bx-face bx-f-front"><img src="${imgUrl}" alt=""></div>
           <div class="bx-face bx-f-back"><img src="${imgUrl}" alt=""></div>
           <div class="bx-face bx-f-right"><img src="${imgUrl}" alt=""></div>

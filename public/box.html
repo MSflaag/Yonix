@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>YONIX — Ouverture Miaouss Box</title>
+<meta name="theme-color" content="#04100b">
+<link rel="icon" href="/favicon.ico?v=8" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="/logos/Yonix-192.png?v=8">
+<link rel="icon" type="image/png" href="/logos/Yonix-48.png?v=8">
+<link rel="stylesheet" href="/boxes-theme.css">
+<style>
+.bx-subbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.bx-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--bx-muted);
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--bx-border);
+  transition: all 0.18s ease;
+}
+.bx-back-link:hover { color: #FFFFFF; border-color: var(--bx-border-glow); }
+
+.bx-controls-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.bx-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--bx-border);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--bx-muted);
+  transition: all 0.2s ease;
+}
+.bx-toggle-btn:hover { color: #FFFFFF; border-color: var(--bx-border-glow); }
+.bx-toggle-btn.on {
+  color: #FFFFFF;
+  background: rgba(255, 107, 74, 0.16);
+  border-color: rgba(255, 107, 74, 0.45);
+  box-shadow: 0 0 18px rgba(255, 107, 74, 0.2);
+}
+
+/* Stage Header */
+.bx-stage-head {
+  text-align: center;
+  margin-bottom: 22px;
+}
+.bx-box-visual {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 158px;
+  height: 158px;
+  margin-bottom: 8px;
+}
+.bx-box-visual::before {
+  content: '';
+  position: absolute;
+  inset: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(16,185,129,0.28), rgba(255,107,74,0.14) 55%, transparent 74%);
+  filter: blur(18px);
+}
+.bx-box-visual img {
+  position: relative;
+  width: 144px;
+  height: 144px;
+  object-fit: contain;
+  filter: drop-shadow(0 18px 34px rgba(0,0,0,0.65));
+  animation: bxFloat 3.6s ease-in-out infinite;
+}
+@keyframes bxFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+.bx-stage-head h1 {
+  font-size: clamp(24px, 3.2vw, 32px);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+}
+.bx-stage-meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--bx-muted);
+  margin-bottom: 16px;
+}
+.bx-realmoney-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.28);
+  color: #6EE7B7;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* Multiplier Circles (Reference Screenshot 3) */
+.bx-mults {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.bx-mult {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 800;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.12);
+  color: var(--bx-muted);
+  transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.bx-mult:hover { color: #FFFFFF; border-color: rgba(255, 107, 74, 0.55); transform: translateY(-1px); }
+.bx-mult.active {
+  background: linear-gradient(135deg, var(--bx-coral-2), #F25030);
+  border-color: rgba(255, 255, 255, 0.3);
+  color: #FFFFFF;
+  box-shadow: 0 6px 20px rgba(255, 107, 74, 0.45);
+  transform: scale(1.06);
+}
+
+/* Roulette Lanes */
+.bx-roulette-shell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.bx-lane {
+  position: relative;
+  height: 158px;
+  border-radius: 20px;
+  background: rgba(6, 20, 15, 0.92);
+  border: 1px solid rgba(52, 211, 153, 0.22);
+  overflow: hidden;
+  box-shadow: inset 0 0 38px rgba(0, 0, 0, 0.7), 0 18px 42px rgba(0, 0, 0, 0.4);
+}
+.bx-lane.compact { height: 112px; border-radius: 16px; }
+.bx-lane::before,
+.bx-lane::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 96px;
+  z-index: 12;
+  pointer-events: none;
+}
+.bx-lane::before { left: 0; background: linear-gradient(90deg, rgba(4,16,11,0.98), transparent); }
+.bx-lane::after { right: 0; background: linear-gradient(270deg, rgba(4,16,11,0.98), transparent); }
+@media (max-width: 640px) {
+  .bx-lane::before, .bx-lane::after { width: 42px; }
+}
+
+.bx-lane-num {
+  position: absolute;
+  top: 8px;
+  left: 10px;
+  z-index: 16;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(4, 16, 11, 0.85);
+  border: 1px solid rgba(255,255,255,0.12);
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--bx-muted);
+}
+
+.bx-marker-top,
+.bx-marker-bot {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  z-index: 18;
+  pointer-events: none;
+}
+.bx-marker-top {
+  top: 0;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-top: 10px solid var(--bx-coral);
+  filter: drop-shadow(0 0 6px var(--bx-coral));
+}
+.bx-marker-bot {
+  bottom: 0;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-bottom: 10px solid var(--bx-coral);
+  filter: drop-shadow(0 0 6px var(--bx-coral));
+}
+.bx-marker-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, rgba(255,107,74,0.85), rgba(255,107,74,0.18), rgba(255,107,74,0.85));
+  z-index: 15;
+  pointer-events: none;
+}
+
+.bx-track {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 10px;
+  will-change: transform;
+}
+
+.bx-slot {
+  width: 132px;
+  height: 126px;
+  flex-shrink: 0;
+  border-radius: 14px;
+  background: linear-gradient(175deg, rgba(16, 40, 30, 0.9), rgba(7, 21, 15, 0.95));
+  border: 1px solid rgba(255,255,255,0.08);
+  border-bottom: 3px solid var(--rc, #94A3B8);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 8px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.bx-lane.compact .bx-slot {
+  width: 112px;
+  height: 92px;
+  padding: 7px 6px;
+  border-radius: 12px;
+}
+.bx-slot::before {
+  content: '';
+  position: absolute;
+  width: 72px;
+  height: 72px;
+  top: 8px;
+  border-radius: 50%;
+  background: var(--rc, #94A3B8);
+  opacity: 0.14;
+  filter: blur(18px);
+}
+.bx-slot.winner {
+  border-color: var(--rc, #FF6B4A);
+  box-shadow: 0 0 28px var(--rglow, rgba(255,107,74,0.5)), inset 0 0 18px var(--rbg, rgba(255,107,74,0.2));
+  transform: scale(1.05);
+  z-index: 4;
+}
+.bx-slot img {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  margin-bottom: 7px;
+  filter: drop-shadow(0 4px 10px rgba(0,0,0,0.45));
+}
+.bx-lane.compact .bx-slot img {
+  width: 32px;
+  height: 32px;
+  margin-bottom: 4px;
+}
+.bx-slot-name {
+  position: relative;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #FFFFFF;
+  line-height: 1.2;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  max-width: 100%;
+}
+.bx-lane.compact .bx-slot-name { font-size: 10.5px; -webkit-line-clamp: 1; }
+.bx-slot-val {
+  position: relative;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--bx-muted);
+  margin-top: 3px;
+}
+
+/* Fast Spin Grid */
+.bx-fast-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+  padding: 18px;
+  border-radius: 20px;
+  background: rgba(6, 20, 15, 0.92);
+  border: 1px solid var(--bx-border-glow);
+}
+.bx-fast-card {
+  padding: 16px 12px;
+  border-radius: 16px;
+  background: linear-gradient(165deg, rgba(16, 40, 30, 0.95), rgba(7, 20, 14, 0.98));
+  border: 1px solid var(--rc, var(--bx-border));
+  box-shadow: 0 0 24px var(--rglow, transparent);
+  text-align: center;
+  animation: bxPopWin 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes bxPopWin {
+  0% { opacity: 0; transform: scale(0.76) translateY(10px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+.bx-fast-card img { width: 52px; height: 52px; object-fit: contain; margin-bottom: 8px; }
+
+/* CTA Zone */
+.bx-cta-zone {
+  text-align: center;
+  margin-bottom: 36px;
+}
+.bx-open-btn {
+  min-width: 240px;
+  height: 50px;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+}
+.bx-cta-sub {
+  margin-top: 10px;
+  font-size: 12.5px;
+  color: var(--bx-muted);
+}
+
+/* What's Inside Section */
+.bx-inside-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.bx-inside-head h2 {
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+.bx-inside-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 32px;
+}
+@media (max-width: 1100px) { .bx-inside-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 640px)  { .bx-inside-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.bx-in-card {
+  position: relative;
+  padding: 18px 12px 14px;
+  border-radius: 16px;
+  background: var(--bx-card);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-bottom: 3px solid var(--rc, #94A3B8);
+  text-align: center;
+  overflow: hidden;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+.bx-in-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--rc, var(--bx-border-glow));
+  box-shadow: 0 14px 32px rgba(0,0,0,0.45), 0 0 22px var(--rglow, transparent);
+}
+.bx-in-card::before {
+  content: '';
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: var(--rc, #94A3B8);
+  opacity: 0.14;
+  filter: blur(18px);
+}
+.bx-in-prob {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--bx-muted);
+  background: rgba(255,255,255,0.06);
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+.bx-in-stock {
+  position: absolute;
+  top: 9px;
+  left: 9px;
+  font-size: 10px;
+  font-weight: 800;
+  color: #FBBF24;
+  background: rgba(245,158,11,0.14);
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+.bx-in-card img {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  margin: 10px auto 10px;
+  display: block;
+  filter: drop-shadow(0 6px 12px rgba(0,0,0,0.45));
+}
+.bx-in-name {
+  position: relative;
+  font-size: 13px;
+  font-weight: 800;
+  color: #FFFFFF;
+  line-height: 1.25;
+  margin-bottom: 4px;
+}
+.bx-in-val {
+  position: relative;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--bx-muted);
+  margin-bottom: 8px;
+}
+
+/* History / Recent Drops */
+.bx-boards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+@media (max-width: 820px) { .bx-boards { grid-template-columns: 1fr; } }
+.bx-panel {
+  padding: 18px;
+  border-radius: 18px;
+  background: var(--bx-card);
+  border: 1px solid var(--bx-border);
+}
+.bx-panel h3 { font-size: 15px; font-weight: 800; margin-bottom: 12px; }
+.bx-drop-list { display: flex; flex-direction: column; gap: 8px; }
+.bx-drop-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06);
+  font-size: 12.5px;
+}
+.bx-drop-row-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.bx-drop-row-left img { width: 26px; height: 26px; object-fit: contain; border-radius: 5px; flex-shrink: 0; }
+
+/* Payment & Reveal Modals */
+.bx-pay-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--bx-border);
+  margin-bottom: 16px;
+}
+.bx-pay-tab {
+  padding: 9px 10px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--bx-muted);
+  transition: all 0.2s ease;
+}
+.bx-pay-tab.active {
+  background: linear-gradient(135deg, var(--bx-coral-2), #F25030);
+  color: #FFFFFF;
+}
+.bx-field { margin-bottom: 11px; }
+.bx-field label {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--bx-muted);
+  margin-bottom: 5px;
+}
+.bx-input {
+  width: 100%;
+  height: 42px;
+  padding: 0 13px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(52, 211, 153, 0.22);
+  color: #FFFFFF;
+  font-size: 13.5px;
+  font-weight: 600;
+  outline: none;
+}
+.bx-input:focus { border-color: var(--bx-coral); }
+.bx-field-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+.bx-saved-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--bx-border);
+  margin-bottom: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+}
+.bx-saved-card.selected {
+  border-color: var(--bx-coral);
+  background: rgba(255, 107, 74, 0.12);
+}
+
+.bx-reveal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+  gap: 10px;
+  margin: 16px 0 20px;
+  max-height: 50vh;
+  overflow-y: auto;
+}
+.bx-reveal-item {
+  padding: 14px 10px;
+  border-radius: 15px;
+  background: rgba(12, 33, 24, 0.95);
+  border: 1px solid var(--rc, var(--bx-border));
+  box-shadow: 0 0 20px var(--rglow, transparent);
+  text-align: center;
+}
+.bx-reveal-item img { width: 46px; height: 46px; object-fit: contain; margin-bottom: 7px; }
+</style>
+</head>
+<body>
+
+<header class="bx-nav">
+  <div class="bx-nav-in">
+    <a class="bx-brand" href="/">
+      <span class="bx-brand-mark"><img src="/logos/Yonix.png?v=8" alt="YONIX"></span>
+      <span>YONIX</span>
+    </a>
+    <nav class="bx-links">
+      <a href="/#boutique">Boutique</a>
+      <a href="/boxes" class="active">Miaouss Boxes</a>
+      <a href="/inventory">Inventaire</a>
+      <a href="/profile">Mon Profil</a>
+    </nav>
+    <div class="bx-nav-right">
+      <a href="/inventory" class="bx-pill">
+        <span>Inventaire</span>
+        <b id="navInvCount" style="color:#34D399">0</b>
+      </a>
+      <a href="/profile" class="bx-pill bx-pill-wallet" title="Solde utilisable uniquement sur la boutique (non misable)">
+        <img src="/logos/miaouss/miaouss-coins.png" alt="" style="width:17px;height:17px;object-fit:contain">
+        <span><span class="bx-wlbl">Solde boutique : </span><b id="navWalletValue">0,00 €</b></span>
+      </a>
+      <a href="/profile#admin" class="bx-pill bx-pill-admin" id="navAdminBtn" style="display:none">Admin</a>
+    </div>
+  </div>
+</header>
+
+<main class="bx-wrap">
+  <div class="bx-subbar">
+    <a href="/boxes" class="bx-back-link">← Toutes les boxes</a>
+    <div class="bx-controls-row">
+      <button type="button" class="bx-toggle-btn" id="btnFastSpin" title="Mode ouverture rapide">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <span>Fast Spin</span>
+      </button>
+      <button type="button" class="bx-toggle-btn on" id="btnSound" title="Effets sonores">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+        <span id="lblSound">Son ON</span>
+      </button>
+      <button type="button" class="bx-toggle-btn" id="btnDailyLimit" style="display:none">
+        <span>Limite 24h : <b id="lblLimit">--</b></span>
+      </button>
+      <button type="button" class="bx-toggle-btn" id="btnWarningInfo">18+ Prévention</button>
+    </div>
+  </div>
+
+  <!-- Stage Header -->
+  <section class="bx-stage-head">
+    <div class="bx-box-visual">
+      <img id="boxHeroImg" src="/logos/boxes/box-starter.png" alt="Miaouss Box">
+    </div>
+    <h1 id="boxTitle">Chargement…</h1>
+    <div class="bx-stage-meta">
+      <span id="boxCatBadge" class="bx-rar-pill" data-rarity="rare">Box</span>
+      <span id="boxUnitPriceLbl">Prix : --</span>
+      <span>·</span>
+      <span class="bx-realmoney-badge">
+        Paiement réel uniquement · Solde boutique : <b id="stageWalletValue">0,00 €</b> (non misable)
+      </span>
+    </div>
+
+    <!-- Multiplier Buttons -->
+    <div class="bx-mults" role="group" aria-label="Multiplicateur d'ouverture">
+      <button type="button" class="bx-mult active" data-mult="1">1x</button>
+      <button type="button" class="bx-mult" data-mult="3">3x</button>
+      <button type="button" class="bx-mult" data-mult="5">5x</button>
+      <button type="button" class="bx-mult" data-mult="10">10x</button>
+    </div>
+  </section>
+
+  <!-- Horizontal Roulette Stage -->
+  <section class="bx-roulette-shell" id="rouletteShell">
+    <div class="bx-lane">
+      <div class="bx-marker-top"></div>
+      <div class="bx-marker-line"></div>
+      <div class="bx-marker-bot"></div>
+      <div class="bx-track" id="previewTrack"></div>
+    </div>
+  </section>
+
+  <!-- Main Open Action -->
+  <div class="bx-cta-zone">
+    <button type="button" class="bx-btn-coral bx-open-btn" id="btnOpenBox" disabled>
+      Chargement…
+    </button>
+    <p class="bx-cta-sub" id="ctaHint">Les tirages sont générés côté serveur avant le lancement de l’animation.</p>
+  </div>
+
+  <!-- What's Inside -->
+  <section>
+    <div class="bx-inside-head">
+      <h2>What's inside <span id="insideCount" style="color:var(--bx-muted);font-size:14px;font-weight:700"></span></h2>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <span class="bx-rar-pill" data-rarity="common">Common</span>
+        <span class="bx-rar-pill" data-rarity="uncommon">Uncommon</span>
+        <span class="bx-rar-pill" data-rarity="rare">Rare</span>
+        <span class="bx-rar-pill" data-rarity="epic">Epic</span>
+        <span class="bx-rar-pill" data-rarity="legendary">Legendary</span>
+        <span class="bx-rar-pill" data-rarity="mythic">Mythic</span>
+      </div>
+    </div>
+    <div class="bx-inside-grid" id="insideGrid"></div>
+  </section>
+
+  <!-- Recent Drops & My History -->
+  <section class="bx-boards">
+    <div class="bx-panel">
+      <h3>Dernières récompenses (tous joueurs)</h3>
+      <div class="bx-drop-list" id="boxRecentDrops"><div style="color:var(--bx-muted);font-size:12.5px">Aucune ouverture récente.</div></div>
+    </div>
+    <div class="bx-panel">
+      <h3>Mon historique récent</h3>
+      <div class="bx-drop-list" id="myHistoryList"><div style="color:var(--bx-muted);font-size:12.5px">Connecte-toi pour voir ton historique.</div></div>
+    </div>
+  </section>
+</main>
+
+<!-- Real-Money Payment Modal (Card / Stripe Checkout) -->
+<dialog id="payModal" class="bx-modal">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+    <h3 style="font-size:18px;font-weight:900">Paiement réel requis</h3>
+    <button type="button" id="closePayModal" style="font-size:20px;color:var(--bx-muted)">✕</button>
+  </div>
+  <div style="padding:12px 14px;border-radius:14px;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.26);margin-bottom:14px;font-size:12.5px">
+    <div style="display:flex;justify-content:space-between;font-weight:800;margin-bottom:4px">
+      <span id="paySummaryName">Box</span>
+      <span id="paySummaryTotal" style="color:var(--bx-coral)">0,00 €</span>
+    </div>
+    <div style="color:var(--bx-muted)">Le solde boutique n’est pas utilisable. Paiement direct Carte ou Stripe Checkout.</div>
+  </div>
+
+  <div class="bx-pay-tabs">
+    <button type="button" class="bx-pay-tab active" data-pmode="direct_card">Carte bancaire</button>
+    <button type="button" class="bx-pay-tab" data-pmode="stripe">Stripe Checkout</button>
+  </div>
+
+  <div id="directCardZone">
+    <div id="savedCardsZone" style="display:none;margin-bottom:10px"></div>
+    <div id="newCardInputs">
+      <div class="bx-field">
+        <label for="cardName">Nom sur la carte</label>
+        <input id="cardName" class="bx-input" placeholder="Prénom Nom" autocomplete="cc-name">
+      </div>
+      <div class="bx-field">
+        <label for="cardNum">Numéro de carte</label>
+        <input id="cardNum" class="bx-input" placeholder="4242 4242 4242 4242" inputmode="numeric" maxlength="23" autocomplete="cc-number">
+      </div>
+      <div class="bx-field-2">
+        <div class="bx-field">
+          <label for="cardExp">Expiration</label>
+          <input id="cardExp" class="bx-input" placeholder="MM/AA" inputmode="numeric" maxlength="5" autocomplete="cc-exp">
+        </div>
+        <div class="bx-field">
+          <label for="cardCvv">CVV</label>
+          <input id="cardCvv" class="bx-input" placeholder="123" inputmode="numeric" maxlength="4" autocomplete="cc-csc">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="stripeRedirectNote" style="display:none;padding:12px;border-radius:12px;background:rgba(255,255,255,0.04);font-size:12.5px;color:var(--bx-muted);margin-bottom:14px">
+    Redirection sécurisée vers Stripe. Au retour, ta roulette démarrera automatiquement avec ton tirage certifié.
+  </div>
+
+  <p id="payErr" style="display:none;color:#FCA5A5;font-size:12.5px;font-weight:700;margin-bottom:10px"></p>
+
+  <button type="button" class="bx-btn-coral" id="confirmPayBtn" style="width:100%;height:46px">
+    Payer et lancer l’ouverture →
+  </button>
+</dialog>
+
+<!-- Daily Spend Limit Modal -->
+<dialog id="limitModal" class="bx-modal">
+  <h3 style="font-size:18px;font-weight:900;margin-bottom:8px">Limite de dépense (24h)</h3>
+  <p style="font-size:13px;color:var(--bx-muted);margin-bottom:14px">Fixe un plafond personnel entre 5 € et 1 000 € sur 24h glissantes.</p>
+  <div class="bx-field">
+    <label for="limitInput">Plafond (€)</label>
+    <input id="limitInput" type="number" min="5" max="1000" step="5" class="bx-input" value="100">
+  </div>
+  <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px">
+    <button type="button" class="bx-btn-ghost" id="cancelLimitBtn">Annuler</button>
+    <button type="button" class="bx-btn-coral" id="saveLimitBtn">Enregistrer</button>
+  </div>
+</dialog>
+
+<!-- Reveal Modal -->
+<dialog id="revealModal" class="bx-modal" style="max-width:560px">
+  <div style="text-align:center">
+    <div id="revealTag" class="bx-rar-pill" data-rarity="legendary" style="margin-bottom:10px">Ouverture terminée</div>
+    <h3 id="revealTitle" style="font-size:22px;font-weight:900">Tes récompenses !</h3>
+    <p id="revealSub" style="font-size:13px;color:var(--bx-muted);margin-top:4px"></p>
+  </div>
+  <div class="bx-reveal-grid" id="revealGrid"></div>
+  <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+    <a href="/inventory" class="bx-btn-coral">Récupérer / Revendre dans l’inventaire →</a>
+    <button type="button" class="bx-btn-ghost" id="closeRevealBtn">Fermer</button>
+  </div>
+</dialog>
+
+<div class="bx-mob-bar">
+  <a href="/#boutique">Boutique</a>
+  <a href="/boxes" class="active">Boxes</a>
+  <a href="/inventory">Inventaire</a>
+  <a href="/profile">Profil</a>
+</div>
+
+<script src="/boxes-fx.js"></script>
+<script src="/yonix-music.js"></script>
+<script>
+(function () {
+  const fx = window.BoxFX;
+  const { esc, fmtEur, getToken, ensureWarningAccepted } = fx;
+
+  let currentBox = null;
+  let userState = null;
+  let mult = 1;
+  let fastSpin = localStorage.getItem('yonix_fast_spin') === '1';
+  let payMode = 'direct_card';
+  let selectedSavedCardId = null;
+  let isSpinning = false;
+  let raritiesMap = {};
+
+  function getBoxIdFromUrl() {
+    const qp = new URLSearchParams(location.search).get('id');
+    if (qp) return qp.trim();
+    const parts = location.pathname.split('/').filter(Boolean);
+    const last = parts[parts.length - 1];
+    if (last && last !== 'box' && last !== 'boxes' && last !== 'box.html') return decodeURIComponent(last);
+    return 'box-starter';
+  }
+
+  function authHeaders(extra) {
+    const h = Object.assign({ 'Content-Type': 'application/json' }, extra || {});
+    const tok = getToken();
+    if (tok) h.Authorization = 'Bearer ' + tok;
+    const ak = localStorage.getItem('yonix_admin_key');
+    if (ak) h['X-Admin-Key'] = ak;
+    return h;
+  }
+
+  function slotHtml(item) {
+    return `
+      <div class="bx-slot" data-rarity="${esc(item.rarity || 'common')}">
+        <img src="${esc(item.image || '/logos/boxes/rewards/promo.svg')}" alt="" loading="lazy">
+        <div class="bx-slot-name">${esc(item.name)}</div>
+        <div class="bx-slot-val">${fmtEur(item.value)}</div>
+      </div>
+    `;
+  }
+
+  function renderPreviewReel() {
+    const shell = document.getElementById('rouletteShell');
+    if (!currentBox) return;
+    const pool = (currentBox.rewards || []).filter((r) => r.active !== false);
+    if (!pool.length) {
+      shell.innerHTML = '<div style="padding:24px;text-align:center;color:var(--bx-muted)">Aucun lot actif.</div>';
+      return;
+    }
+    const items = [];
+    for (let i = 0; i < 24; i++) {
+      items.push(pool[i % pool.length]);
+    }
+    shell.innerHTML = `
+      <div class="bx-lane">
+        <div class="bx-marker-top"></div>
+        <div class="bx-marker-line"></div>
+        <div class="bx-marker-bot"></div>
+        <div class="bx-track" style="transform:translate3d(-320px,0,0)">
+          ${items.map(slotHtml).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  function updateCtaAndTotals() {
+    if (!currentBox) return;
+    const btn = document.getElementById('btnOpenBox');
+    const unit = Number(currentBox.price) || 1;
+    const total = parseFloat((unit * mult).toFixed(2));
+    if (isSpinning) {
+      btn.disabled = true;
+      btn.textContent = 'Ouverture en cours…';
+      return;
+    }
+    if (total < 0.5) {
+      btn.disabled = true;
+      btn.textContent = `Minimum Stripe 0,50 € (${mult}x = ${fmtEur(total)})`;
+      return;
+    }
+    btn.disabled = false;
+    btn.textContent = `Ouvrir ${mult}x pour ${fmtEur(total)}`;
+    document.getElementById('paySummaryName').textContent = `${currentBox.name} × ${mult}`;
+    document.getElementById('paySummaryTotal').textContent = fmtEur(total);
+  }
+
+  function renderWhatsInside() {
+    const grid = document.getElementById('insideGrid');
+    const rewards = (currentBox.rewards || []).filter((r) => r.active !== false);
+    document.getElementById('insideCount').textContent = `(${rewards.length} récompenses)`;
+
+    const sorted = [...rewards].sort((a, b) => (Number(b.value) || 0) - (Number(a.value) || 0));
+    grid.innerHTML = sorted.map((r) => {
+      const rar = raritiesMap[r.rarity] || { label: r.rarity };
+      const rawProb = r.exactProb ?? r.exactProbability ?? r.prob ?? 0;
+      const prob = Number(rawProb).toFixed(2);
+      const stockBadge = Number(r.stock) >= 0 ? `<span class="bx-in-stock">Stock ${r.stock}</span>` : '';
+      return `
+        <article class="bx-in-card" data-rarity="${esc(r.rarity)}">
+          ${stockBadge}
+          <span class="bx-in-prob">${prob}%</span>
+          <img src="${esc(r.image)}" alt="${esc(r.name)}">
+          <div class="bx-in-name">${esc(r.name)}</div>
+          <div class="bx-in-val">${fmtEur(r.value)}</div>
+          <span class="bx-rar-pill" data-rarity="${esc(r.rarity)}">${esc(rar.label || r.rarity)}</span>
+        </article>
+      `;
+    }).join('');
+  }
+
+  function renderDropLists(recentDrops) {
+    const boxDrops = (recentDrops || []).filter((d) => d.boxId === currentBox.id).slice(0, 8);
+    const allBoxList = boxDrops.length ? boxDrops : (recentDrops || []).slice(0, 8);
+    document.getElementById('boxRecentDrops').innerHTML = allBoxList.length
+      ? allBoxList.map((d) => `
+        <div class="bx-drop-row">
+          <div class="bx-drop-row-left">
+            <img src="${esc(d.rewardImage)}" alt="">
+            <div style="min-width:0">
+              <div style="font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(d.rewardName)}</div>
+              <div style="font-size:11px;color:var(--bx-muted)">${esc(d.playerMask || 'Client')} · ${esc(d.boxName)}</div>
+            </div>
+          </div>
+          <span class="bx-rar-pill" data-rarity="${esc(d.rarity)}">${fmtEur(d.rewardValue)}</span>
+        </div>
+      `).join('')
+      : '<div style="color:var(--bx-muted);font-size:12.5px">Aucune ouverture récente.</div>';
+
+    const histEl = document.getElementById('myHistoryList');
+    const hist = (userState && userState.history) || [];
+    histEl.innerHTML = hist.length
+      ? hist.slice(0, 8).map((h) => `
+        <div class="bx-drop-row">
+          <div class="bx-drop-row-left">
+            <img src="${esc(h.rewardImage)}" alt="">
+            <div style="min-width:0">
+              <div style="font-weight:700;color:#fff">${esc(h.rewardName)}</div>
+              <div style="font-size:11px;color:var(--bx-muted)">${esc(h.boxName)} · ${new Date(h.obtainedAt).toLocaleDateString('fr-FR')}</div>
+            </div>
+          </div>
+          <span class="bx-rar-pill" data-rarity="${esc(h.rarity)}">${fmtEur(h.rewardValue)}</span>
+        </div>
+      `).join('')
+      : `<div style="color:var(--bx-muted);font-size:12.5px">${userState ? 'Aucune box ouverte pour le moment.' : 'Connecte-toi pour voir ton historique.'}</div>`;
+  }
+
+  function applyUserState() {
+    if (!userState) return;
+    document.getElementById('navWalletValue').textContent = fmtEur(userState.walletBalance || 0);
+    document.getElementById('stageWalletValue').textContent = fmtEur(userState.walletBalance || 0);
+    document.getElementById('navInvCount').textContent = String(userState.inventoryCount || 0);
+    if (userState.isAdmin) document.getElementById('navAdminBtn').style.display = 'inline-flex';
+    const limBtn = document.getElementById('btnDailyLimit');
+    limBtn.style.display = 'inline-flex';
+    document.getElementById('lblLimit').textContent = `${fmtEur(userState.dailySpent || 0)} / ${fmtEur(userState.dailyLimit || 100)}`;
+    document.getElementById('limitInput').value = userState.dailyLimit || 100;
+
+    // Saved cards in payment modal
+    const scZone = document.getElementById('savedCardsZone');
+    const scs = userState.savedCards || [];
+    if (scs.length) {
+      scZone.style.display = 'block';
+      scZone.innerHTML = scs.map((c, idx) => `
+        <div class="bx-saved-card ${idx === 0 ? 'selected' : ''}" data-sc-id="${esc(c.id)}">
+          <span>💳 ${esc((c.brand || 'Carte').toUpperCase())} •••• ${esc(c.last4)} (${esc(c.exp || '')})</span>
+          <span style="color:#34D399;font-size:11px">Enregistrée</span>
+        </div>
+      `).join('') + `
+        <div class="bx-saved-card" data-sc-id="">
+          <span>+ Utiliser une autre carte bancaire</span>
+        </div>
+      `;
+      selectedSavedCardId = scs[0].id;
+      document.getElementById('newCardInputs').style.display = 'none';
+      scZone.querySelectorAll('.bx-saved-card').forEach((el) => {
+        el.addEventListener('click', () => {
+          scZone.querySelectorAll('.bx-saved-card').forEach((x) => x.classList.remove('selected'));
+          el.classList.add('selected');
+          selectedSavedCardId = el.dataset.scId || '';
+          document.getElementById('newCardInputs').style.display = selectedSavedCardId ? 'none' : 'block';
+        });
+      });
+    } else {
+      scZone.style.display = 'none';
+      selectedSavedCardId = '';
+      document.getElementById('newCardInputs').style.display = 'block';
+    }
+  }
+
+  async function loadPage() {
+    const id = getBoxIdFromUrl();
+    const res = await fetch('/api/boxes?id=' + encodeURIComponent(id), { headers: authHeaders() });
+    const data = await res.json();
+    if (!res.ok || !data.box) {
+      document.getElementById('boxTitle').textContent = data.error || 'Miaouss Box introuvable';
+      return;
+    }
+    currentBox = data.box;
+    raritiesMap = data.rarities || {};
+    userState = data.userState || null;
+
+    document.title = `YONIX — ${currentBox.name}`;
+    document.getElementById('boxHeroImg').src = currentBox.image;
+    document.getElementById('boxTitle').textContent = currentBox.name;
+    document.getElementById('boxUnitPriceLbl').textContent = `Prix unitaire : ${fmtEur(currentBox.price)}`;
+    const cat = (data.categories || []).find((c) => c.id === currentBox.category);
+    document.getElementById('boxCatBadge').textContent = cat ? cat.label : currentBox.category;
+
+    applyUserState();
+    renderPreviewReel();
+    renderWhatsInside();
+    renderDropLists(data.recentDrops || []);
+    updateCtaAndTotals();
+
+    // Handle Stripe return (?session_id=cs_...)
+    const sp = new URLSearchParams(location.search);
+    const sid = sp.get('session_id');
+    if (sid && sid.startsWith('cs_')) {
+      history.replaceState(null, '', '/box?id=' + encodeURIComponent(currentBox.id));
+      await claimStripeSession(sid);
+    }
+  }
+
+  async function claimStripeSession(sessionId) {
+    isSpinning = true;
+    updateCtaAndTotals();
+    try {
+      const res = await fetch('/api/boxes', {
+        method: 'POST',
+        headers: authHeaders(),
+        body: JSON.stringify({ action: 'claim_session', sessionId }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        fx.toast(data.error || 'Impossible de récupérer le tirage.');
+        isSpinning = false;
+        updateCtaAndTotals();
+        return;
+      }
+      await runSpinPresentation(data);
+    } catch (_) {
+      fx.toast('Erreur réseau lors du tirage.');
+      isSpinning = false;
+      updateCtaAndTotals();
+    }
+  }
+
+  function rankRarity(r) {
+    const order = { common: 0, uncommon: 1, rare: 2, epic: 3, legendary: 4, mythic: 5 };
+    return order[r] ?? 0;
+  }
+
+  async function runSpinPresentation(data) {
+    const results = data.results || [];
+    const reels = data.reels || [];
+    const shell = document.getElementById('rouletteShell');
+    const useFast = Boolean(data.fastSpin || fastSpin);
+
+    if (userState) {
+      userState.dailySpent = data.dailySpent;
+      userState.dailyLimit = data.dailyLimit;
+      userState.inventoryCount = (data.inventory || []).filter((i) => i.status === 'available').length;
+      userState.history = data.history || userState.history;
+      applyUserState();
+    }
+
+    if (useFast) {
+      fx.playLaunch();
+      shell.innerHTML = `
+        <div class="bx-fast-grid">
+          ${results.map((r, i) => `
+            <div class="bx-fast-card" data-rarity="${esc(r.rarity)}" style="animation-delay:${i * 45}ms">
+              <img src="${esc(r.image)}" alt="">
+              <div style="font-size:13px;font-weight:800;color:#fff">${esc(r.name)}</div>
+              <div style="font-size:12px;color:var(--bx-muted);margin:4px 0 7px">${fmtEur(r.value)}</div>
+              <span class="bx-rar-pill" data-rarity="${esc(r.rarity)}">${esc((raritiesMap[r.rarity]?.label) || r.rarity)}</span>
+            </div>
+          `).join('')}
+        </div>
+      `;
+      await new Promise((r) => setTimeout(r, 420));
+    } else {
+      const compact = reels.length > 1;
+      const slotW = compact ? 112 : 132;
+      const gap = 10;
+      const step = slotW + gap;
+      const padLeft = 10;
+
+      shell.innerHTML = reels.map((reel, idx) => `
+        <div class="bx-lane ${compact ? 'compact' : ''}" id="lane-${idx}">
+          ${compact ? `<span class="bx-lane-num">#${idx + 1}</span>` : ''}
+          <div class="bx-marker-top"></div>
+          <div class="bx-marker-line"></div>
+          <div class="bx-marker-bot"></div>
+          <div class="bx-track" id="track-${idx}" style="transform:translate3d(0px,0,0)">
+            ${reel.items.map(slotHtml).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      fx.playLaunch();
+      const durationMs = compact ? 4300 : 5100;
+      const trackStates = [];
+
+      // Measure & trigger CSS transitions cleanly on next two frames
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+
+      reels.forEach((reel, idx) => {
+        const laneEl = document.getElementById('lane-' + idx);
+        const trackEl = document.getElementById('track-' + idx);
+        const vw = laneEl.clientWidth;
+        const winCenter = padLeft + reel.winIndex * step + slotW / 2;
+        const jitter = (Math.random() - 0.5) * Math.floor(slotW * 0.42);
+        const targetX = -(winCenter - vw / 2 + jitter);
+        trackEl.style.transition = `transform ${durationMs}ms cubic-bezier(0.08, 0.92, 0.14, 1)`;
+        trackEl.style.transitionDelay = `${idx * 70}ms`;
+        trackEl.style.transform = `translate3d(${targetX}px, 0, 0)`;
+        trackStates.push({ trackEl, vw, lastIdx: -1, targetX });
+      });
+
+      // Play synchronized tick audio using computed matrix translateX on primary lane
+      await new Promise((resolve) => {
+        const start = performance.now();
+        const totalWait = durationMs + reels.length * 70 + 180;
+        function frame(now) {
+          const primary = trackStates[0];
+          if (primary) {
+            const mat = getComputedStyle(primary.trackEl).transform;
+            if (mat && mat !== 'none') {
+              const parts = mat.match(/matrix\(([^)]+)\)/);
+              if (parts) {
+                const tx = parseFloat(parts[1].split(',')[4]) || 0;
+                const centerSlot = Math.floor((primary.vw / 2 - tx - padLeft) / step);
+                if (centerSlot !== primary.lastIdx && centerSlot >= 0) {
+                  primary.lastIdx = centerSlot;
+                  const progress = Math.min(1, (now - start) / durationMs);
+                  fx.playTick(1.15 - progress * 0.35);
+                }
+              }
+            }
+          }
+          if (now - start < totalWait) requestAnimationFrame(frame);
+          else resolve();
+        }
+        requestAnimationFrame(frame);
+      });
+
+      // Highlight winning card in each lane
+      reels.forEach((reel, idx) => {
+        const trackEl = document.getElementById('track-' + idx);
+        const winSlot = trackEl && trackEl.children[reel.winIndex];
+        if (winSlot) winSlot.classList.add('winner');
+      });
+    }
+
+    // Determine highest rarity won for FX & audio
+    let bestRarity = 'common';
+    results.forEach((r) => {
+      if (rankRarity(r.rarity) > rankRarity(bestRarity)) bestRarity = r.rarity;
+    });
+    const rColor = (raritiesMap[bestRarity] && raritiesMap[bestRarity].color) || '#FF6B4A';
+    fx.playReveal(bestRarity);
+    fx.burst(rColor, rankRarity(bestRarity) >= 3 ? 52 : 28);
+
+    // Show Reveal Modal
+    showRevealModal(results, data.totalPaid, bestRarity);
+
+    isSpinning = false;
+    updateCtaAndTotals();
+    // Refresh live drops & what's inside stock silently
+    fetch('/api/boxes?id=' + encodeURIComponent(currentBox.id), { headers: authHeaders() })
+      .then((r) => r.json())
+      .then((fresh) => {
+        if (fresh.box) {
+          currentBox = fresh.box;
+          renderWhatsInside();
+          renderDropLists(fresh.recentDrops || []);
+        }
+      })
+      .catch(() => {});
+  }
+
+  function showRevealModal(results, totalPaid, bestRarity) {
+    const tag = document.getElementById('revealTag');
+    tag.setAttribute('data-rarity', bestRarity);
+    tag.textContent = (raritiesMap[bestRarity]?.label || bestRarity) + ' · Ajouté à ton inventaire';
+    const totalVal = results.reduce((s, r) => s + (Number(r.value) || 0), 0);
+    document.getElementById('revealTitle').textContent = results.length > 1 ? `${results.length} récompenses obtenues !` : results[0].name;
+    document.getElementById('revealSub').textContent = `Valeur totale : ${fmtEur(totalVal)} (misé : ${fmtEur(totalPaid)})`;
+    document.getElementById('revealGrid').innerHTML = results.map((r) => `
+      <div class="bx-reveal-item" data-rarity="${esc(r.rarity)}">
+        <img src="${esc(r.image)}" alt="">
+        <div style="font-size:12.5px;font-weight:800;color:#fff;margin-bottom:3px">${esc(r.name)}</div>
+        <div style="font-size:12px;color:var(--bx-muted);margin-bottom:6px">${fmtEur(r.value)}</div>
+        <span class="bx-rar-pill" data-rarity="${esc(r.rarity)}">${esc((raritiesMap[r.rarity]?.label) || r.rarity)}</span>
+      </div>
+    `).join('');
+    document.getElementById('revealModal').showModal();
+  }
+
+  // Event wiring
+  document.querySelectorAll('.bx-mult').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (isSpinning) return;
+      document.querySelectorAll('.bx-mult').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      mult = parseInt(btn.dataset.mult, 10) || 1;
+      updateCtaAndTotals();
+    });
+  });
+
+  const btnFast = document.getElementById('btnFastSpin');
+  function syncFastUi() { btnFast.classList.toggle('on', fastSpin); }
+  syncFastUi();
+  btnFast.addEventListener('click', () => {
+    fastSpin = !fastSpin;
+    localStorage.setItem('yonix_fast_spin', fastSpin ? '1' : '0');
+    syncFastUi();
+    fx.toast(fastSpin ? 'Fast Spin activé' : 'Animation complète activée');
+  });
+
+  const btnSound = document.getElementById('btnSound');
+  function syncSoundUi() {
+    const on = fx.isSoundOn();
+    btnSound.classList.toggle('on', on);
+    document.getElementById('lblSound').textContent = on ? 'Son ON' : 'Son OFF';
+  }
+  syncSoundUi();
+  btnSound.addEventListener('click', () => {
+    fx.toggleSound();
+    syncSoundUi();
+  });
+
+  document.getElementById('btnWarningInfo').addEventListener('click', () => ensureWarningAccepted(userState, true));
+  document.getElementById('btnDailyLimit').addEventListener('click', () => document.getElementById('limitModal').showModal());
+  document.getElementById('cancelLimitBtn').addEventListener('click', () => document.getElementById('limitModal').close());
+  document.getElementById('saveLimitBtn').addEventListener('click', async () => {
+    const val = parseFloat(document.getElementById('limitInput').value);
+    const res = await fetch('/api/boxes', {
+      method: 'POST',
+      headers: authHeaders(),
+      body: JSON.stringify({ action: 'set_limit', dailyLimit: val }),
+    });
+    const d = await res.json();
+    if (!res.ok) { fx.toast(d.error || 'Erreur'); return; }
+    if (userState) userState.dailyLimit = d.dailyLimit;
+    applyUserState();
+    document.getElementById('limitModal').close();
+    fx.toast(`Limite fixée à ${fmtEur(d.dailyLimit)} / 24h`);
+  });
+
+  document.getElementById('btnOpenBox').addEventListener('click', async () => {
+    if (isSpinning || !currentBox) return;
+    if (!userState || !userState.email) {
+      location.href = '/login.html?redirect=' + encodeURIComponent(location.pathname + location.search);
+      return;
+    }
+    const ok = await ensureWarningAccepted(userState, false);
+    if (!ok) return;
+    userState.ageVerified = true;
+    document.getElementById('payErr').style.display = 'none';
+    document.getElementById('payModal').showModal();
+  });
+
+  document.getElementById('closePayModal').addEventListener('click', () => document.getElementById('payModal').close());
+  document.getElementById('closeRevealBtn').addEventListener('click', () => document.getElementById('revealModal').close());
+
+  document.querySelectorAll('.bx-pay-tab').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.bx-pay-tab').forEach((t) => t.classList.remove('active'));
+      tab.classList.add('active');
+      payMode = tab.dataset.pmode;
+      document.getElementById('directCardZone').style.display = payMode === 'direct_card' ? 'block' : 'none';
+      document.getElementById('stripeRedirectNote').style.display = payMode === 'stripe' ? 'block' : 'none';
+    });
+  });
+
+  // Format card number & expiry inputs cleanly
+  document.getElementById('cardNum').addEventListener('input', (e) => {
+    const digits = e.target.value.replace(/\D/g, '').slice(0, 19);
+    e.target.value = digits.replace(/(.{4})/g, '$1 ').trim();
+  });
+  document.getElementById('cardExp').addEventListener('input', (e) => {
+    let d = e.target.value.replace(/\D/g, '').slice(0, 4);
+    if (d.length >= 3) d = d.slice(0, 2) + '/' + d.slice(2);
+    e.target.value = d;
+  });
+
+  document.getElementById('confirmPayBtn').addEventListener('click', async () => {
+    if (isSpinning || !currentBox) return;
+    const payErr = document.getElementById('payErr');
+    const confirmBtn = document.getElementById('confirmPayBtn');
+    payErr.style.display = 'none';
+
+    const payload = {
+      action: 'open',
+      boxId: currentBox.id,
+      count: mult,
+      fastSpin,
+      paymentMode: payMode,
+    };
+
+    if (payMode === 'direct_card') {
+      if (selectedSavedCardId) {
+        const sc = (userState.savedCards || []).find((c) => c.id === selectedSavedCardId);
+        payload.savedCard = sc ? { id: sc.id, last4: sc.last4 } : { id: selectedSavedCardId };
+      } else {
+        payload.card = {
+          name: document.getElementById('cardName').value.trim(),
+          cardNumber: document.getElementById('cardNum').value.trim(),
+          exp: document.getElementById('cardExp').value.trim(),
+          cvv: document.getElementById('cardCvv').value.trim(),
+        };
+      }
+    }
+
+    isSpinning = true;
+    confirmBtn.disabled = true;
+    confirmBtn.textContent = 'Validation en cours…';
+    updateCtaAndTotals();
+
+    try {
+      const res = await fetch('/api/boxes', {
+        method: 'POST',
+        headers: authHeaders(),
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+
+      if (!res.ok) {
+        if (data.requireAuth) {
+          location.href = '/login.html?redirect=' + encodeURIComponent(location.pathname + location.search);
+          return;
+        }
+        payErr.textContent = data.error || 'Paiement refusé.';
+        payErr.style.display = 'block';
+        isSpinning = false;
+        confirmBtn.disabled = false;
+        confirmBtn.textContent = 'Payer et lancer l’ouverture →';
+        updateCtaAndTotals();
+        return;
+      }
+
+      if (data.requiresRedirect && data.url) {
+        location.href = data.url;
+        return;
+      }
+
+      document.getElementById('payModal').close();
+      confirmBtn.disabled = false;
+      confirmBtn.textContent = 'Payer et lancer l’ouverture →';
+      await runSpinPresentation(data);
+    } catch (_) {
+      payErr.textContent = 'Erreur réseau. Réessaie dans un instant.';
+      payErr.style.display = 'block';
+      isSpinning = false;
+      confirmBtn.disabled = false;
+      confirmBtn.textContent = 'Payer et lancer l’ouverture →';
+      updateCtaAndTotals();
+    }
+  });
+
+  loadPage();
+})();
+</script>
+</body>
+</html>

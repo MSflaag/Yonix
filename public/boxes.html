@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>YONIX — Miaouss Boxes</title>
+<meta name="theme-color" content="#04100b">
+<link rel="icon" href="/favicon.ico?v=8" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="/logos/Yonix-192.png?v=8">
+<link rel="icon" type="image/png" href="/logos/Yonix-48.png?v=8">
+<link rel="stylesheet" href="/boxes-theme.css">
+<style>
+.bx-head-bar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.bx-head-title h1 {
+  font-size: clamp(26px, 3.6vw, 36px);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.bx-head-title p {
+  font-size: 13.5px;
+  color: var(--bx-muted);
+  margin-top: 4px;
+}
+
+/* Live drops ticker */
+.bx-live-strip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: rgba(7, 25, 18, 0.85);
+  border: 1px solid var(--bx-border);
+  margin-bottom: 22px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.bx-live-strip::-webkit-scrollbar { display: none; }
+.bx-live-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(16, 185, 129, 0.34);
+  color: #34D399;
+  font-size: 11px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+.bx-live-tag i { width: 7px; height: 7px; border-radius: 50%; background: #34D399; box-shadow: 0 0 8px #34D399; }
+.bx-drop-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 11px;
+  border-radius: 12px;
+  background: var(--rbg, rgba(255,255,255,0.04));
+  border: 1px solid var(--rc, var(--bx-border));
+  font-size: 12px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.bx-drop-chip img { width: 20px; height: 20px; object-fit: contain; border-radius: 5px; }
+
+/* Featured Hero Box Card (Reference Screenshot 1) */
+.bx-featured {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 28px;
+  padding: 26px 30px;
+  border-radius: 22px;
+  background: radial-gradient(circle at 88% 50%, rgba(16, 185, 129, 0.18), transparent 55%),
+              linear-gradient(135deg, #061820, #071912 60%, #091d14);
+  border: 1px solid rgba(52, 211, 153, 0.25);
+  box-shadow: 0 22px 55px rgba(0,0,0,0.5);
+  margin-bottom: 24px;
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+.bx-featured:hover { border-color: rgba(255, 107, 74, 0.55); transform: translateY(-2px); }
+.bx-featured-art {
+  width: 148px;
+  height: 148px;
+  object-fit: contain;
+  filter: drop-shadow(0 16px 26px rgba(0,0,0,0.65));
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.bx-featured:hover .bx-featured-art { transform: scale(1.06) translateY(-4px); }
+.bx-feat-tag {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #FBBF24;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.bx-featured h2 { font-size: clamp(22px, 3vw, 30px); font-weight: 900; margin-bottom: 6px; }
+.bx-featured p { font-size: 14px; color: var(--bx-muted); margin-bottom: 14px; }
+.bx-mini-icons {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.bx-mini-ico {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.10);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+}
+.bx-mini-ico img { width: 100%; height: 100%; object-fit: contain; }
+
+/* Category filter pills */
+.bx-cats {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+.bx-cat-btn {
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--bx-border);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--bx-muted);
+  transition: all 0.2s ease;
+}
+.bx-cat-btn:hover { color: var(--bx-ink); border-color: var(--bx-border-glow); }
+.bx-cat-btn.active {
+  background: rgba(255, 107, 74, 0.16);
+  border-color: var(--bx-coral);
+  color: #FFFFFF;
+}
+
+/* 3-Column Boxes Grid (Reference Screenshot 2) */
+.bx-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 42px;
+}
+@media (max-width: 980px) { .bx-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 620px) {
+  .bx-grid { grid-template-columns: 1fr; }
+  .bx-featured { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+  .bx-mini-icons { justify-content: center; }
+}
+
+.bx-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 20px 18px;
+  border-radius: 20px;
+  background: var(--bx-card);
+  border: 1px solid var(--bx-border);
+  overflow: hidden;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+}
+.bx-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 35%, rgba(16, 185, 129, 0.16), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.28s ease;
+  pointer-events: none;
+}
+.bx-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(255, 107, 74, 0.52);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55), 0 0 28px rgba(255, 107, 74, 0.14);
+}
+.bx-card:hover::before { opacity: 1; }
+
+.bx-card-cat {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  color: var(--bx-muted);
+}
+.bx-card-vis {
+  height: 158px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+.bx-card-vis img {
+  width: 142px;
+  height: 142px;
+  object-fit: contain;
+  filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.65));
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.bx-card:hover .bx-card-vis img { transform: scale(1.08) translateY(-4px); }
+
+.bx-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.bx-card-name {
+  font-size: 16px;
+  font-weight: 800;
+  color: #FFFFFF;
+}
+.bx-price-pill {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--bx-coral-2), #F25030);
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 800;
+  flex-shrink: 0;
+  box-shadow: 0 4px 14px rgba(255, 107, 74, 0.32);
+}
+
+.bx-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: auto;
+}
+.bx-card-items-cnt {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--bx-muted);
+  white-space: nowrap;
+}
+
+/* Bottom Stats Panels (Top Wins & Recent Drops) */
+.bx-boards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+@media (max-width: 800px) { .bx-boards { grid-template-columns: 1fr; } }
+.bx-panel {
+  padding: 20px;
+  border-radius: 20px;
+  background: var(--bx-card);
+  border: 1px solid var(--bx-border);
+}
+.bx-panel h3 { font-size: 16px; font-weight: 800; margin-bottom: 14px; }
+.bx-drop-list { display: flex; flex-direction: column; gap: 8px; }
+.bx-drop-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06);
+  font-size: 13px;
+}
+.bx-drop-row-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.bx-drop-row-left img { width: 28px; height: 28px; object-fit: contain; border-radius: 6px; flex-shrink: 0; }
+</style>
+</head>
+<body>
+
+<header class="bx-nav">
+  <div class="bx-nav-in">
+    <a class="bx-brand" href="/">
+      <span class="bx-brand-mark"><img src="/logos/Yonix.png?v=8" alt="YONIX"></span>
+      <span>YONIX</span>
+    </a>
+    <nav class="bx-links">
+      <a href="/#boutique">Boutique</a>
+      <a href="/boxes" class="active">Miaouss Boxes</a>
+      <a href="/inventory">Inventaire</a>
+      <a href="/profile">Mon Profil</a>
+    </nav>
+    <div class="bx-nav-right">
+      <a href="/inventory" class="bx-pill">
+        <span>Inventaire</span>
+        <b id="navInvCount" style="color:#34D399">0</b>
+      </a>
+      <a href="/profile" class="bx-pill bx-pill-wallet" id="navWalletPill" title="Solde utilisable uniquement sur la boutique (non misable)">
+        <img src="/logos/miaouss/miaouss-coins.png" alt="" style="width:17px;height:17px;object-fit:contain">
+        <span><span class="bx-wlbl">Solde boutique : </span><b id="navWalletValue">0,00 €</b></span>
+      </a>
+      <a href="/profile#admin" class="bx-pill bx-pill-admin" id="navAdminBtn" style="display:none">Admin</a>
+    </div>
+  </div>
+</header>
+
+<main class="bx-wrap">
+  <div class="bx-head-bar">
+    <div class="bx-head-title">
+      <h1>
+        <img src="/logos/miaouss/miaouss-2.png" alt="Miaouss" style="width:36px;height:36px;object-fit:contain">
+        <span>Miaouss Boxes</span>
+      </h1>
+      <p>Paiement réel par Carte / Stripe uniquement · Le solde boutique ne peut pas être misé.</p>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+      <button type="button" class="bx-btn-ghost" id="btnShowWarning">Prévention 18+</button>
+      <a href="/inventory" class="bx-btn-coral">Mon Inventaire →</a>
+    </div>
+  </div>
+
+  <!-- Live Recent Drops Strip -->
+  <div class="bx-live-strip" id="liveDropsBar">
+    <span class="bx-live-tag"><i></i> En direct</span>
+    <span style="font-size:12px;color:var(--bx-muted)">Aucune ouverture récente — tente la première box !</span>
+  </div>
+
+  <!-- Featured Limited Edition Box -->
+  <div id="featuredHost"></div>
+
+  <!-- Categories -->
+  <div class="bx-cats" id="catsBar"></div>
+
+  <!-- 3-Column Boxes Grid -->
+  <div class="bx-grid" id="boxesGrid">
+    <div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--bx-muted)">Chargement des Miaouss Boxes…</div>
+  </div>
+
+  <!-- Top Wins & Recent Drops -->
+  <div class="bx-boards">
+    <div class="bx-panel">
+      <h3>Meilleures récompenses obtenues</h3>
+      <div class="bx-drop-list" id="topDropsList"><div style="color:var(--bx-muted);font-size:13px">Aucun gros lot pour le moment.</div></div>
+    </div>
+    <div class="bx-panel">
+      <h3>Dernières ouvertures</h3>
+      <div class="bx-drop-list" id="recentDropsList"><div style="color:var(--bx-muted);font-size:13px">Aucune ouverture pour le moment.</div></div>
+    </div>
+  </div>
+</main>
+
+<div class="bx-mob-bar">
+  <a href="/#boutique">Boutique</a>
+  <a href="/boxes" class="active">Boxes</a>
+  <a href="/inventory">Inventaire</a>
+  <a href="/profile">Profil</a>
+</div>
+
+<script src="/boxes-fx.js"></script>
+<script src="/yonix-music.js"></script>
+<script>
+(function () {
+  const { esc, fmtEur, getToken, ensureWarningAccepted } = window.BoxFX;
+  let allBoxes = [];
+  let cats = [];
+  let curCat = 'all';
+  let userState = null;
+
+  function renderFeatured(box) {
+    const host = document.getElementById('featuredHost');
+    if (!box) { host.innerHTML = ''; return; }
+    const icons = (box.rewards || []).slice(0, 6).map((r) => `
+      <span class="bx-mini-ico" title="${esc(r.name)}"><img src="${esc(r.image)}" alt=""></span>
+    `).join('');
+    host.innerHTML = `
+      <a href="/box?id=${encodeURIComponent(box.id)}" class="bx-featured">
+        <img src="${esc(box.image)}" alt="${esc(box.name)}" class="bx-featured-art">
+        <div>
+          <div class="bx-feat-tag">${esc(box.featuredTag || 'ÉDITION LIMITÉE MIAOUSS')}</div>
+          <h2>${esc(box.name)}</h2>
+          <p>${esc(box.tagline || 'Coffre spécial limité avant retrait.')}</p>
+          <div class="bx-mini-icons">${icons}</div>
+          <span class="bx-btn-coral">Ouvrir pour ${fmtEur(box.price)} →</span>
+        </div>
+      </a>
+    `;
+  }
+
+  function renderCats() {
+    const bar = document.getElementById('catsBar');
+    bar.innerHTML = cats.map((c) => `
+      <button type="button" class="bx-cat-btn ${c.id === curCat ? 'active' : ''}" data-cat="${esc(c.id)}">${esc(c.label)}</button>
+    `).join('');
+    bar.querySelectorAll('.bx-cat-btn').forEach((b) => {
+      b.onclick = () => {
+        curCat = b.dataset.cat;
+        renderCats();
+        renderGrid();
+      };
+    });
+  }
+
+  function renderGrid() {
+    const grid = document.getElementById('boxesGrid');
+    const list = allBoxes.filter((b) => curCat === 'all' || b.category === curCat);
+    if (!list.length) {
+      grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:36px;color:var(--bx-muted)">Aucune box dans cette catégorie.</div>`;
+      return;
+    }
+    const catLabelMap = Object.fromEntries(cats.map((c) => [c.id, c.label.replace(' Boxes', '')]));
+    grid.innerHTML = list.map((b) => {
+      const icons = (b.rewards || []).slice(0, 4).map((r) => `
+        <span class="bx-mini-ico" title="${esc(r.name)}"><img src="${esc(r.image)}" alt=""></span>
+      `).join('');
+      const cnt = (b.rewards || []).length;
+      return `
+        <a href="/box?id=${encodeURIComponent(b.id)}" class="bx-card">
+          <span class="bx-card-cat">${esc(catLabelMap[b.category] || b.category)}</span>
+          <div class="bx-card-vis">
+            <img src="${esc(b.image)}" alt="${esc(b.name)}">
+          </div>
+          <div class="bx-card-top">
+            <div class="bx-card-name">${esc(b.name)}</div>
+            <span class="bx-price-pill">${fmtEur(b.price)}</span>
+          </div>
+          <div class="bx-card-foot">
+            <div class="bx-mini-icons" style="margin:0">${icons}</div>
+            <span class="bx-card-items-cnt">${cnt} récompenses</span>
+          </div>
+        </a>
+      `;
+    }).join('');
+  }
+
+  function renderDrops(recent, top) {
+    const strip = document.getElementById('liveDropsBar');
+    if (recent.length) {
+      strip.innerHTML = `<span class="bx-live-tag"><i></i> En direct</span>` + recent.slice(0, 12).map((d) => `
+        <span class="bx-drop-chip" data-rarity="${esc(d.rarity)}">
+          <img src="${esc(d.rewardImage)}" alt="">
+          <b>${esc(d.rewardName)}</b>
+          <span style="color:var(--rc);font-weight:800">${fmtEur(d.rewardValue)}</span>
+        </span>
+      `).join('');
+    }
+    const rowHtml = (d) => `
+      <div class="bx-drop-row" data-rarity="${esc(d.rarity)}">
+        <div class="bx-drop-row-left">
+          <img src="${esc(d.rewardImage)}" alt="">
+          <div style="min-width:0">
+            <div style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(d.rewardName)}</div>
+            <div style="font-size:11.5px;color:var(--bx-muted)">${esc(d.boxName)} · ${esc(d.userMask || 'Client')}</div>
+          </div>
+        </div>
+        <span class="bx-rar-pill">${fmtEur(d.rewardValue)}</span>
+      </div>
+    `;
+    if (top.length) document.getElementById('topDropsList').innerHTML = top.map(rowHtml).join('');
+    if (recent.length) document.getElementById('recentDropsList').innerHTML = recent.slice(0, 10).map(rowHtml).join('');
+  }
+
+  async function init() {
+    try {
+      const r = await fetch('/api/boxes', {
+        credentials: 'same-origin',
+        headers: getToken() ? { 'x-yonix-token': getToken() } : {},
+      });
+      const d = await r.json();
+      allBoxes = d.boxes || [];
+      cats = d.categories || [];
+      userState = d.userState || null;
+
+      if (userState) {
+        document.getElementById('navWalletValue').textContent = fmtEur(userState.walletBalance);
+        document.getElementById('navInvCount').textContent = String(userState.inventoryCount || 0);
+        if (userState.isAdmin) document.getElementById('navAdminBtn').style.display = 'inline-flex';
+      }
+
+      const feat = allBoxes.find((b) => b.featured) || allBoxes[0];
+      renderFeatured(feat);
+      renderCats();
+      renderGrid();
+      renderDrops(d.recentDrops || [], d.topDrops || []);
+
+      // Trigger first-visit Miaouss prevention warning automatically
+      await ensureWarningAccepted(userState, false);
+    } catch (e) {
+      document.getElementById('boxesGrid').innerHTML = `<div style="grid-column:1/-1;text-align:center;color:#FCA5A5">Erreur de chargement des boxes.</div>`;
+    }
+  }
+
+  document.getElementById('btnShowWarning').onclick = () => ensureWarningAccepted(userState, true);
+  init();
+})();
+</script>
+</body>
+</html>

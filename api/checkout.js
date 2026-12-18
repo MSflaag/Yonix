@@ -67,7 +67,7 @@ function parsePriceCents(raw) {
   return Math.round(euros * 100);
 }
 
-function detectBrand(rawNum) {
+export function detectBrand(rawNum) {
   if (rawNum.startsWith('4')) return 'VISA';
   if (/^5[1-5]/.test(rawNum) || /^2[2-7]/.test(rawNum)) return 'MASTERCARD';
   if (/^3[47]/.test(rawNum)) return 'AMEX';
@@ -92,7 +92,7 @@ function isValidLuhn(numStr) {
   return sum % 10 === 0;
 }
 
-function validateCardInput(card) {
+export function validateCardInput(card) {
   if (!card || typeof card !== 'object') {
     return { ok: false, error: 'Informations de carte bancaire manquantes.' };
   }
@@ -210,7 +210,6 @@ export default async function handler(req, res) {
     priceRaw: String(priceRaw).slice(0, 100),
     ...(basePriceRaw ? { basePriceRaw: String(basePriceRaw).slice(0, 100) } : {}),
     ...(cleanPromo ? { promoCode: cleanPromo, promoPct: String(validPromoPct), discountCents: String(reqDiscountCents || 0) } : {}),
-    ...(reqStripeFeeCents ? { stripeFeeCents: String(reqStripeFeeCents) } : {}),
     quantity: String(finalQty).slice(0, 10),
     deliveryStatus: downloadFile ? 'delivered' : 'pending',
     ...(downloadFile ? { downloadFile: String(downloadFile).slice(0, 500) } : {}),
@@ -492,8 +491,8 @@ export default async function handler(req, res) {
     }
 
     // Cas 2 : Créer une vraie session Stripe Checkout (Apple Pay / Carte Bancaire 3D Secure vérifié par Stripe)
-    const promoMult = cleanPromo === 'YONIX10' ? 0.90 : 1;
-    const feeCentsNum = Math.max(0, parseInt(reqStripeFeeCents, 10) || 0);
+    const promoMult = validPromoPct > 0 ? (100 - validPromoPct) / 100 : 1;
+    const labelSuffix = cleanPromo ? ` (Code ${cleanPromo} -${validPromoPct}%)` : '';
     let lineItems;
     if (Array.isArray(items) && items.length >= 1) {
       const validItems = items
@@ -502,7 +501,6 @@ export default async function handler(req, res) {
           if (!c || c < 50) return null;
           const itemQty = clampQty(it.quantity);
           const finalUnit = Math.max(50, Math.round(c * promoMult));
-          const labelSuffix = cleanPromo ? ` (Code ${cleanPromo} -10%)` : '';
           return {
             price_data: {
               currency: 'eur',
@@ -522,8 +520,7 @@ export default async function handler(req, res) {
     if (!lineItems) {
       const baseUnit = unitPriceRaw
         ? Math.round((parsePriceCents(unitPriceRaw) || Math.round(amountCents / finalQty)) * promoMult)
-        : Math.max(50, amountCents - feeCentsNum);
-      const labelSuffix = cleanPromo ? ` (Code ${cleanPromo} -10%)` : '';
+        : Math.max(50, amountCents);
       lineItems = [
         {
           price_data: {
@@ -536,18 +533,6 @@ export default async function handler(req, res) {
           quantity: unitPriceRaw ? finalQty : 1,
         },
       ];
-    }
-    if (feeCentsNum > 0) {
-      lineItems.push({
-        price_data: {
-          currency: 'eur',
-          product_data: {
-            name: String(reqFeeLabel || '').trim() || 'TVA & Frais de transaction Stripe (2,9% + 0,25€)',
-          },
-          unit_amount: feeCentsNum,
-        },
-        quantity: 1,
-      });
     }
 
     try {

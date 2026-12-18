@@ -249,7 +249,7 @@ function getEmailFromCookie(cookieHeader) {
   }
 }
 
-function isAuthorizedAdmin(email, providedKey) {
+export function isAuthorizedAdmin(email, providedKey) {
   if (ADMIN_EMAIL && email && email.toLowerCase() === ADMIN_EMAIL) return true;
   if (providedKey && String(providedKey).trim() === ADMIN_SECRET) return true;
   if (providedKey && String(providedKey).trim() === AUTH_SECRET) return true;

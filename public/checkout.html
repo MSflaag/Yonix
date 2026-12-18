@@ -335,6 +335,8 @@ html[data-theme="dark"] .icon-sun { display: block; } html[data-theme="dark"] .i
     </a>
     <nav class="nav-links">
       <a href="/#boutique">Boutique</a>
+      <a href="/boxes" style="color:#FF6B4A">Miaouss Boxes</a>
+      <a href="/inventory">Inventaire</a>
       <a href="/#avis">Avis</a>
       <a href="/#faq">FAQ</a>
     </nav>
@@ -431,7 +433,6 @@ html[data-theme="dark"] .icon-sun { display: block; } html[data-theme="dark"] .i
       <div class="totals-box">
         <div class="total-line"><span>Sous-total</span><span id="ckSubVal">0,00 €</span></div>
         <div class="total-line disc" id="ckDiscRow" style="display:none"><span id="ckDiscLbl">Réduction</span><span id="ckDiscVal">-0,00 €</span></div>
-        <div class="total-line"><span id="ckFeeLbl">TVA &amp; Frais Stripe</span><span id="ckFeeVal">0,00 €</span></div>
         <div class="total-line grand"><span>Total</span><span id="ckTotalVal">0,00 €</span></div>
       </div>
 
@@ -509,26 +510,15 @@ html[data-theme="dark"] .icon-sun { display: block; } html[data-theme="dark"] .i
   updateNavCartBadge();
 
   function computeTotals() {
-    let gtaQty = 0;
-    let otherSub = 0;
     let subCents = 0;
     items.forEach(it => {
       const q = Math.min(10, Math.max(1, parseInt(it.quantity, 10) || 1));
       const unitC = parseCents(it.price || it.unitPriceRaw);
       subCents += unitC * q;
-      if (it.productId === 'gta-6') gtaQty += q;
-      else otherSub += unitC * q;
     });
     const discCents = appliedPromo ? Math.round(subCents * (appliedPromo.pct / 100)) : 0;
-    const gtaTax = gtaQty * 1000;
-    let otherFee = 0;
-    if (!useWallet && otherSub > 0) {
-      const otherDisc = appliedPromo ? Math.round(otherSub * (appliedPromo.pct / 100)) : 0;
-      otherFee = Math.round(Math.max(50, otherSub - otherDisc) * 0.029) + 25;
-    }
-    const feeCents = gtaTax + otherFee;
-    const totalCents = Math.max(50, subCents - discCents) + feeCents;
-    return { subCents, discCents, feeCents, totalCents };
+    const totalCents = Math.max(50, subCents - discCents);
+    return { subCents, discCents, feeCents: 0, totalCents };
   }
 
   function render() {
@@ -579,8 +569,6 @@ html[data-theme="dark"] .icon-sun { display: block; } html[data-theme="dark"] .i
     } else {
       dRow.style.display = 'none';
     }
-    document.getElementById('ckFeeLbl').textContent = useWallet ? 'TVA' : 'TVA & Frais Stripe';
-    document.getElementById('ckFeeVal').textContent = fmtCents(t.feeCents);
     document.getElementById('ckTotalVal').textContent = fmtCents(t.totalCents);
 
     const payBtn = document.getElementById('ckPayBtn');
@@ -733,7 +721,7 @@ html[data-theme="dark"] .icon-sun { display: block; } html[data-theme="dark"] .i
       quantity: isMulti ? 1 : (parseInt(items[0].quantity, 10) || 1),
       promoCode: appliedPromo ? appliedPromo.code : '',
       discountCents: t.discCents,
-      stripeFeeCents: t.feeCents,
+      stripeFeeCents: 0,
       downloadFile: items.map(i => i.downloadFile).filter(Boolean).join(','),
       clientPrenom: items[0].clientPrenom || '',
       clientNom: items[0].clientNom || '',

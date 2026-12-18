@@ -1139,9 +1139,9 @@ main {
             <div class="product-price-tag">${esc(totalPriceDisplay)}</div>
           </div>
 
-          <!-- PRICE & TVA BREAKDOWN -->
+          <!-- PRICE BREAKDOWN -->
           <div class="breakdown-card">
-            ${basePriceRaw && (discountCents > 0 || stripeFeeCents > 0) ? `
+            ${basePriceRaw && discountCents > 0 ? `
               <div class="breakdown-row">
                 <span>Sous-total produit</span>
                 <strong>${esc(basePriceRaw)}</strong>
@@ -1149,18 +1149,12 @@ main {
             ` : ''}
             ${discountCents > 0 ? `
               <div class="breakdown-row discount">
-                <span>Code de réduction (${esc(m.promoCode || 'YONIX10')} -10%)</span>
+                <span>Code de réduction (${esc(m.promoCode || 'PROMO')})</span>
                 <strong>-${esc(formatEur(discountCents))}</strong>
               </div>
             ` : ''}
-            ${stripeFeeCents > 0 ? `
-              <div class="breakdown-row">
-                <span>${prodName.toLowerCase().includes('gta') ? 'TVA incluse' : 'TVA &amp; Frais de transaction Stripe CB (2,9% + 0,25€)'}</span>
-                <strong>+${esc(formatEur(stripeFeeCents))}</strong>
-              </div>
-            ` : ''}
             <div class="breakdown-row total">
-              <span>Total TTC réglé par Carte Bancaire</span>
+              <span>Total réglé</span>
               <strong>${esc(totalPriceDisplay)}</strong>
             </div>
           </div>

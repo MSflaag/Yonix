@@ -1,0 +1,243 @@
+// public/boxes-fx.js — Shared Particles, WebAudio Sound FX, Auth Sync & Miaouss First-Visit Prevention Modal
+(function () {
+  const SOUND_KEY = 'yonix_boxes_sound_v1';
+  const WARN_KEY = 'yonix_boxes_warn_v1';
+  let soundEnabled = true;
+  try {
+    const sv = localStorage.getItem(SOUND_KEY);
+    if (sv === '0') soundEnabled = false;
+  } catch (_) {}
+
+  let audioCtx = null;
+  function ctx() {
+    if (!soundEnabled) return null;
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      audioCtx = new AC();
+    }
+    if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+    return audioCtx;
+  }
+
+  window.BoxFX = {
+    isSoundOn: () => soundEnabled,
+    toggleSound: () => {
+      soundEnabled = !soundEnabled;
+      try { localStorage.setItem(SOUND_KEY, soundEnabled ? '1' : '0'); } catch (_) {}
+      return soundEnabled;
+    },
+    playTick: (pitch = 1) => {
+      const c = ctx();
+      if (!c) return;
+      const o = c.createOscillator();
+      const g = c.createGain();
+      o.type = 'triangle';
+      o.frequency.setValueAtTime(520 * pitch, c.currentTime);
+      o.frequency.exponentialRampToValueAtTime(220, c.currentTime + 0.032);
+      g.gain.setValueAtTime(0.06, c.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + 0.038);
+      o.connect(g); g.connect(c.destination);
+      o.start(); o.stop(c.currentTime + 0.042);
+    },
+    playLaunch: () => {
+      const c = ctx();
+      if (!c) return;
+      const o = c.createOscillator();
+      const g = c.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(220, c.currentTime);
+      o.frequency.exponentialRampToValueAtTime(540, c.currentTime + 0.22);
+      g.gain.setValueAtTime(0.08, c.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + 0.26);
+      o.connect(g); g.connect(c.destination);
+      o.start(); o.stop(c.currentTime + 0.28);
+    },
+    playReveal: (rarity) => {
+      const c = ctx();
+      if (!c) return;
+      const seqMap = {
+        common:    [392],
+        uncommon:  [440, 554.37],
+        rare:      [523.25, 659.25, 783.99],
+        epic:      [523.25, 659.25, 783.99, 987.77],
+        legendary: [523.25, 659.25, 783.99, 1046.5, 1318.5],
+        mythic:    [587.33, 739.99, 880, 1174.66, 1479.98, 1760],
+      };
+      const notes = seqMap[rarity] || seqMap.common;
+      notes.forEach((freq, idx) => {
+        const t = c.currentTime + idx * 0.075;
+        const o = c.createOscillator();
+        const g = c.createGain();
+        o.type = idx >= 3 ? 'triangle' : 'sine';
+        o.frequency.setValueAtTime(freq, t);
+        g.gain.setValueAtTime(0.001, t);
+        g.gain.exponentialRampToValueAtTime(0.11, t + 0.025);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.42);
+        o.connect(g); g.connect(c.destination);
+        o.start(t); o.stop(t + 0.46);
+      });
+    },
+    toast: (msg) => {
+      let el = document.getElementById('bxToast');
+      if (!el) {
+        el = document.createElement('div');
+        el.id = 'bxToast';
+        el.className = 'bx-toast';
+        document.body.appendChild(el);
+      }
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove('show'), 3200);
+    },
+    getToken: () => {
+      try { return localStorage.getItem('yonix_token') || sessionStorage.getItem('yonix_token') || ''; } catch (_) { return ''; }
+    },
+    esc: (s) => String(s || '').replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m])),
+    fmtEur: (n) => Number(n || 0).toFixed(2).replace('.', ',') + ' €',
+  };
+
+  // Ambient emerald dust particles + burst helper
+  const canvas = document.createElement('canvas');
+  canvas.id = 'bxParticles';
+  document.body.prepend(canvas);
+  const g = canvas.getContext('2d');
+  let W = 0, H = 0;
+  const dots = Array.from({ length: 34 }, () => ({
+    x: Math.random(), y: Math.random(),
+    r: 1 + Math.random() * 1.8,
+    vy: 0.00025 + Math.random() * 0.00045,
+    a: 0.14 + Math.random() * 0.35,
+    c: Math.random() > 0.22 ? '#34D399' : '#FF7452',
+  }));
+  const bursts = [];
+
+  function resize() {
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize, { passive: true });
+
+  window.BoxFX.burst = (color = '#F97316', count = 28) => {
+    const cx = W * 0.5;
+    const cy = H * 0.42;
+    for (let i = 0; i < count; i++) {
+      const ang = Math.random() * Math.PI * 2;
+      const spd = 2 + Math.random() * 7;
+      bursts.push({
+        x: cx, y: cy,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd - 2,
+        r: 2 + Math.random() * 3,
+        life: 1,
+        color,
+      });
+    }
+  };
+
+  (function loop() {
+    g.clearRect(0, 0, W, H);
+    for (const d of dots) {
+      d.y -= d.vy;
+      if (d.y < -0.02) { d.y = 1.02; d.x = Math.random(); }
+      g.globalAlpha = d.a;
+      g.fillStyle = d.c;
+      g.beginPath();
+      g.arc(d.x * W, d.y * H, d.r, 0, Math.PI * 2);
+      g.fill();
+    }
+    for (let i = bursts.length - 1; i >= 0; i--) {
+      const b = bursts[i];
+      b.x += b.vx; b.y += b.vy; b.vy += 0.14; b.life -= 0.022;
+      if (b.life <= 0) { bursts.splice(i, 1); continue; }
+      g.globalAlpha = b.life;
+      g.fillStyle = b.color;
+      g.beginPath();
+      g.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+      g.fill();
+    }
+    g.globalAlpha = 1;
+    requestAnimationFrame(loop);
+  })();
+
+  // Miaouss First-Visit Casino Prevention Modal (Concise + 18+ + Daily Limit)
+  window.BoxFX.ensureWarningAccepted = (userState, forceOpen = false) => {
+    const localAck = (() => { try { return localStorage.getItem(WARN_KEY) === '1'; } catch (_) { return false; } })();
+    const alreadyOk = (userState ? Boolean(userState.ageVerified) : localAck);
+    if (alreadyOk && !forceOpen) return Promise.resolve(true);
+
+    return new Promise((resolve) => {
+      let dlg = document.getElementById('miaoussWarnModal');
+      if (!dlg) {
+        dlg = document.createElement('dialog');
+        dlg.id = 'miaoussWarnModal';
+        dlg.className = 'bx-modal';
+        dlg.innerHTML = `
+          <div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px">
+            <img src="/logos/miaouss/miaouss-warning.png" alt="Miaouss Prévention" style="width:128px;height:128px;object-fit:contain;filter:drop-shadow(0 10px 22px rgba(0,0,0,0.65))">
+            <span style="padding:4px 12px;border-radius:999px;background:rgba(239,68,68,0.16);border:1px solid rgba(239,68,68,0.45);color:#FCA5A5;font-size:11.5px;font-weight:800;letter-spacing:0.04em;text-transform:uppercase">Prévention Miaouss · 18+</span>
+            <h2 style="font-size:21px;font-weight:800;line-height:1.2">Joue responsable sur Miaouss Boxes</h2>
+            <p style="font-size:13.5px;color:var(--bx-muted);line-height:1.5;max-width:380px">
+              Miaouss te prévient : les tirages sont aléatoires et rares pour le profit. Ne mise que l'argent que tu peux te permettre de perdre. Le solde boutique n'est jamais misable.
+            </p>
+            <div style="width:100%;background:rgba(255,255,255,0.04);border:1px solid var(--bx-border);border-radius:14px;padding:12px;text-align:left">
+              <label style="display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12.5px;font-weight:700;margin-bottom:10px">
+                <span>Limite journalière max (€)</span>
+                <input id="warnLimitInput" type="number" min="5" max="1000" step="5" value="${Number(userState?.dailyLimit) || 100}" style="width:90px;padding:6px 10px;border-radius:9px;background:#04100b;border:1px solid var(--bx-border-glow);text-align:right;font-weight:800">
+              </label>
+              <label style="display:flex;align-items:flex-start;gap:9px;font-size:12.5px;color:var(--bx-ink);cursor:pointer">
+                <input id="warnAgeCheck" type="checkbox" style="margin-top:3px;accent-color:#FF6B4A;width:16px;height:16px">
+                <span>Je certifie avoir <b>18 ans ou plus</b> et j'accepte ces règles de jeu responsable.</span>
+              </label>
+            </div>
+            <div id="warnErr" style="display:none;color:#FCA5A5;font-size:12px;font-weight:700"></div>
+            <div style="display:flex;gap:10px;width:100%;margin-top:4px">
+              <a href="/" class="bx-btn-ghost" style="flex:1">Quitter</a>
+              <button type="button" id="warnAcceptBtn" class="bx-btn-coral" style="flex:1.6">J'ai compris</button>
+            </div>
+          </div>
+        `;
+        document.body.appendChild(dlg);
+      }
+
+      const btn = document.getElementById('warnAcceptBtn');
+      const ageChk = document.getElementById('warnAgeCheck');
+      const limIn = document.getElementById('warnLimitInput');
+      const errEl = document.getElementById('warnErr');
+      if (userState?.ageVerified) ageChk.checked = true;
+      errEl.style.display = 'none';
+
+      btn.onclick = async () => {
+        if (!ageChk.checked) {
+          errEl.textContent = 'Coche la case 18+ pour accéder aux Miaouss Boxes.';
+          errEl.style.display = 'block';
+          return;
+        }
+        const lim = parseFloat(limIn.value) || 100;
+        btn.disabled = true;
+        try {
+          localStorage.setItem(WARN_KEY, '1');
+        } catch (_) {}
+
+        const tok = window.BoxFX.getToken();
+        if (tok) {
+          try {
+            await fetch('/api/boxes', {
+              method: 'POST',
+              credentials: 'same-origin',
+              headers: { 'Content-Type': 'application/json', 'x-yonix-token': tok },
+              body: JSON.stringify({ action: 'ack_warning', ageConfirmed: true, dailyLimit: lim }),
+            });
+          } catch (_) {}
+        }
+        btn.disabled = false;
+        dlg.close();
+        resolve(true);
+      };
+
+      if (!dlg.open) dlg.showModal();
+    });
+  };
+})();

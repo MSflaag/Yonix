@@ -12,11 +12,11 @@ window.YONIX_PRODUCTS = [
     feat: [
       "Jeu complet GTA 6 sur PlayStation 5",
       "Profil PSN secondaire fourni",
-      "30€ HT · 40€ TTC avec TVA",
+      "PS5 uniquement · Prix fixe 30€",
       "Livraison rapide sur ticket Discord"
     ],
     tiers: [
-      { dur: 'PS5 · Profil PSN', price: '30€', oldPrice: '79,99€', note: '30€ HT · 40€ TTC avec TVA', best: true }
+      { dur: 'PS5 · Profil PSN', price: '30€', oldPrice: '79,99€', note: 'PS5 Uniquement · Prix fixe 30€', best: true }
     ]
   },
   {

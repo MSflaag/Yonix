@@ -485,8 +485,8 @@ a {
 }
 
 .nav.scrolled .nav-in {
-  width: min(1080px, 100%);
-  max-width: 1080px;
+  width: min(1160px, 100%);
+  max-width: 1160px;
   height: 58px;
   padding: 0 14px 0 18px;
   border-radius: 40px;
@@ -550,15 +550,15 @@ html[data-theme="dark"] .nav.scrolled .nav-in {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 4px;
 }
 
 .nav-links a {
-  padding: 8px 14px;
+  padding: 8px 11px;
   border-radius: 999px;
   color: var(--ink-secondary);
   font-weight: 600;
-  font-size: 14.5px;
+  font-size: 14px;
   white-space: nowrap;
   transition: color 0.2s ease, background-color 0.2s ease;
 }
@@ -7636,7 +7636,7 @@ html[data-theme="light"] .cube-tile img {
   </div>
   <div class="cart-items" id="cartItems"></div>
   <div class="cart-foot">
-    <!-- Breakdown Sous-total / TVA Stripe / Total TTC -->
+    <!-- Breakdown Sous-total / Réduction / Total -->
     <div style="display:flex;flex-direction:column;gap:5px;margin-bottom:10px;font-size:13px;color:var(--ink-secondary)">
       <div style="display:flex;justify-content:space-between">
         <span>Sous-total</span>
@@ -7646,14 +7646,10 @@ html[data-theme="light"] .cube-tile img {
         <span id="cartDiscountLabel">Réduction Roulette</span>
         <b id="cartDiscountVal">-0,00 €</b>
       </div>
-      <div style="display:flex;justify-content:space-between">
-        <span id="cartFeeLabelText">TVA &amp; Frais Stripe CB</span>
-        <b id="cartStripeFeeVal" style="color:var(--ink)">0,00 €</b>
-      </div>
     </div>
 
     <div class="cart-total-row" style="border-top:1px solid var(--border);padding-top:10px">
-      <span class="cart-total-label">Total TTC</span>
+      <span class="cart-total-label">Total</span>
       <span class="cart-total-val" id="cartTotal">0,00 €</span>
     </div>
     <button class="cart-checkout-btn" id="cartCheckoutBtn" onclick="checkoutCart()">
@@ -7670,6 +7666,14 @@ html[data-theme="light"] .cube-tile img {
     <a class="mob-link" href="#boutique" data-nav="boutique" onclick="closeMobileMenu()">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
       Boutique
+    </a>
+    <a class="mob-link" href="/boxes" onclick="closeMobileMenu()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+      Miaouss Boxes
+    </a>
+    <a class="mob-link" href="/inventory" onclick="closeMobileMenu()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      Inventaire
     </a>
     <a class="mob-link" href="#avis" data-nav="avis" onclick="closeMobileMenu()">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
@@ -7706,6 +7710,8 @@ html[data-theme="light"] .cube-tile img {
 
     <nav class="nav-links" aria-label="Navigation principale">
       <a href="#boutique" data-nav="boutique" id="navBoutique">Boutique</a>
+      <a href="/boxes" id="navBoxes" style="color:#FF6B4A">Miaouss Boxes</a>
+      <a href="/inventory" id="navInventory">Inventaire</a>
       <a href="#avis" data-nav="avis" id="navAvis">Avis</a>
       <a href="#faq" data-nav="faq" id="navFaq">FAQ</a>
     </nav>
@@ -8366,12 +8372,6 @@ html[data-theme="light"] .cube-tile img {
         </div>
       </form>
 
-      <!-- TVA Stripe Breakdown Note (Clean, No Promo) -->
-      <div style="margin-bottom:12px;padding:9px 12px;border-radius:11px;background:var(--bg);border:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--ink-secondary)">
-        <span>TVA &amp; Frais Stripe CB</span>
-        <span id="pdLivePriceBreakdown" class="js-promo-breakdown-text" style="font-weight:600;color:var(--ink)">Inclus au paiement</span>
-      </div>
-
       <!-- CGV acceptance -->
       <div class="cgv-check">
         <input type="checkbox" id="cgvCheck" name="cgv" checked>
@@ -8426,7 +8426,7 @@ html[data-theme="light"] .cube-tile img {
           <div class="cb-order-total" id="cbOrderTotalPrice">25€</div>
         </div>
 
-        <!-- Détail TVA & Frais Stripe (Sans Code Promo) -->
+        <!-- Détail Prix -->
         <div style="border-top:1px solid var(--border);padding-top:12px;display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:var(--ink-secondary)">
           <div style="display:flex;justify-content:space-between">
             <span>Sous-total produit(s)</span>
@@ -8435,10 +8435,6 @@ html[data-theme="light"] .cube-tile img {
           <div id="cbDiscountRow" style="display:none;justify-content:space-between;color:var(--green);font-weight:600">
             <span id="cbDiscountLabel">Réduction Roulette</span>
             <b id="cbDiscountVal">-0,00 €</b>
-          </div>
-          <div style="display:flex;justify-content:space-between">
-            <span id="cbFeeLabelText">TVA &amp; Frais Stripe CB (2,9% + 0,25€)</span>
-            <b id="cbStripeFeeVal" style="color:var(--ink)">+0,98 €</b>
           </div>
         </div>
       </div>
@@ -8716,11 +8712,11 @@ const PRODUCTS = [
     feat: [
       "Jeu complet GTA 6 sur PlayStation 5",
       "Profil PSN secondaire fourni",
-      "30€ hors TVA · 40€ TTC avec TVA",
+      "PS5 uniquement · Prix fixe 30€",
       "Livraison rapide sur ticket Discord"
     ],
     tiers: [
-      { dur: 'PS5 · Profil PSN', price: '30€', oldPrice: '79,99€', note: '30€ HT · 40€ TTC avec TVA', best: true }
+      { dur: 'PS5 · Profil PSN', price: '30€', oldPrice: '79,99€', note: 'PS5 Uniquement · Prix fixe 30€', best: true }
     ],
     svg: ''
   },
@@ -9450,53 +9446,8 @@ window.closeDialogSmooth = function closeDialogSmooth(dlg) {
     return (Math.max(0, cents) / 100).toFixed(2).replace('.', ',') + ' €';
   }
 
-  function computeOrderFeeDetails(ord, afterDiscCents) {
-    if (!ord) return { feeCents: Math.round(afterDiscCents * 0.029) + 25, label: 'TVA & Frais Stripe CB (2,9% + 0,25€)', shortLabel: 'TVA & Frais Stripe CB' };
-    if (Array.isArray(ord.items) && ord.items.length > 0) {
-      let gtaQty = 0;
-      let otherSub = 0;
-      const activePromo = typeof window.getActiveRoulettePromo === 'function' ? window.getActiveRoulettePromo() : null;
-      const isPromo = Boolean(activePromo);
-      ord.items.forEach(it => {
-        const q = clampQtyVal(it.quantity || 1);
-        if (String(it.productId || '') === 'gta-6') {
-          gtaQty += q;
-        } else {
-          otherSub += parseCentsHelper(it.unitPriceRaw || it.priceRaw || it.price || '0') * q;
-        }
-      });
-      const gtaTax = gtaQty * 1000;
-      let otherFee = 0;
-      if (otherSub > 0) {
-        const otherDisc = isPromo ? Math.round(otherSub * (activePromo.pct / 100)) : 0;
-        otherFee = Math.round(Math.max(50, otherSub - otherDisc) * 0.029) + 25;
-      }
-      if (gtaQty > 0 && otherSub === 0) {
-        return {
-          feeCents: gtaTax,
-          label: `TVA (${gtaQty > 1 ? gtaQty + ' × ' : ''}10,00€)`,
-          shortLabel: 'TVA incluse'
-        };
-      }
-      return {
-        feeCents: gtaTax + otherFee,
-        label: gtaQty > 0 ? 'TVA (GTA 6) & Frais Stripe CB' : 'TVA & Frais Stripe CB (2,9% + 0,25€)',
-        shortLabel: 'TVA & Frais Stripe CB'
-      };
-    }
-    if (String(ord.productId || '') === 'gta-6') {
-      const q = clampQtyVal(ord.quantity || 1);
-      return {
-        feeCents: 1000 * q,
-        label: `TVA (${q > 1 ? q + ' × ' : ''}10,00€)`,
-        shortLabel: 'TVA incluse'
-      };
-    }
-    return {
-      feeCents: Math.round(afterDiscCents * 0.029) + 25,
-      label: 'TVA & Frais Stripe CB (2,9% + 0,25€)',
-      shortLabel: 'TVA & Frais Stripe CB'
-    };
+  function computeOrderFeeDetails() {
+    return { feeCents: 0, label: '', shortLabel: 'Prix fixe' };
   }
   window.computeYonixFeeDetails = computeOrderFeeDetails;
 
@@ -10510,20 +10461,6 @@ function updateModalPriceComparison() {
     cmpBox.style.display = 'none';
     if (rowBox) rowBox.style.gridTemplateColumns = '1fr';
   }
-  const brk = $('#pdLivePriceBreakdown');
-  if (brk) {
-    if (curProd.id === 'gta-6') {
-      const tvaTotal = 10 * selQty;
-      const ttcTotal = baseTotal + tvaTotal;
-      brk.textContent = `+${fmtE(tvaTotal)} TVA → ${fmtE(ttcTotal)} TTC`;
-      brk.style.color = 'var(--blue)';
-      brk.style.fontWeight = '700';
-    } else {
-      brk.textContent = 'Inclus au paiement';
-      brk.style.color = '';
-      brk.style.fontWeight = '600';
-    }
-  }
 }
 window.updateModalPriceComparison = updateModalPriceComparison;
 
@@ -10880,10 +10817,6 @@ jbModal.innerHTML = `
             <button type="button" class="qty-btn" id="jbQtyPlus" aria-label="Augmenter la quantité">+</button>
           </div>
         </div>
-      </div>
-      <div style="margin-bottom:12px;padding:9px 12px;border-radius:11px;background:var(--bg);border:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--ink-secondary)">
-        <span>TVA &amp; Frais Stripe CB</span>
-        <span id="jbLivePriceBreakdown" class="js-promo-breakdown-text" style="font-weight:600;color:var(--ink)">Inclus au paiement</span>
       </div>
       <div class="cgv-check">
         <input type="checkbox" id="jbCgvCheck" name="jbcgv" checked>
@@ -12386,15 +12319,12 @@ window.toast = toast;
 
   function computeCartBreakdown() {
     const sub = subtotalCents();
-    if (!sub) return { sub: 0, disc: 0, fee: 0, total: 0, feeLabel: 'TVA & Frais Stripe CB' };
+    if (!sub) return { sub: 0, disc: 0, fee: 0, total: 0 };
     const activePromo = typeof window.getActiveRoulettePromo === 'function' ? window.getActiveRoulettePromo() : null;
     const isPromo = Boolean(activePromo);
     const disc = isPromo ? Math.round(sub * (activePromo.pct / 100)) : 0;
     const afterDisc = Math.max(50, sub - disc);
-    const feeInfo = typeof window.computeYonixFeeDetails === 'function'
-      ? window.computeYonixFeeDetails({ items: cart }, afterDisc)
-      : { feeCents: Math.round(afterDisc * 0.029) + 25, label: 'TVA & Frais Stripe CB (2,9% + 0,25€)' };
-    return { sub, disc, fee: feeInfo.feeCents, total: afterDisc + feeInfo.feeCents, feeLabel: feeInfo.label };
+    return { sub, disc, fee: 0, total: afterDisc };
   }
 
   function formatPrice(cents) {
@@ -12460,15 +12390,12 @@ window.toast = toast;
     }).join('');
 
     const bk = computeCartBreakdown();
-    const feeLblEl = document.getElementById('cartFeeLabelText');
-    if (feeLblEl) feeLblEl.textContent = bk.feeLabel || 'TVA & Frais Stripe CB';
     if (subEl) subEl.textContent = formatPrice(bk.sub);
     if (discRow) discRow.style.display = bk.disc > 0 ? 'flex' : 'none';
     const activePromoCart = typeof window.getActiveRoulettePromo === 'function' ? window.getActiveRoulettePromo() : null;
     const cartDiscLbl = document.getElementById('cartDiscountLabel');
     if (cartDiscLbl && activePromoCart) cartDiscLbl.textContent = `Réduction (${activePromoCart.code} · -${activePromoCart.pct}%)`;
     if (discVal) discVal.textContent = '-' + formatPrice(bk.disc);
-    if (feeEl) feeEl.textContent = '+' + formatPrice(bk.fee);
     if (total) total.textContent = formatPrice(bk.total);
     if (btn) btn.disabled = false;
   }
@@ -12853,8 +12780,7 @@ window.toggleTheme = function() {
           basePriceRaw: '30,00€',
           priceRaw: '30,00€',
           quantity: 1,
-          img: '/logos/gta6.png',
-          feeLabel: 'TVA incluse'
+          img: '/logos/gta6.png'
         });
       }
     });

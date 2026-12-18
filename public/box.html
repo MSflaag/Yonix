@@ -9,6 +9,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/logos/Yonix-192.png?v=8">
 <link rel="icon" type="image/png" href="/logos/Yonix-48.png?v=8">
 <link rel="stylesheet" href="/boxes-theme.css">
+<script src="/boxes-catalog.js"></script>
 <style>
 .bx-subbar {
   display: flex;
@@ -972,30 +973,69 @@
     }
   }
 
-  async function loadPage() {
-    const id = getBoxIdFromUrl();
-    const res = await fetch('/api/boxes?id=' + encodeURIComponent(id), { headers: authHeaders() });
-    const data = await res.json();
-    if (!res.ok || !data.box) {
-      document.getElementById('boxTitle').textContent = data.error || 'Miaouss Box introuvable';
-      return;
-    }
+  function applySingleBoxData(data, initialRenderOnly) {
+    if (!data || !data.box) return;
     currentBox = data.box;
-    raritiesMap = data.rarities || {};
-    userState = data.userState || null;
+    raritiesMap = data.rarities || window.YONIX_BOX_RARITIES || {};
+    if (data.userState !== undefined) userState = data.userState;
 
     document.title = `YONIX — ${currentBox.name}`;
     document.getElementById('boxHeroImg').src = currentBox.image;
     document.getElementById('boxTitle').textContent = currentBox.name;
     document.getElementById('boxUnitPriceLbl').textContent = `Prix unitaire : ${fmtEur(currentBox.price)}`;
-    const cat = (data.categories || []).find((c) => c.id === currentBox.category);
+    const catList = data.categories || window.YONIX_BOX_CATEGORIES || [];
+    const cat = catList.find((c) => c.id === currentBox.category);
     document.getElementById('boxCatBadge').textContent = cat ? cat.label : currentBox.category;
 
     applyUserState();
-    renderPreviewReel();
+    if (!isSpinning) renderPreviewReel();
     renderWhatsInside();
     renderDropLists(data.recentDrops || []);
     updateCtaAndTotals();
+    if (!initialRenderOnly && userState) ensureWarningAccepted(userState, false);
+  }
+
+  async function loadPage() {
+    const id = getBoxIdFromUrl();
+
+    // 1. Instant 0ms render from prefetched sessionStorage cache OR static boxes-catalog.js
+    try {
+      const raw = sessionStorage.getItem('yonix_boxes_cache_v2');
+      if (raw) {
+        const cached = JSON.parse(raw)?.data;
+        const found = cached?.boxes?.find((b) => b.id === id);
+        if (found) {
+          applySingleBoxData({
+            box: found,
+            categories: cached.categories,
+            rarities: cached.rarities,
+            recentDrops: cached.recentDrops || [],
+            userState: cached.userState || null,
+          }, true);
+        }
+      }
+    } catch (_) {}
+
+    if (!currentBox && Array.isArray(window.YONIX_BOXES_CATALOG)) {
+      const found = window.YONIX_BOXES_CATALOG.find((b) => b.id === id);
+      if (found) {
+        applySingleBoxData({
+          box: found,
+          categories: window.YONIX_BOX_CATEGORIES,
+          rarities: window.YONIX_BOX_RARITIES,
+          recentDrops: [],
+        }, true);
+      }
+    }
+
+    // 2. Live API hydrate
+    const res = await fetch('/api/boxes?id=' + encodeURIComponent(id), { headers: authHeaders() });
+    const data = await res.json();
+    if (!res.ok || !data.box) {
+      if (!currentBox) document.getElementById('boxTitle').textContent = data.error || 'Miaouss Box introuvable';
+      return;
+    }
+    applySingleBoxData(data, false);
 
     // Handle Stripe return (?session_id=cs_...)
     const sp = new URLSearchParams(location.search);
@@ -1235,13 +1275,13 @@
 
   document.getElementById('btnOpenBox').addEventListener('click', async () => {
     if (isSpinning || !currentBox) return;
-    if (!userState || !userState.email) {
+    if (!getToken() && (!userState || !userState.email)) {
       location.href = '/login.html?redirect=' + encodeURIComponent(location.pathname + location.search);
       return;
     }
     const ok = await ensureWarningAccepted(userState, false);
     if (!ok) return;
-    userState.ageVerified = true;
+    if (userState) userState.ageVerified = true;
     document.getElementById('payErr').style.display = 'none';
     document.getElementById('payModal').showModal();
     if (window.YonixSyncGlider) requestAnimationFrame(() => window.YonixSyncGlider(document.getElementById('payTabsBar'), '.bx-pay-tab.active', false));

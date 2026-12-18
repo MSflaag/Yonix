@@ -13,19 +13,25 @@
       .nav-links > a, .bx-links > a {
         position: relative;
         z-index: 2;
-        padding: 8px 14px !important;
+        padding: 7px 14px !important;
         border-radius: 999px !important;
-        transition: color 0.24s ease, transform 0.2s ease !important;
+        transition: color 0.22s ease, transform 0.2s ease !important;
       }
       .nav-links > a.active, .bx-links > a.active {
-        color: #FFFFFF !important;
+        color: #1D4ED8 !important;
+        font-weight: 700 !important;
         background: transparent !important;
         border-color: transparent !important;
         box-shadow: none !important;
       }
-      .nav-links > a:hover:not(.active), .bx-links > a:hover:not(.active) {
-        background: rgba(78, 124, 255, 0.08) !important;
+      html[data-theme="dark"] .nav-links > a.active,
+      html[data-theme="dark"] .bx-links > a.active {
+        color: #93C5FD !important;
       }
+      .nav-links > a:hover:not(.active), .bx-links > a:hover:not(.active) {
+        background: rgba(78, 124, 255, 0.07) !important;
+      }
+      /* True Apple Liquid Glass Translucent Capsule Glider */
       .ynx-nav-glider {
         position: absolute;
         top: 4px;
@@ -33,14 +39,13 @@
         height: calc(100% - 8px);
         width: 0;
         border-radius: 999px;
-        background: linear-gradient(135deg, rgba(88, 134, 255, 0.92), rgba(37, 99, 235, 0.96));
-        backdrop-filter: blur(18px) saturate(190%);
-        -webkit-backdrop-filter: blur(18px) saturate(190%);
-        border: 1px solid rgba(255, 255, 255, 0.45);
+        background: linear-gradient(165deg, rgba(255, 255, 255, 0.85), rgba(78, 124, 255, 0.16));
+        backdrop-filter: blur(18px) saturate(200%);
+        -webkit-backdrop-filter: blur(18px) saturate(200%);
+        border: 1px solid rgba(78, 124, 255, 0.34);
         box-shadow:
-          0 8px 22px rgba(37, 99, 235, 0.34),
-          inset 0 1px 0 rgba(255, 255, 255, 0.65),
-          inset 0 -2px 6px rgba(15, 23, 42, 0.14);
+          0 6px 18px rgba(78, 124, 255, 0.16),
+          inset 0 1px 0 rgba(255, 255, 255, 0.98);
         z-index: 1;
         pointer-events: none;
         opacity: 0;
@@ -49,6 +54,13 @@
           transform 0.50s cubic-bezier(0.22, 1.28, 0.36, 1),
           width 0.44s cubic-bezier(0.22, 1.2, 0.36, 1),
           opacity 0.2s ease;
+      }
+      html[data-theme="dark"] .ynx-nav-glider {
+        background: linear-gradient(165deg, rgba(78, 124, 255, 0.26), rgba(37, 99, 235, 0.14));
+        border-color: rgba(147, 197, 253, 0.38);
+        box-shadow:
+          0 6px 20px rgba(37, 99, 235, 0.28),
+          inset 0 1px 0 rgba(255, 255, 255, 0.22);
       }
       .ynx-nav-glider.is-ready { opacity: 1; }
 
@@ -81,7 +93,8 @@
         flex-shrink: 0;
       }
       .ynx-glass-bar > button.active {
-        color: #FFFFFF !important;
+        color: #1D4ED8 !important;
+        font-weight: 800 !important;
       }
       .ynx-bar-glider {
         position: absolute;
@@ -90,11 +103,11 @@
         height: calc(100% - 10px);
         width: 0;
         border-radius: 13px;
-        background: linear-gradient(135deg, rgba(88, 134, 255, 0.94), rgba(37, 99, 235, 0.98));
-        backdrop-filter: blur(18px) saturate(190%);
-        -webkit-backdrop-filter: blur(18px) saturate(190%);
-        border: 1px solid rgba(255, 255, 255, 0.42);
-        box-shadow: 0 6px 18px rgba(78, 124, 255, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+        background: linear-gradient(165deg, rgba(255, 255, 255, 0.88), rgba(78, 124, 255, 0.18));
+        backdrop-filter: blur(18px) saturate(200%);
+        -webkit-backdrop-filter: blur(18px) saturate(200%);
+        border: 1px solid rgba(78, 124, 255, 0.36);
+        box-shadow: 0 6px 16px rgba(78, 124, 255, 0.16), inset 0 1px 0 rgba(255, 255, 255, 1);
         z-index: 1;
         pointer-events: none;
         opacity: 0;
@@ -458,9 +471,67 @@
     document.querySelectorAll('.ynx-glass-bar').forEach((bar) => window.YonixSyncGlider(bar, 'button.active', false));
   });
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initNavbarLiquid);
-  } else {
-    initNavbarLiquid();
-  }
-})();
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initNavbarLiquid);
+      } else {
+        initNavbarLiquid();
+      }
+
+      // Background preloader for Miaouss Boxes (/boxes, /box, API & 3D assets -> 0ms render)
+      (function setupBoxesPreload() {
+        let preloaded = false;
+        function runPreload() {
+          if (preloaded) return;
+          preloaded = true;
+          try {
+            ['/boxes-theme.css', '/boxes-catalog.js', '/boxes-fx.js', '/boxes', '/box'].forEach((href) => {
+              if (!document.querySelector(`link[rel="prefetch"][href="${href}"]`)) {
+                const l = document.createElement('link');
+                l.rel = 'prefetch';
+                l.href = href;
+                document.head.appendChild(l);
+              }
+            });
+            [
+              '/logos/boxes/box-limited.png',
+              '/logos/boxes/box-starter.png',
+              '/logos/boxes/box-premium.png',
+              '/logos/boxes/box-rare.png',
+              '/logos/boxes/box-legendary.png',
+              '/logos/boxes/box-exclusive.png',
+              '/logos/miaouss/miaouss-warning.png',
+              '/logos/miaouss/miaouss-2.png',
+              '/logos/miaouss/miaouss-coins.png',
+            ].forEach((src) => { const im = new Image(); im.src = src; });
+
+            if (!location.pathname.startsWith('/boxes') && !location.pathname.startsWith('/box')) {
+              const tok = (() => { try { return localStorage.getItem('yonix_token') || sessionStorage.getItem('yonix_token') || ''; } catch (_) { return ''; } })();
+              fetch('/api/boxes', {
+                credentials: 'same-origin',
+                headers: tok ? { 'x-yonix-token': tok } : {},
+              })
+                .then((r) => (r.ok ? r.json() : null))
+                .then((d) => {
+                  if (d && Array.isArray(d.boxes)) {
+                    try {
+                      sessionStorage.setItem('yonix_boxes_cache_v2', JSON.stringify({ ts: Date.now(), data: d }));
+                    } catch (_) {}
+                  }
+                })
+                .catch(() => {});
+            }
+          } catch (_) {}
+        }
+
+        // Trigger gently after idle AND immediately on hover/touch of any /boxes link
+        if (typeof requestIdleCallback === 'function') requestIdleCallback(runPreload, { timeout: 1200 });
+        else setTimeout(runPreload, 450);
+
+        document.addEventListener('pointerover', (e) => {
+          if (e.target.closest('a[href^="/boxes"], a[href^="/box"]')) runPreload();
+        }, { passive: true });
+        document.addEventListener('touchstart', (e) => {
+          if (e.target.closest('a[href^="/boxes"], a[href^="/box"]')) runPreload();
+        }, { passive: true });
+      })();
+    })();

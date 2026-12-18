@@ -9,6 +9,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/logos/Yonix-192.png?v=8">
 <link rel="icon" type="image/png" href="/logos/Yonix-48.png?v=8">
 <link rel="stylesheet" href="/boxes-theme.css">
+<script src="/boxes-catalog.js"></script>
 <style>
 .bx-head-bar {
   display: flex;
@@ -495,33 +496,65 @@
     if (recent.length) document.getElementById('recentDropsList').innerHTML = recent.slice(0, 10).map(rowHtml).join('');
   }
 
+  function applyBoxesData(d, triggerWarning) {
+    if (!d) return;
+    allBoxes = d.boxes || [];
+    cats = d.categories || window.YONIX_BOX_CATEGORIES || [];
+    userState = d.userState || null;
+
+    if (userState) {
+      document.getElementById('navWalletValue').textContent = fmtEur(userState.walletBalance);
+      document.getElementById('navInvCount').textContent = String(userState.inventoryCount || 0);
+      if (userState.isAdmin) document.getElementById('navAdminBtn').style.display = 'inline-flex';
+    }
+
+    const feat = allBoxes.find((b) => b.featured) || allBoxes[0];
+    renderFeatured(feat);
+    renderCats();
+    renderGrid();
+    renderDrops(d.recentDrops || [], d.topDrops || []);
+
+    if (triggerWarning) ensureWarningAccepted(userState, false);
+  }
+
   async function init() {
+    // 1. Instant 0ms render from prefetched cache OR static boxes-catalog.js
+    let renderedInstant = false;
+    try {
+      const raw = sessionStorage.getItem('yonix_boxes_cache_v2');
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed?.data?.boxes?.length) {
+          applyBoxesData(parsed.data, false);
+          renderedInstant = true;
+        }
+      }
+    } catch (_) {}
+
+    if (!renderedInstant && Array.isArray(window.YONIX_BOXES_CATALOG)) {
+      applyBoxesData({
+        boxes: window.YONIX_BOXES_CATALOG,
+        categories: window.YONIX_BOX_CATEGORIES || [],
+        recentDrops: [],
+        topDrops: [],
+        userState: null,
+      }, false);
+      renderedInstant = true;
+    }
+
+    // 2. Background hydrate live API (stocks, user wallet/history, recent drops)
     try {
       const r = await fetch('/api/boxes', {
         credentials: 'same-origin',
         headers: getToken() ? { 'x-yonix-token': getToken() } : {},
       });
       const d = await r.json();
-      allBoxes = d.boxes || [];
-      cats = d.categories || [];
-      userState = d.userState || null;
-
-      if (userState) {
-        document.getElementById('navWalletValue').textContent = fmtEur(userState.walletBalance);
-        document.getElementById('navInvCount').textContent = String(userState.inventoryCount || 0);
-        if (userState.isAdmin) document.getElementById('navAdminBtn').style.display = 'inline-flex';
-      }
-
-      const feat = allBoxes.find((b) => b.featured) || allBoxes[0];
-      renderFeatured(feat);
-      renderCats();
-      renderGrid();
-      renderDrops(d.recentDrops || [], d.topDrops || []);
-
-      // Trigger first-visit Miaouss prevention warning automatically
-      await ensureWarningAccepted(userState, false);
+      try { sessionStorage.setItem('yonix_boxes_cache_v2', JSON.stringify({ ts: Date.now(), data: d })); } catch (_) {}
+      applyBoxesData(d, true);
     } catch (e) {
-      document.getElementById('boxesGrid').innerHTML = `<div style="grid-column:1/-1;text-align:center;color:#DC2626">Erreur de chargement des boxes.</div>`;
+      if (!renderedInstant) {
+        document.getElementById('boxesGrid').innerHTML = `<div style="grid-column:1/-1;text-align:center;color:#DC2626">Erreur de chargement des boxes.</div>`;
+      }
     }
   }
 

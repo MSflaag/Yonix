@@ -6,6 +6,7 @@ import Stripe from 'stripe';
 import crypto from 'crypto';
 import { findUserAccount, saveUserAccount, hashPassword, getAuthenticatedEmail } from '../auth/send-link.js';
 import { sendOwnerDM } from '../../lib/notify.js';
+import { handleAccountExtraOp } from '../../lib/accountExtras.js';
 
 const AUTH_SECRET = process.env.AUTH_SECRET || 'changeme-32-chars-secret-key-here';
 const ADMIN_SECRET = process.env.ADMIN_PASSWORD || process.env.ADMIN_SECRET || 'yonix-admin-2026';
@@ -662,6 +663,16 @@ function getClientIp(req) {
 
 export default async function handler(req, res) {
   const email = getAuthenticatedEmail(req);
+  const urlPath = String(req.url || '').split('?')[0];
+  let op = String(req.query?.op || '').trim();
+  if (!op) {
+    if (urlPath.endsWith('/download')) op = 'download';
+    else if (urlPath.endsWith('/serve')) op = 'serve';
+    else if (urlPath.endsWith('/portal')) op = 'portal';
+  }
+  if (op && ['download', 'serve', 'portal'].includes(op)) {
+    return handleAccountExtraOp(op, req, res, { stripe, getAuthenticatedEmail, email });
+  }
   const clientIp = getClientIp(req);
 
 

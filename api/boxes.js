@@ -4,6 +4,7 @@ import { getAuthenticatedEmail, validateVerifiedEmail, findUserAccount } from '.
 import { getOrCreateProfileData, isAuthorizedAdmin } from './account/orders.js';
 import { validateCardInput } from './checkout.js';
 import { sendOwnerDM } from '../lib/notify.js';
+import { handleInventoryRequest } from '../lib/inventoryHandler.js';
 import {
   stripe,
   RARITIES,
@@ -189,6 +190,9 @@ async function executeServerBoxOpen({ email, box, count, fastSpin, paymentRef })
 }
 
 export default async function handler(req, res) {
+  if (req.query?.op === 'inventory' || String(req.url || '').startsWith('/api/inventory')) {
+    return handleInventoryRequest(req, res);
+  }
   const email = getAuthenticatedEmail(req);
 
   if (req.method === 'GET') {

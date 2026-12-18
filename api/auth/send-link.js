@@ -5,6 +5,7 @@
 
 import Stripe from 'stripe';
 import crypto from 'crypto';
+import { handleAuthExtraOp } from '../../lib/authExtras.js';
 
 const AUTH_SECRET = process.env.AUTH_SECRET || 'changeme-32-chars-secret-key-here';
 const SESSION_MAX_AGE = 365 * 24 * 60 * 60; // 365 jours (rester connecté)
@@ -230,6 +231,24 @@ export async function saveUserAccount(email, passwordSalt, passwordHash, existin
 }
 
 export default async function handler(req, res) {
+  const urlPath = String(req.url || '').split('?')[0];
+  let op = String(req.query?.op || '').trim();
+  if (!op) {
+    if (urlPath.endsWith('/logout')) op = 'logout';
+    else if (urlPath.endsWith('/verify')) op = 'verify';
+    else if (urlPath.endsWith('/discord/login')) op = 'discord_login';
+    else if (urlPath.endsWith('/discord/callback')) op = 'discord_callback';
+  }
+  if (op) {
+    return handleAuthExtraOp(op, req, res, {
+      stripe,
+      buildSessionToken,
+      verifySessionToken,
+      findUserAccount,
+      saveUserAccount,
+    });
+  }
+
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
   }

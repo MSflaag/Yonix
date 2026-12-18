@@ -2688,27 +2688,35 @@ html[data-theme="dark"] .toast.toast-err {
           <!-- PROTECTED ADMIN WORKSPACE (ONLY VISIBLE WHEN ADMIN IS AUTHENTICATED) -->
           <div id="adminProtectedZone" hidden>
             <!-- REFUND & WALLET CREDIT TOOL FOR ADMIN -->
-            <div style="background:var(--bg);border:1.5px solid rgba(22, 163, 74, 0.45);border-radius:18px;padding:22px;margin-bottom:24px;box-shadow:0 8px 24px rgba(22,163,74,0.08)">
+            <div style="background:var(--bg);border:1.5px solid var(--blue-border);border-radius:18px;padding:22px;margin-bottom:24px;box-shadow:var(--shadow-sm)">
               <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px">
                 <div style="display:flex;align-items:center;gap:10px">
-                  <div style="width:38px;height:38px;border-radius:10px;background:rgba(22,163,74,0.15);border:1px solid rgba(22,163,74,0.3);display:flex;align-items:center;justify-content:center;color:#16A34A">
+                  <div style="width:38px;height:38px;border-radius:10px;background:var(--blue-soft);border:1px solid var(--blue-border);display:flex;align-items:center;justify-content:center;color:var(--blue)">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 18V6"/></svg>
                   </div>
                   <div>
-                    <div style="font-size:16px;font-weight:800;color:var(--night)">Rembourser / Créditer un client (Crédits Yonix)</div>
-                    <div style="font-size:13px;color:var(--gray)">Crédite instantanément le solde d'un client suite à une demande de remboursement ou un avoir. Utilisable en 1 clic pour commander.</div>
+                    <div style="font-size:16px;font-weight:800;color:var(--night)">Ajouter ou Retirer des Crédits / Jetons</div>
+                    <div style="font-size:13px;color:var(--gray)">Gère le solde boutique (€) ou les jetons Mini-Jeux d'un client en 1 clic.</div>
                   </div>
                 </div>
-                <span class="badge-pill badge-active"><i></i> Monnaie du Site Active</span>
+                <select class="form-input" id="adminWalletTargetKind" style="max-width:210px;padding:7px 12px;font-size:13px;font-weight:700">
+                  <option value="wallet">Crédits Boutique (€)</option>
+                  <option value="tokens">Jetons Mini-Jeux</option>
+                </select>
               </div>
 
-              <div style="display:grid;grid-template-columns:1.8fr 1fr 1.5fr auto;gap:10px;align-items:center;flex-wrap:wrap">
-                <input class="form-input" id="adminWalletEmail" type="email" placeholder="Email du client (ex: client@gmail.com)">
-                <input class="form-input" id="adminWalletAmount" type="number" step="0.5" min="0.5" placeholder="Montant en € (ex: 30)">
-                <input class="form-input" id="adminWalletReason" type="text" placeholder="Motif (ex: Remboursement GTA 6)" value="Remboursement commande">
-                <button type="button" class="btn-blue" id="adminWalletSubmitBtn" onclick="submitAdminWalletCredit()" style="background:#16A34A;border-color:#15803D;white-space:nowrap">
-                  <span>⚡ Créditer le client</span>
-                </button>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;align-items:center">
+                <input class="form-input" id="adminWalletEmail" type="email" placeholder="Email du client">
+                <input class="form-input" id="adminWalletAmount" type="number" step="0.5" min="0.5" placeholder="Montant (€ ou Jetons)">
+                <input class="form-input" id="adminWalletReason" type="text" placeholder="Motif" value="Ajustement Admin">
+                <div style="display:flex;gap:8px">
+                  <button type="button" class="btn-blue" id="adminWalletAddBtn" onclick="submitAdminWalletCredit('add')" style="flex:1;background:linear-gradient(135deg,#22C55E,#16A34A);border:none;white-space:nowrap">
+                    <span>+ Ajouter</span>
+                  </button>
+                  <button type="button" class="btn-blue" id="adminWalletRemoveBtn" onclick="submitAdminWalletCredit('remove')" style="flex:1;background:linear-gradient(135deg,#EF4444,#DC2626);border:none;white-space:nowrap">
+                    <span>- Retirer</span>
+                  </button>
+                </div>
               </div>
               <div id="adminWalletFeedback" style="margin-top:12px;font-size:13px;font-weight:600;display:none"></div>
             </div>
@@ -4892,19 +4900,22 @@ html[data-theme="dark"] .toast.toast-err {
     `).join('');
   }
 
-  // ─── ADMIN WALLET REFUND ───
-  window.submitAdminWalletCredit = async function() {
+  // ─── ADMIN WALLET & TOKENS ADJUSTMENT (+/-) ───
+  window.submitAdminWalletCredit = async function(operation = 'add') {
+    const kindEl = document.getElementById('adminWalletTargetKind');
     const emailInput = document.getElementById('adminWalletEmail');
     const amountInput = document.getElementById('adminWalletAmount');
     const reasonInput = document.getElementById('adminWalletReason');
     const feedback = document.getElementById('adminWalletFeedback');
-    const btn = document.getElementById('adminWalletSubmitBtn');
+    const addBtn = document.getElementById('adminWalletAddBtn');
+    const remBtn = document.getElementById('adminWalletRemoveBtn');
     const adminKey = (document.getElementById('adminKeyInput')?.value || '').trim() ||
                      sessionStorage.getItem('yonix_admin_key') || localStorage.getItem('yonix_admin_key') || '';
 
+    const kind = kindEl?.value === 'tokens' ? 'tokens' : 'wallet';
     const targetEmail = (emailInput?.value || '').trim();
     const amount = parseFloat(amountInput?.value);
-    const reason = (reasonInput?.value || '').trim() || 'Remboursement commande';
+    const reason = (reasonInput?.value || '').trim() || (operation === 'remove' ? 'Retrait Admin' : 'Crédit Admin');
 
     if (!targetEmail || !targetEmail.includes('@')) {
       feedback.style.display = 'block';
@@ -4915,25 +4926,24 @@ html[data-theme="dark"] .toast.toast-err {
     if (isNaN(amount) || amount <= 0) {
       feedback.style.display = 'block';
       feedback.style.color = '#EF4444';
-      feedback.textContent = 'Entre un montant supérieur à 0€.';
+      feedback.textContent = 'Entre un montant supérieur à 0.';
       return;
     }
 
-    btn.disabled = true;
-    btn.textContent = 'Crédit en cours…';
+    if (addBtn) addBtn.disabled = true;
+    if (remBtn) remBtn.disabled = true;
     feedback.style.display = 'none';
 
     try {
-      const res = await apiFetch('/api/account/orders', {
+      const url = kind === 'tokens' ? '/api/minigames' : '/api/account/orders';
+      const payload = kind === 'tokens'
+        ? { action: 'admin_adjust_tokens', adminKey, targetEmail, amountTokens: Math.floor(amount), operation, reason }
+        : { action: 'admin_credit_wallet', adminKey, targetEmail, amount, operation, reason };
+
+      const res = await apiFetch(url, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          action: 'admin_credit_wallet',
-          adminKey,
-          targetEmail,
-          amount,
-          reason
-        })
+        body: JSON.stringify(payload)
       });
       const data = await res.json();
       if (res.ok && data.ok) {
@@ -4941,23 +4951,23 @@ html[data-theme="dark"] .toast.toast-err {
         feedback.style.color = '#16A34A';
         feedback.textContent = `✓ ${data.message}`;
         amountInput.value = '';
-        if (targetEmail.toLowerCase() === currentEmail.toLowerCase()) {
+        if (kind === 'wallet' && targetEmail.toLowerCase() === currentEmail.toLowerCase()) {
           currentProfile.walletBalance = data.newBalance;
           renderProfileUI();
         }
-        toast(`Solde de ${targetEmail} crédité de +${amount.toFixed(2)}€ ✓`);
+        toast(data.message || 'Solde mis à jour ✓');
       } else {
         feedback.style.display = 'block';
         feedback.style.color = '#EF4444';
-        feedback.textContent = data.error || 'Erreur lors du crédit.';
+        feedback.textContent = data.error || 'Erreur lors de la mise à jour.';
       }
     } catch (err) {
       feedback.style.display = 'block';
       feedback.style.color = '#EF4444';
       feedback.textContent = 'Erreur réseau.';
     } finally {
-      btn.disabled = false;
-      btn.textContent = '⚡ Créditer le client';
+      if (addBtn) addBtn.disabled = false;
+      if (remBtn) remBtn.disabled = false;
     }
   };
 

@@ -229,6 +229,101 @@ html[data-theme="light"] .mg-card {
   color: #94A3B8;
 }
 
+/* Category Headers & Dedicated Miaouss Boxes Category Card */
+.mg-cat-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.mg-cat-head h2 {
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.mg-cat-tag {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--bx-blue-soft);
+  border: 1px solid rgba(78, 124, 255, 0.32);
+  color: var(--bx-blue-ink);
+  font-size: 11px;
+  font-weight: 800;
+}
+.mg-boxes-banner {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 152px 1fr auto;
+  align-items: center;
+  gap: 20px;
+  padding: 16px 20px;
+  border-radius: 24px;
+  margin-bottom: 24px;
+  background: linear-gradient(150deg, #0B142C 0%, #13224A 100%);
+  border: 1px solid rgba(245, 158, 11, 0.42);
+  box-shadow: 0 18px 42px -12px rgba(15, 23, 42, 0.42), 0 0 28px rgba(245, 158, 11, 0.14);
+  color: #F8FAFC;
+  text-decoration: none;
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, box-shadow 0.24s ease;
+}
+.mg-boxes-banner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(320px 200px at 12% 50%, rgba(245, 158, 11, 0.24), transparent 72%),
+              radial-gradient(280px 180px at 88% 30%, rgba(78, 124, 255, 0.20), transparent 72%);
+}
+.mg-boxes-banner:hover {
+  transform: translateY(-3px);
+  border-color: rgba(251, 191, 36, 0.78);
+  box-shadow: 0 24px 50px -12px rgba(245, 158, 11, 0.30);
+}
+.mg-boxes-art {
+  position: relative;
+  width: 152px;
+  height: 152px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #081126;
+  flex-shrink: 0;
+}
+.mg-boxes-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mg-boxes-banner:hover .mg-boxes-art img { transform: scale(1.06); }
+.mg-boxes-cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 42px;
+  padding: 0 20px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #F59E0B, #EA580C);
+  border: 1px solid rgba(253, 224, 71, 0.55);
+  color: #FFFFFF;
+  font-size: 13.5px;
+  font-weight: 800;
+  white-space: nowrap;
+  box-shadow: 0 10px 24px rgba(245, 158, 11, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+@media (max-width: 720px) {
+  .mg-boxes-banner { grid-template-columns: 1fr; text-align: center; justify-items: center; gap: 14px; padding: 16px; }
+  .mg-boxes-art { width: 168px; height: 168px; }
+  .mg-boxes-cta { width: 100%; }
+}
+
 /* Interactive Game Arena */
 .mg-arena {
   border-radius: 26px;
@@ -288,20 +383,67 @@ html[data-theme="light"] .mg-card {
   gap: 6px;
 }
 .mg-mini-btn {
-  padding: 6px 10px;
-  border-radius: 10px;
+  height: 34px;
+  padding: 0 13px;
+  border-radius: 999px;
   border: 1px solid var(--bx-border);
   background: var(--bx-pill-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   color: var(--bx-ink);
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
   cursor: pointer;
-  transition: border-color 0.16s ease, background 0.16s ease;
+  transition: border-color 0.16s ease, background 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
 }
-.mg-mini-btn:hover, .mg-mini-btn.active {
+.mg-mini-btn:hover:not(:disabled), .mg-mini-btn.active {
   background: var(--bx-blue-soft);
   border-color: rgba(78, 124, 255, 0.55);
   color: var(--bx-blue-ink);
+  transform: translateY(-1px);
+}
+.mg-close-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--bx-border);
+  background: var(--bx-pill-bg);
+  color: var(--bx-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+.mg-close-btn:hover {
+  background: var(--bx-blue-soft);
+  border-color: rgba(78, 124, 255, 0.5);
+  transform: rotate(90deg);
+}
+#bankTabsBar {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  width: 100% !important;
+  gap: 4px !important;
+}
+#bankTabsBar > .bx-cat-btn {
+  width: 100%;
+  height: 38px;
+  padding: 0 10px !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  border-radius: 13px !important;
+  text-align: center;
+  border: none;
+  cursor: pointer;
 }
 .mg-seg-row {
   display: flex;
@@ -311,19 +453,35 @@ html[data-theme="light"] .mg-card {
 .mg-seg-btn {
   flex: 1;
   min-width: 70px;
-  padding: 8px 10px;
-  border-radius: 12px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
   border: 1px solid var(--bx-border);
   background: var(--bx-pill-bg);
   color: var(--bx-muted);
   font-size: 12.5px;
   font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
+  transition: all 0.18s ease;
+}
+.mg-seg-btn:hover:not(:disabled) {
+  border-color: rgba(78, 124, 255, 0.4);
+  color: var(--bx-ink);
 }
 .mg-seg-btn.active {
-  background: linear-gradient(135deg, rgba(78, 124, 255, 0.22), rgba(37, 99, 235, 0.14));
-  border-color: rgba(78, 124, 255, 0.52);
+  background: linear-gradient(165deg, rgba(224, 238, 255, 0.92), rgba(78, 124, 255, 0.24));
+  border-color: rgba(78, 124, 255, 0.56);
   color: var(--bx-blue-ink);
+  box-shadow: 0 6px 16px rgba(78, 124, 255, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+html[data-theme="dark"] .mg-seg-btn.active {
+  background: linear-gradient(165deg, rgba(78, 124, 255, 0.32), rgba(37, 99, 235, 0.18));
+  border-color: rgba(147, 197, 253, 0.48);
+  color: #93C5FD;
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.28);
 }
 .mg-play-btn {
   width: 100%;
@@ -682,12 +840,32 @@ dialog.mg-dlg::backdrop { background: var(--bx-backdrop); backdrop-filter: blur(
     <div class="mg-hero-actions">
       <button type="button" class="bx-btn-coral" onclick="openBankModal('topup')">Recharger (Stripe)</button>
       <button type="button" class="bx-btn-ghost" onclick="openBankModal('withdraw')">Retirer / Convertir</button>
-      <a href="/boxes" class="bx-btn-ghost">Miaouss Boxes</a>
     </div>
   </section>
 
+  <div class="mg-cat-head">
+    <h2><span>Mini-Jeux</span> <span class="mg-cat-tag">4 Jeux</span></h2>
+  </div>
+
   <!-- 4 Custom Illustrated Cards -->
   <section class="mg-grid" id="gamesGrid" aria-label="Sélection des mini-jeux"></section>
+
+  <!-- Dedicated Miaouss Boxes Category with Generated Illustration -->
+  <div class="mg-cat-head">
+    <h2><span>Miaouss Boxes</span> <span class="mg-cat-tag">Coffres &amp; Lots</span></h2>
+  </div>
+  <a href="/boxes" class="mg-boxes-banner" aria-label="Accéder aux Miaouss Boxes">
+    <div class="mg-boxes-art">
+      <img src="/logos/minijeux/boxes.webp" alt="Miaouss Boxes">
+      <span class="mg-card-status"><i></i> Disponible</span>
+    </div>
+    <div style="position:relative;min-width:0">
+      <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:#FBBF24;margin-bottom:4px">Catégorie Box Opening</div>
+      <div style="font-size:21px;font-weight:900;letter-spacing:-0.02em;color:#FFFFFF;margin-bottom:5px">Miaouss Boxes</div>
+      <div style="font-size:13px;color:#CBD5E1;line-height:1.45">Ouvre nos coffres 3D et remporte des abonnements officiels ou crédits boutique Yonix.</div>
+    </div>
+    <span class="mg-boxes-cta">Ouvrir les Boxes</span>
+  </a>
 
   <!-- Interactive Game Stage -->
   <section class="mg-arena" id="arenaSection">
@@ -721,13 +899,15 @@ dialog.mg-dlg::backdrop { background: var(--bx-backdrop); backdrop-filter: blur(
       <img src="/logos/miaouss/miaouss-coins.png" alt="" style="width:28px;height:28px;object-fit:contain">
       <h2 id="bankModalTitle" style="font-size:18px;font-weight:900">Banque Jetons</h2>
     </div>
-    <button type="button" class="mg-mini-btn" onclick="document.getElementById('bankModal').close()">Fermer</button>
+    <button type="button" class="mg-close-btn" onclick="document.getElementById('bankModal').close()" aria-label="Fermer">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
   </div>
 
-  <div class="ynx-glass-bar" id="bankTabsBar" style="width:100%;margin-bottom:14px">
+  <div class="ynx-glass-bar" id="bankTabsBar" style="margin-bottom:14px">
     <button type="button" class="bx-cat-btn active" data-btab="topup" onclick="switchBankTab('topup')">Recharger</button>
     <button type="button" class="bx-cat-btn" data-btab="convert" onclick="switchBankTab('convert')">Boutique</button>
-    <button type="button" class="bx-cat-btn" data-btab="withdraw" onclick="switchBankTab('withdraw')">Retrait Ticket</button>
+    <button type="button" class="bx-cat-btn" data-btab="withdraw" onclick="switchBankTab('withdraw')">Retrait</button>
   </div>
 
   <div id="bankBody"></div>
@@ -831,10 +1011,11 @@ dialog.mg-dlg::backdrop { background: var(--bx-backdrop); backdrop-filter: blur(
   };
 
   function adjustBet(factorOrVal, isAbsolute = false) {
-    const maxB = userState ? Math.min(cfg.limits.maxBet, Math.max(cfg.limits.minBet, userState.tokensBalance || cfg.limits.minBet)) : cfg.limits.maxBet;
+    const minB = cfg?.limits?.minBet || 10;
+    const maxB = cfg?.limits?.maxBet || 50000;
     let next = isAbsolute ? factorOrVal : Math.floor(betTokens * factorOrVal);
-    if (!Number.isFinite(next)) next = cfg.limits.minBet;
-    betTokens = Math.max(cfg.limits.minBet, Math.min(maxB, Math.floor(next)));
+    if (!Number.isFinite(next)) next = minB;
+    betTokens = Math.max(minB, Math.min(maxB, Math.floor(next)));
     renderControls();
   }
 
@@ -844,17 +1025,14 @@ dialog.mg-dlg::backdrop { background: var(--bx-backdrop); backdrop-filter: blur(
       <div>
         <div class="mg-field-lbl">
           <span>Mise (Jetons)</span>
-          <span style="color:var(--bx-blue-ink)">${eurVal} €</span>
+          <span id="mgBetEurLbl" style="color:var(--bx-blue-ink)">${eurVal} €</span>
         </div>
         <div class="mg-bet-box">
           <img src="/logos/miaouss/miaouss-coins.png" alt="" style="width:18px;height:18px;object-fit:contain">
           <input type="number" id="mgBetInput" min="10" max="50000" step="10" value="${betTokens}" ${locked ? 'disabled' : ''}>
         </div>
         <div class="mg-chip-row" style="margin-top:8px">
-          <button type="button" class="mg-mini-btn" ${locked ? 'disabled' : ''} onclick="window.__mgBet(10, true)">10</button>
-          <button type="button" class="mg-mini-btn" ${locked ? 'disabled' : ''} onclick="window.__mgBet(50, true)">50</button>
-          <button type="button" class="mg-mini-btn" ${locked ? 'disabled' : ''} onclick="window.__mgBet(100, true)">100</button>
-          <button type="button" class="mg-mini-btn" ${locked ? 'disabled' : ''} onclick="window.__mgBet(500, true)">500</button>
+          ${[10, 50, 100, 500].map((v) => `<button type="button" class="mg-mini-btn ${betTokens === v ? 'active' : ''}" ${locked ? 'disabled' : ''} onclick="window.__mgBet(${v}, true)">${v}</button>`).join('')}
           <button type="button" class="mg-mini-btn" ${locked ? 'disabled' : ''} onclick="window.__mgBet(0.5)">1/2</button>
           <button type="button" class="mg-mini-btn" ${locked ? 'disabled' : ''} onclick="window.__mgBet(2)">2x</button>
         </div>
@@ -945,8 +1123,16 @@ dialog.mg-dlg::backdrop { background: var(--bx-backdrop); backdrop-filter: blur(
 
     const inp = document.getElementById('mgBetInput');
     if (inp) {
+      inp.oninput = () => {
+        const raw = Math.floor(Number(inp.value) || 0);
+        if (raw >= (cfg?.limits?.minBet || 10)) {
+          betTokens = Math.min(cfg?.limits?.maxBet || 50000, raw);
+          const lbl = document.getElementById('mgBetEurLbl');
+          if (lbl) lbl.textContent = (betTokens / 100).toFixed(2).replace('.', ',') + ' €';
+        }
+      };
       inp.onchange = () => {
-        betTokens = Math.max(cfg.limits.minBet, Math.min(cfg.limits.maxBet, Math.floor(Number(inp.value) || 10)));
+        betTokens = Math.max(cfg?.limits?.minBet || 10, Math.min(cfg?.limits?.maxBet || 50000, Math.floor(Number(inp.value) || 10)));
         renderControls();
       };
     }
@@ -1189,7 +1375,16 @@ dialog.mg-dlg::backdrop { background: var(--bx-backdrop); backdrop-filter: blur(
     const admHost = document.getElementById('adminTicketsHost');
     if (admPanel && admHost && Array.isArray(adminTickets)) {
       admPanel.style.display = 'block';
-      admHost.innerHTML = adminTickets.length
+      const adjBar = `
+        <div style="display:grid;grid-template-columns:1.5fr 1fr 1fr auto auto;gap:8px;align-items:center;margin-bottom:12px;padding:12px;border-radius:16px;background:var(--bx-surface);border:1px solid var(--bx-border)">
+          <input type="email" class="mg-input" id="mgAdmTokEmail" placeholder="Email joueur">
+          <input type="number" class="mg-input" id="mgAdmTokAmt" min="1" step="50" placeholder="Jetons (ex: 500)">
+          <input type="text" class="mg-input" id="mgAdmTokReason" placeholder="Motif" value="Ajustement Admin">
+          <button type="button" class="mg-mini-btn" style="background:rgba(22,163,74,0.16);border-color:rgba(22,163,74,0.45);color:#16A34A;height:38px" onclick="window.__adminTokensOp('add')">+ Ajouter</button>
+          <button type="button" class="mg-mini-btn" style="background:rgba(220,38,38,0.14);border-color:rgba(220,38,38,0.42);color:#DC2626;height:38px" onclick="window.__adminTokensOp('remove')">- Retirer</button>
+        </div>
+      `;
+      const rowsHtml = adminTickets.length
         ? adminTickets.slice(0, 20).map((t) => `
           <div class="mg-log-row">
             <span><b>${esc(t.id)}</b> · ${esc(t.email)} · ${t.amountTokens} J (${Number(t.amountEur).toFixed(2)} €) · ${esc(t.method)} : <code>${esc(t.destination)}</code></span>
@@ -1202,8 +1397,23 @@ dialog.mg-dlg::backdrop { background: var(--bx-backdrop); backdrop-filter: blur(
           </div>
         `).join('')
         : '<div style="color:var(--bx-muted);font-size:13px">Aucun ticket de retrait.</div>';
+      admHost.innerHTML = adjBar + rowsHtml;
     }
   }
+
+  window.__adminTokensOp = async (operation) => {
+    const targetEmail = (document.getElementById('mgAdmTokEmail')?.value || '').trim();
+    const amountTokens = Math.floor(Number(document.getElementById('mgAdmTokAmt')?.value || 0));
+    const reason = (document.getElementById('mgAdmTokReason')?.value || '').trim();
+    const d = await apiPost({ action: 'admin_adjust_tokens', targetEmail, amountTokens, operation, reason });
+    if (!d) return;
+    if (userState && targetEmail.toLowerCase() === String(userState.email || '').toLowerCase()) {
+      userState.tokensBalance = d.tokensBalance;
+      syncHeaderStats();
+    }
+    toast(d.message || 'Solde jetons mis à jour ✓');
+    renderFeeds();
+  };
 
   window.__adminResolve = async (ticketId, decision) => {
     const d = await apiPost({ action: 'admin_resolve_ticket', ticketId, decision });
@@ -1321,14 +1531,21 @@ dialog.mg-dlg::backdrop { background: var(--bx-backdrop); backdrop-filter: blur(
   // Bank Modal
   window.openBankModal = function (tab = 'topup') {
     activeBankTab = tab;
+    const dlg = document.getElementById('bankModal');
+    if (dlg && !dlg.open) dlg.showModal();
     switchBankTab(tab);
-    document.getElementById('bankModal').showModal();
+    requestAnimationFrame(() => {
+      window.YonixSyncGlider?.(document.getElementById('bankTabsBar'), 'button.active', false);
+    });
   };
 
   window.switchBankTab = function (tab) {
     activeBankTab = tab;
+    const bar = document.getElementById('bankTabsBar');
     document.querySelectorAll('#bankTabsBar .bx-cat-btn').forEach((b) => b.classList.toggle('active', b.dataset.btab === tab));
-    window.YonixSyncGlider?.(document.getElementById('bankTabsBar'), 'button.active', true);
+    requestAnimationFrame(() => {
+      window.YonixSyncGlider?.(bar, 'button.active', true);
+    });
 
     const body = document.getElementById('bankBody');
     if (!userState) {

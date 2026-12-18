@@ -124,6 +124,49 @@ export default async function handler(req, res) {
   const body = req.body || {};
   const action = String(body.action || '').trim();
 
+  // ── ADMIN: ADJUST USER TOKENS (+/-) ──
+  if (action === 'admin_adjust_tokens') {
+    if (!isAuthorizedAdmin(authEmail, body.adminKey || req.headers['x-admin-key'])) {
+      return res.status(403).json({ error: 'Accès administrateur requis.' });
+    }
+    const targetEmail = String(body.targetEmail || '').toLowerCase().trim();
+    const operation = body.operation === 'remove' || body.operation === 'subtract' ? 'remove' : 'add';
+    const amountTokens = Math.floor(Number(body.amountTokens));
+    const reason = String(body.reason || (operation === 'remove' ? 'Retrait Admin' : 'Crédit Admin')).trim().slice(0, 120);
+    if (!targetEmail || !targetEmail.includes('@')) {
+      return res.status(400).json({ error: 'Adresse email du client invalide.' });
+    }
+    if (!Number.isFinite(amountTokens) || amountTokens <= 0) {
+      return res.status(400).json({ error: 'Montant de jetons invalide.' });
+    }
+
+    return withMiniLock(targetEmail, async () => {
+      const ust = await getMiniUserState(targetEmail);
+      const prev = ust.tokensBalance;
+      ust.tokensBalance = operation === 'remove'
+        ? Math.max(0, prev - amountTokens)
+        : prev + amountTokens;
+      const delta = ust.tokensBalance - prev;
+      ust.history.unshift({
+        id: 'adm_' + crypto.randomBytes(4).toString('hex'),
+        game: `${operation === 'remove' ? 'Retrait' : 'Ajout'} Admin (${reason})`,
+        betTokens: delta < 0 ? Math.abs(delta) : 0,
+        payoutTokens: delta > 0 ? delta : 0,
+        mult: 1,
+        createdAt: new Date().toISOString(),
+      });
+      await saveMiniUserState(targetEmail, ust);
+      return res.status(200).json({
+        ok: true,
+        email: targetEmail,
+        operation,
+        deltaTokens: delta,
+        tokensBalance: ust.tokensBalance,
+        message: `Jetons de ${targetEmail} : ${delta >= 0 ? '+' : ''}${delta} J -> ${ust.tokensBalance} Jetons`,
+      });
+    });
+  }
+
   // ── ADMIN: RESOLVE WITHDRAWAL TICKET ──
   if (action === 'admin_resolve_ticket') {
     if (!isAuthorizedAdmin(authEmail, body.adminKey || req.headers['x-admin-key'])) {

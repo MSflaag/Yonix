@@ -824,7 +824,8 @@ export default async function handler(req, res) {
       if (action === 'admin_credit_wallet') {
         const targetEmail = String(body.targetEmail || '').toLowerCase().trim();
         const amount = parseFloat(body.amount);
-        const reason = String(body.reason || 'Remboursement commande').trim();
+        const operation = body.operation === 'remove' || body.operation === 'subtract' ? 'remove' : 'add';
+        const reason = String(body.reason || (operation === 'remove' ? 'Ajustement / Retrait solde' : 'Remboursement commande')).trim();
 
         if (!targetEmail || !targetEmail.includes('@')) {
           return res.status(400).json({ error: 'Adresse email du client invalide.' });
@@ -835,7 +836,9 @@ export default async function handler(req, res) {
 
         const { profile: targetProfile, cards: targetCards, stripeCust } = await getOrCreateProfileData(targetEmail);
         const currentBalance = parseFloat(targetProfile.walletBalance || 0);
-        const newBalance = parseFloat((currentBalance + amount).toFixed(2));
+        const rawNext = operation === 'remove' ? (currentBalance - amount) : (currentBalance + amount);
+        const newBalance = Math.max(0, parseFloat(rawNext.toFixed(2)));
+        const delta = parseFloat((newBalance - currentBalance).toFixed(2));
 
         await persistProfileData(targetEmail, {
           ...targetProfile,
@@ -843,17 +846,19 @@ export default async function handler(req, res) {
         }, targetCards, stripeCust);
 
         try {
+          const sign = delta >= 0 ? '+' : '';
           await sendOwnerDM(
-            `💰 **Remboursement / Crédit Portefeuille Effectué !**\n• Client : \`${targetEmail}\`\n• Montant : **+${amount.toFixed(2)}€**\n• Nouveau Solde : **${newBalance.toFixed(2)}€**\n• Motif : ${reason}`
+            `💰 **Ajustement Portefeuille Effectué (${operation === 'remove' ? 'Retrait' : 'Ajout'})**\n• Client : \`${targetEmail}\`\n• Variation : **${sign}${delta.toFixed(2)}€**\n• Nouveau Solde : **${newBalance.toFixed(2)}€**\n• Motif : ${reason}`
           );
         } catch (err) {}
 
         return res.status(200).json({
           ok: true,
           email: targetEmail,
-          addedAmount: amount,
+          operation,
+          addedAmount: delta,
           newBalance,
-          message: `Solde crédité avec succès ! Nouveau solde de ${targetEmail} : ${newBalance.toFixed(2)}€`
+          message: `Solde de ${targetEmail} mis à jour (${delta >= 0 ? '+' : ''}${delta.toFixed(2)}€) -> ${newBalance.toFixed(2)}€`
         });
       }
 

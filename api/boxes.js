@@ -5,6 +5,7 @@ import { getOrCreateProfileData, isAuthorizedAdmin } from './account/orders.js';
 import { validateCardInput } from './checkout.js';
 import { sendOwnerDM } from '../lib/notify.js';
 import { handleInventoryRequest } from '../lib/inventoryHandler.js';
+import { computeStreakState } from '../lib/streakStore.js';
 import {
   stripe,
   RARITIES,
@@ -234,6 +235,7 @@ export default async function handler(req, res) {
         dailyLimit: ust.dailyLimit,
         dailySpent: ust.dailySpent,
         walletBalance: Number(prof.profile?.walletBalance || 0),
+        streak: computeStreakState(prof.profile),
         savedCards: prof.cards || [],
         inventoryCount: (ust.inventory || []).filter((i) => i.status === 'available').length,
         history: (ust.history || []).slice(0, 20),

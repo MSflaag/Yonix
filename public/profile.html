@@ -2374,6 +2374,7 @@ html[data-theme="dark"] .toast.toast-err {
 
     <!-- MAIN TABS & PANELS -->
     <div id="mainContent" hidden>
+      <div id="profileStreakHost" style="margin-bottom:18px;"></div>
       <div class="tabs-bar" id="profileTabsBar" role="tablist">
         <div class="tabs-glider" id="profileTabsGlider" aria-hidden="true"></div>
         <button class="tab-btn active" data-tab="orders" role="tab" onclick="switchTab('orders', this)">
@@ -5007,6 +5008,33 @@ html[data-theme="dark"] .toast.toast-err {
       } catch (e) {}
 
       renderProfileUI();
+      if (data.streak) {
+        const mountStreak = () => {
+          const host = document.getElementById('profileStreakHost');
+          if (!host) return;
+          if (typeof window.YonixMountStreak !== 'function') {
+            setTimeout(mountStreak, 30);
+            return;
+          }
+          window.YonixMountStreak(host, data.streak, {
+            onClaimed(res) {
+              if (res && typeof res.newBalance === 'number') {
+                currentProfile.walletBalance = res.newBalance;
+                renderProfileUI();
+              }
+              const r = res?.reward || {};
+              const parts = [];
+              if (r.creditEur > 0) parts.push(`+${Number(r.creditEur).toFixed(2).replace('.', ',')} € crédit boutique`);
+              if (r.bonusSpin > 0) parts.push(`+${r.bonusSpin} tour bonus roulette`);
+              toast(`Jour ${r.day || ''} validé : ${parts.join(' & ') || 'Bonus récupéré'} ✓`);
+            },
+            onError(msg) {
+              toast(msg || 'Erreur lors de la récupération.', true);
+            },
+          });
+        };
+        mountStreak();
+      }
       document.getElementById('ordersContent').innerHTML = renderOrders(mergedOrders);
       renderPm();
 

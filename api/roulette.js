@@ -37,11 +37,14 @@ export async function getUserRouletteState(rawEmail) {
   const expiresAt = parseInt(mem.rouletteExpiresAt !== undefined ? mem.rouletteExpiresAt : (m.rouletteExpiresAt || '0'), 10) || 0;
   const usedRaw = mem.rouletteUsed !== undefined ? mem.rouletteUsed : m.rouletteUsed;
   const used = usedRaw === true || usedRaw === 'true';
+  const bonusSpins = Math.max(0, parseInt(mem.rouletteBonusSpins !== undefined ? mem.rouletteBonusSpins : (m.rouletteBonusSpins || '0'), 10) || 0);
 
   const now = Date.now();
   if (!code || !expiresAt || now >= expiresAt) {
     return {
       canSpin: true,
+      baseCanSpin: true,
+      bonusSpins,
       code: null,
       pct: 0,
       used: false,
@@ -52,7 +55,9 @@ export async function getUserRouletteState(rawEmail) {
   }
 
   return {
-    canSpin: false,
+    canSpin: bonusSpins > 0,
+    baseCanSpin: false,
+    bonusSpins,
     code: String(code).toLowerCase(),
     pct,
     used,
@@ -65,12 +70,16 @@ export async function getUserRouletteState(rawEmail) {
 async function persistRouletteState(rawEmail, state, existingStripeCust = null) {
   const key = String(rawEmail || '').toLowerCase().trim();
   const mem = localProfiles.get(key) || {};
+  const nextBonus = state.bonusSpins !== undefined
+    ? Math.max(0, parseInt(state.bonusSpins, 10) || 0)
+    : Math.max(0, parseInt(mem.rouletteBonusSpins || '0', 10) || 0);
   localProfiles.set(key, {
     ...mem,
     rouletteCode: state.code || '',
     roulettePct: state.pct || 0,
     rouletteExpiresAt: state.expiresAt || 0,
     rouletteUsed: Boolean(state.used),
+    rouletteBonusSpins: nextBonus,
   });
 
   if (stripe) {
@@ -90,6 +99,7 @@ async function persistRouletteState(rawEmail, state, existingStripeCust = null) 
             roulettePct: String(state.pct || 0),
             rouletteExpiresAt: String(state.expiresAt || 0),
             rouletteUsed: state.used ? 'true' : 'false',
+            rouletteBonusSpins: String(nextBonus),
           },
         });
       } catch (err) {
@@ -162,6 +172,8 @@ export default async function handler(req, res) {
     return res.status(200).json({
       ok: true,
       canSpin: state.canSpin,
+      baseCanSpin: Boolean(state.baseCanSpin),
+      bonusSpins: Number(state.bonusSpins || 0),
       code: state.code,
       pct: state.pct,
       used: state.used,
@@ -187,13 +199,16 @@ export default async function handler(req, res) {
       });
     }
 
-    // Spin the 24h Roulette
+    // Spin the 24h Roulette (or consume a Daily Streak bonus spin)
     const state = await getUserRouletteState(authEmail);
-    if (!state.canSpin && state.expiresAt && Date.now() < state.expiresAt) {
+    const hasBonus = Number(state.bonusSpins || 0) > 0;
+    if (!state.baseCanSpin && !hasBonus && state.expiresAt && Date.now() < state.expiresAt) {
       return res.status(400).json({
         ok: false,
-        error: 'Tu as déjà tourné la roulette aujourd\'hui. Réessaye après le compte à rebours de 24h.',
+        error: 'Tu as déjà tourné la roulette aujourd\'hui. Réessaye après le compte à rebours de 24h ou débloque un tour bonus avec ton Streak quotidien.',
         canSpin: false,
+        baseCanSpin: false,
+        bonusSpins: 0,
         code: state.code,
         pct: state.pct,
         used: state.used,
@@ -201,6 +216,8 @@ export default async function handler(req, res) {
         remainingMs: state.remainingMs,
       });
     }
+    const usedBonusSpin = !state.baseCanSpin && hasBonus;
+    const nextBonusSpins = usedBonusSpin ? Math.max(0, Number(state.bonusSpins) - 1) : Number(state.bonusSpins || 0);
 
     // Weighted random: 1%-5% = 85%, 6%-10% = 15% (progressively rarer)
     const roll = crypto.randomInt(0, 1000);
@@ -226,13 +243,17 @@ export default async function handler(req, res) {
         pct,
         expiresAt,
         used: false,
+        bonusSpins: nextBonusSpins,
       },
       state.stripeCust
     );
 
     return res.status(200).json({
       ok: true,
-      canSpin: false,
+      canSpin: nextBonusSpins > 0,
+      baseCanSpin: false,
+      bonusSpins: nextBonusSpins,
+      usedBonusSpin,
       code: newCode,
       pct,
       used: false,

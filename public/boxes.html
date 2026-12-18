@@ -369,6 +369,9 @@
     <span style="font-size:12px;color:var(--bx-muted)">Aucune ouverture récente — tente la première box !</span>
   </div>
 
+  <!-- Daily Streak Liquid Glass Card -->
+  <div id="boxesStreakHost" style="margin-bottom:18px;"></div>
+
   <!-- Featured Limited Edition Box -->
   <div id="featuredHost"></div>
 
@@ -527,6 +530,24 @@
         document.getElementById('navWalletValue').textContent = fmtEur(userState.walletBalance);
         document.getElementById('navInvCount').textContent = String(userState.inventoryCount || 0);
         if (userState.isAdmin) document.getElementById('navAdminBtn').style.display = 'inline-flex';
+        const streakHost = document.getElementById('boxesStreakHost');
+        if (streakHost && userState.streak && typeof window.YonixMountStreak === 'function') {
+          window.YonixMountStreak(streakHost, userState.streak, {
+            onClaimed(res) {
+              if (res && typeof res.newBalance === 'number') {
+                document.getElementById('navWalletValue').textContent = fmtEur(res.newBalance);
+              }
+              const r = res?.reward || {};
+              const parts = [];
+              if (r.creditEur > 0) parts.push(`+${Number(r.creditEur).toFixed(2).replace('.', ',')} € crédit boutique`);
+              if (r.bonusSpin > 0) parts.push(`+${r.bonusSpin} tour bonus roulette`);
+              window.BoxFX?.toast?.(`Jour ${r.day || ''} validé : ${parts.join(' & ') || 'Bonus récupéré'} ✓`);
+            },
+            onError(msg) {
+              window.BoxFX?.toast?.(msg || 'Erreur.', true);
+            },
+          });
+        }
       }
 
       const feat = allBoxes.find((b) => b.featured) || allBoxes[0];

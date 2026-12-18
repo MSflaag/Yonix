@@ -244,9 +244,330 @@
         color: #F8FAFC !important;
         box-shadow: 0 18px 46px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
       }
+
+      /* Daily Streak Liquid Glass Widget (/profile & /boxes) */
+      .ynx-streak-card {
+        position: relative;
+        overflow: hidden;
+        padding: 18px 20px;
+        border-radius: 22px;
+        background: rgba(255, 255, 255, 0.78);
+        backdrop-filter: blur(24px) saturate(190%);
+        -webkit-backdrop-filter: blur(24px) saturate(190%);
+        border: 1px solid rgba(255, 255, 255, 0.92);
+        box-shadow: 0 16px 40px -12px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+        color: #0F172A;
+      }
+      html[data-theme="dark"] .ynx-streak-card {
+        background: rgba(18, 32, 68, 0.58);
+        border-color: rgba(255, 255, 255, 0.15);
+        box-shadow: 0 22px 52px -14px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+        color: #F8FAFC;
+      }
+      .ynx-streak-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 14px;
+      }
+      .ynx-streak-title-wrap {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        min-width: 0;
+      }
+      .ynx-streak-ico {
+        width: 42px;
+        height: 42px;
+        border-radius: 13px;
+        background: linear-gradient(145deg, rgba(78, 124, 255, 0.18), rgba(37, 99, 235, 0.08));
+        border: 1px solid rgba(78, 124, 255, 0.32);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .ynx-streak-ico img { width: 26px; height: 26px; object-fit: contain; }
+      .ynx-streak-h {
+        font-size: 15.5px;
+        font-weight: 800;
+        letter-spacing: -0.01em;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .ynx-streak-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 3px 10px;
+        border-radius: 999px;
+        background: rgba(78, 124, 255, 0.13);
+        border: 1px solid rgba(78, 124, 255, 0.32);
+        color: #1D4ED8;
+        font-size: 11.5px;
+        font-weight: 800;
+      }
+      html[data-theme="dark"] .ynx-streak-pill { color: #93C5FD; }
+      .ynx-streak-pill.is-bonus {
+        background: linear-gradient(135deg, rgba(78, 124, 255, 0.24), rgba(37, 99, 235, 0.18));
+        text-decoration: none;
+        cursor: pointer;
+      }
+      .ynx-streak-sub {
+        font-size: 12px;
+        color: #475569;
+        margin-top: 2px;
+      }
+      html[data-theme="dark"] .ynx-streak-sub { color: #94A3B8; }
+      .ynx-streak-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .ynx-streak-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        height: 38px;
+        padding: 0 16px;
+        border-radius: 999px;
+        border: 1px solid rgba(147, 197, 253, 0.55);
+        background: linear-gradient(135deg, #4E7CFF, #2563EB);
+        color: #FFFFFF;
+        font-size: 13px;
+        font-weight: 800;
+        cursor: pointer;
+        text-decoration: none;
+        box-shadow: 0 8px 20px rgba(78, 124, 255, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+        transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+      }
+      .ynx-streak-btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 10px 24px rgba(78, 124, 255, 0.42); }
+      .ynx-streak-btn:disabled {
+        background: rgba(148, 163, 184, 0.18);
+        border-color: rgba(148, 163, 184, 0.32);
+        color: #64748B;
+        box-shadow: none;
+        cursor: default;
+      }
+      html[data-theme="dark"] .ynx-streak-btn:disabled { color: #94A3B8; }
+      .ynx-streak-btn.is-ghost {
+        background: rgba(255, 255, 255, 0.72);
+        border-color: rgba(78, 124, 255, 0.32);
+        color: #1D4ED8;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      }
+      html[data-theme="dark"] .ynx-streak-btn.is-ghost {
+        background: rgba(78, 124, 255, 0.16);
+        border-color: rgba(147, 197, 253, 0.35);
+        color: #93C5FD;
+        box-shadow: none;
+      }
+      .ynx-streak-grid {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .ynx-streak-day {
+        position: relative;
+        padding: 12px 10px;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.62);
+        border: 1px solid rgba(15, 23, 42, 0.08);
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 5px;
+        transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+      }
+      html[data-theme="dark"] .ynx-streak-day {
+        background: rgba(15, 25, 52, 0.56);
+        border-color: rgba(255, 255, 255, 0.10);
+      }
+      .ynx-streak-day.is-claimed {
+        border-color: rgba(22, 163, 74, 0.36);
+        background: rgba(22, 163, 74, 0.08);
+      }
+      .ynx-streak-day.is-claimable {
+        background: linear-gradient(165deg, rgba(224, 238, 255, 0.92), rgba(78, 124, 255, 0.20));
+        border: 1.5px solid rgba(78, 124, 255, 0.65);
+        box-shadow: 0 10px 26px -8px rgba(78, 124, 255, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+        transform: translateY(-2px);
+      }
+      html[data-theme="dark"] .ynx-streak-day.is-claimable {
+        background: linear-gradient(165deg, rgba(78, 124, 255, 0.30), rgba(37, 99, 235, 0.16));
+        border-color: rgba(147, 197, 253, 0.68);
+        box-shadow: 0 12px 28px -8px rgba(37, 99, 235, 0.45);
+      }
+      .ynx-streak-dlabel {
+        font-size: 11px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: #64748B;
+      }
+      html[data-theme="dark"] .ynx-streak-dlabel { color: #94A3B8; }
+      .ynx-streak-day.is-claimable .ynx-streak-dlabel { color: #1D4ED8; }
+      html[data-theme="dark"] .ynx-streak-day.is-claimable .ynx-streak-dlabel { color: #93C5FD; }
+      .ynx-streak-dicon {
+        width: 30px;
+        height: 30px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #2563EB;
+      }
+      html[data-theme="dark"] .ynx-streak-dicon { color: #60A5FA; }
+      .ynx-streak-dicon img { width: 28px; height: 28px; object-fit: contain; }
+      .ynx-streak-dval {
+        font-size: 12.5px;
+        font-weight: 800;
+        line-height: 1.2;
+      }
+      .ynx-streak-dsub {
+        font-size: 10.5px;
+        color: #64748B;
+        line-height: 1.2;
+      }
+      html[data-theme="dark"] .ynx-streak-dsub { color: #94A3B8; }
+      .ynx-streak-dstat {
+        font-size: 10px;
+        font-weight: 800;
+        padding: 2px 7px;
+        border-radius: 999px;
+        margin-top: 2px;
+      }
+      .ynx-streak-day.is-claimed .ynx-streak-dstat { background: rgba(22, 163, 74, 0.14); color: #16A34A; }
+      .ynx-streak-day.is-claimable .ynx-streak-dstat { background: rgba(78, 124, 255, 0.18); color: #1D4ED8; }
+      html[data-theme="dark"] .ynx-streak-day.is-claimable .ynx-streak-dstat { color: #BFDBFE; }
+      .ynx-streak-day.is-locked .ynx-streak-dstat { background: rgba(148, 163, 184, 0.12); color: #64748B; }
+      @media (max-width: 680px) {
+        .ynx-streak-card { padding: 14px; border-radius: 18px; }
+        .ynx-streak-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+        .ynx-streak-day.is-day5 { grid-column: 1 / -1; }
+      }
     `;
     document.head.appendChild(st);
   }
+
+  function escHtml(s) {
+    return String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+
+  function getStoredAuthHeaders() {
+    const h = { 'Content-Type': 'application/json' };
+    try {
+      const t = localStorage.getItem('yonix_token') || sessionStorage.getItem('yonix_token');
+      const e = localStorage.getItem('yonix_email') || sessionStorage.getItem('yonix_email');
+      if (t) h['x-yonix-token'] = t;
+      if (e) h['x-yonix-email'] = e;
+    } catch (_) {}
+    return h;
+  }
+
+  window.YonixMountStreak = function (hostEl, initialStreak, opts = {}) {
+    if (!hostEl || !initialStreak) return;
+    let state = initialStreak;
+    let claiming = false;
+
+    const iconForKind = (kind) => {
+      if (kind === 'spin') {
+        return '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6.5 3.8"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>';
+      }
+      if (kind === 'jackpot') {
+        return '<svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18h18"/><path d="M5 14l2-8 5 4 5-4 2 8H5z"/></svg>';
+      }
+      return '<img src="/logos/miaouss/miaouss-coins.png" alt="">';
+    };
+
+    const render = () => {
+      const bonusCount = Number(state.bonusSpins || 0);
+      const total = Number(state.totalStreak || 0);
+      const best = Number(state.bestStreak || 0);
+      const canClaim = Boolean(state.canClaim);
+      const nextDay = Number(state.nextDay || 1);
+
+      const daysHtml = (state.days || []).map((d) => {
+        const cls = d.status === 'claimed' ? 'is-claimed' : d.status === 'claimable' ? 'is-claimable' : 'is-locked';
+        const stLabel = d.status === 'claimed' ? 'Validé' : d.status === 'claimable' ? 'Disponible' : 'À venir';
+        return `
+          <div class="ynx-streak-day ${cls} ${d.day === 5 ? 'is-day5' : ''}">
+            <span class="ynx-streak-dlabel">Jour ${d.day}</span>
+            <span class="ynx-streak-dicon">${iconForKind(d.kind)}</span>
+            <span class="ynx-streak-dval">${escHtml(d.title)}</span>
+            <span class="ynx-streak-dsub">${escHtml(d.subtitle)}</span>
+            <span class="ynx-streak-dstat">${stLabel}</span>
+          </div>
+        `;
+      }).join('');
+
+      hostEl.innerHTML = `
+        <section class="ynx-streak-card" aria-label="Bonus de connexion quotidienne">
+          <div class="ynx-streak-top">
+            <div class="ynx-streak-title-wrap">
+              <div class="ynx-streak-ico"><img src="/logos/miaouss/miaouss-coins.png" alt=""></div>
+              <div>
+                <div class="ynx-streak-h">
+                  <span>Streak quotidien</span>
+                  <span class="ynx-streak-pill">${total} jour${total > 1 ? 's' : ''}</span>
+                  ${bonusCount > 0 ? `<a href="/#roulette" class="ynx-streak-pill is-bonus">+${bonusCount} tour${bonusCount > 1 ? 's' : ''} roulette</a>` : ''}
+                </div>
+                <div class="ynx-streak-sub">Crédits boutique non misables · Record : ${best} j</div>
+              </div>
+            </div>
+            <div class="ynx-streak-actions">
+              ${bonusCount > 0 ? `<a href="/#roulette" class="ynx-streak-btn is-ghost">Tourner la roulette</a>` : ''}
+              <button type="button" class="ynx-streak-btn" id="ynxClaimStreakBtn" ${canClaim ? '' : 'disabled'}>
+                ${canClaim ? `Récupérer Jour ${nextDay}` : 'Récupéré aujourd’hui'}
+              </button>
+            </div>
+          </div>
+          <div class="ynx-streak-grid">${daysHtml}</div>
+        </section>
+      `;
+
+      const btn = hostEl.querySelector('#ynxClaimStreakBtn');
+      if (btn && canClaim) {
+        btn.onclick = async () => {
+          if (claiming) return;
+          claiming = true;
+          btn.disabled = true;
+          btn.textContent = 'Validation…';
+          try {
+            const r = await fetch('/api/account/orders', {
+              method: 'POST',
+              credentials: 'same-origin',
+              headers: getStoredAuthHeaders(),
+              body: JSON.stringify({ action: 'claim_streak' }),
+            });
+            const data = await r.json();
+            if (!r.ok || !data.ok) {
+              if (typeof opts.onError === 'function') opts.onError(data.error || 'Impossible de récupérer le bonus.');
+              if (data.streak) state = data.streak;
+              render();
+              return;
+            }
+            state = data.streak;
+            render();
+            if (typeof opts.onClaimed === 'function') opts.onClaimed(data);
+          } catch (_) {
+            if (typeof opts.onError === 'function') opts.onError('Erreur réseau.');
+            render();
+          } finally {
+            claiming = false;
+          }
+        };
+      }
+    };
+
+    render();
+  };
 
   function animateGlider(glider, container, targetEl, prevMap, animate) {
     if (!glider || !container || !targetEl || targetEl.offsetWidth === 0) return;

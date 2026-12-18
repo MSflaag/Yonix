@@ -8284,6 +8284,7 @@ html[data-theme="light"] .cube-tile img {
     </div>
   </div>
 
+  <div id="roulBonusHint" style="display:none;margin:0 auto 10px;padding:6px 12px;border-radius:999px;background:rgba(78,124,255,0.14);border:1px solid rgba(78,124,255,0.34);color:var(--blue);font-size:12px;font-weight:800;width:fit-content;">Tour bonus Streak disponible</div>
   <button type="button" class="roul-spin-btn" id="roulSpinBtn">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
     <span id="roulSpinBtnText">Lancer la roulette</span>
@@ -12177,10 +12178,23 @@ window.toast = toast;
     const resPct = document.getElementById('roulResultPct');
     const codeVal = document.getElementById('roulCodeVal');
     const timerEl = document.getElementById('roulTimerText');
+    const bonusHint = document.getElementById('roulBonusHint');
+    const bonusSpins = Number(st?.bonusSpins || 0);
+    const hasActiveCode = Boolean(st && st.code && st.expiresAt && Date.now() < st.expiresAt);
+    const canSpinNow = Boolean(st && (st.canSpin || bonusSpins > 0));
 
     if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
 
-    if (st && !st.canSpin && st.code && st.expiresAt && Date.now() < st.expiresAt) {
+    if (bonusHint) {
+      if (bonusSpins > 0) {
+        bonusHint.style.display = 'block';
+        bonusHint.textContent = `Tour${bonusSpins > 1 ? 's' : ''} bonus Streak disponible${bonusSpins > 1 ? 's' : ''} : ${bonusSpins}`;
+      } else {
+        bonusHint.style.display = 'none';
+      }
+    }
+
+    if (hasActiveCode && !canSpinNow) {
       if (spinBtn) spinBtn.style.display = 'none';
       if (resBox) resBox.style.display = 'block';
       if (resPct) resPct.textContent = st.used ? `Code utilisé (-${st.pct}%)` : `-${st.pct}% gagné !`;
@@ -12206,11 +12220,23 @@ window.toast = toast;
       timerInterval = setInterval(tick, 1000);
     } else {
       if (spinBtn) { spinBtn.style.display = 'inline-flex'; spinBtn.disabled = false; }
-      if (spinTxt) spinTxt.textContent = 'Lancer la roulette';
-      if (resBox) resBox.style.display = 'none';
+      if (spinTxt) {
+        spinTxt.textContent = (!st?.baseCanSpin && bonusSpins > 0)
+          ? `Lancer (Tour bonus · ${bonusSpins})`
+          : 'Lancer la roulette';
+      }
+      if (resBox) resBox.style.display = hasActiveCode ? 'block' : 'none';
+      if (hasActiveCode) {
+        if (resPct) resPct.textContent = st.used ? `Code utilisé (-${st.pct}%)` : `-${st.pct}% gagné !`;
+        if (codeVal) codeVal.textContent = st.code;
+      }
       if (navBtn && navLbl) {
-        navBtn.classList.remove('is-won');
-        navLbl.textContent = 'Roulette 24h';
+        navBtn.classList.toggle('is-won', Boolean((hasActiveCode && !st.used) || bonusSpins > 0));
+        if (bonusSpins > 0 && (!hasActiveCode || st.used)) {
+          navLbl.textContent = `Tour bonus (${bonusSpins})`;
+        } else {
+          navLbl.textContent = (hasActiveCode && !st.used) ? `-${st.pct}% actif` : 'Roulette 24h';
+        }
       }
     }
   }
@@ -12321,6 +12347,9 @@ window.toast = toast;
 
   renderWheelSvg();
   fetchRouletteState(true);
+  if (location.hash === '#roulette') {
+    setTimeout(() => { if (typeof window.openYonixRoulette === 'function') window.openYonixRoulette(); }, 500);
+  }
 })();
 
 

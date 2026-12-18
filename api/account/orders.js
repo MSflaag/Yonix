@@ -7,6 +7,7 @@ import crypto from 'crypto';
 import { findUserAccount, saveUserAccount, hashPassword, getAuthenticatedEmail } from '../auth/send-link.js';
 import { sendOwnerDM } from '../../lib/notify.js';
 import { handleAccountExtraOp } from '../../lib/accountExtras.js';
+import { computeStreakState, claimDailyStreak } from '../../lib/streakStore.js';
 
 const AUTH_SECRET = process.env.AUTH_SECRET || 'changeme-32-chars-secret-key-here';
 const ADMIN_SECRET = process.env.ADMIN_PASSWORD || process.env.ADMIN_SECRET || 'yonix-admin-2026';
@@ -345,6 +346,11 @@ export async function getOrCreateProfileData(email) {
     phoneVerified: mem.phoneVerified !== undefined ? mem.phoneVerified : (m.phoneVerified === 'true'),
     twoFactorPhone: mem.twoFactorPhone !== undefined ? mem.twoFactorPhone : (m.twoFactorPhone === 'true'),
     walletBalance: parseFloat(Number(mem.walletBalance !== undefined ? mem.walletBalance : (m.walletBalance || 0)).toFixed(2)),
+    streakLastDate: mem.streakLastDate !== undefined ? mem.streakLastDate : (m.streakLastDate || ''),
+    streakDay: parseInt(mem.streakDay !== undefined ? mem.streakDay : (m.streakDay || '0'), 10) || 0,
+    streakTotal: parseInt(mem.streakTotal !== undefined ? mem.streakTotal : (m.streakTotal || '0'), 10) || 0,
+    streakBest: parseInt(mem.streakBest !== undefined ? mem.streakBest : (m.streakBest || '0'), 10) || 0,
+    rouletteBonusSpins: Math.max(0, parseInt(mem.rouletteBonusSpins !== undefined ? mem.rouletteBonusSpins : (m.rouletteBonusSpins || '0'), 10) || 0),
     updatedAt: mem.updatedAt || m.updatedAt || null,
   };
 
@@ -385,6 +391,11 @@ export async function persistProfileData(email, profile, cards, stripeCust = nul
         phoneVerified: nextProfile.phoneVerified ? 'true' : 'false',
         twoFactorPhone: nextProfile.twoFactorPhone ? 'true' : 'false',
         walletBalance: String(nextProfile.walletBalance !== undefined ? nextProfile.walletBalance : '0'),
+        streakLastDate: String(nextProfile.streakLastDate || '').slice(0, 20),
+        streakDay: String(nextProfile.streakDay || 0),
+        streakTotal: String(nextProfile.streakTotal || 0),
+        streakBest: String(nextProfile.streakBest || 0),
+        rouletteBonusSpins: String(Math.max(0, parseInt(nextProfile.rouletteBonusSpins || 0, 10) || 0)),
         savedCardsJson: cardsJson,
         updatedAt,
         ...avatarChunks,
@@ -1172,6 +1183,18 @@ export default async function handler(req, res) {
       return res.status(401).json({ error: 'Tu dois être connecté pour modifier ton profil.' });
     }
 
+    if (action === 'claim_streak') {
+      const result = await claimDailyStreak({
+        email,
+        getOrCreateProfileData,
+        persistProfileData,
+      });
+      if (!result.ok) {
+        return res.status(result.status || 400).json({ error: result.error, streak: result.streak });
+      }
+      return res.status(200).json(result);
+    }
+
     const { profile, cards, stripeCust } = await getOrCreateProfileData(email);
 
     // ── Action : Modifier le profil (nom, pseudo Discord, bio, photo de profil) ──
@@ -1454,6 +1477,7 @@ export default async function handler(req, res) {
       isAdmin: isAuthorizedAdmin(email, null),
       walletBalance: Number(profile.walletBalance || 0),
       profile,
+      streak: computeStreakState(profile),
       cards,
       orders: directUserOrders,
     });
@@ -1484,6 +1508,7 @@ export default async function handler(req, res) {
       isAdmin: isAuthorizedAdmin(email, null),
       walletBalance: Number(profile.walletBalance || 0),
       profile,
+      streak: computeStreakState(profile),
       cards,
       orders,
     });
@@ -1494,6 +1519,7 @@ export default async function handler(req, res) {
       isAdmin: isAuthorizedAdmin(email, null),
       walletBalance: Number(profile.walletBalance || 0),
       profile,
+      streak: computeStreakState(profile),
       cards,
       orders: directUserOrders,
     });

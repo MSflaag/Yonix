@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>YONIX — Miaouss Boxes</title>
-<meta name="theme-color" content="#04100b">
+<meta name="theme-color" content="#FAFBFF">
 <link rel="icon" href="/favicon.ico?v=8" sizes="any">
 <link rel="apple-touch-icon" sizes="180x180" href="/logos/Yonix-192.png?v=8">
 <link rel="icon" type="image/png" href="/logos/Yonix-48.png?v=8">
@@ -38,9 +38,12 @@
   align-items: center;
   gap: 10px;
   padding: 10px 14px;
-  border-radius: 16px;
-  background: rgba(7, 25, 18, 0.85);
-  border: 1px solid var(--bx-border);
+  border-radius: 18px;
+  background: var(--bx-card);
+  backdrop-filter: var(--bx-blur);
+  -webkit-backdrop-filter: var(--bx-blur);
+  border: 1px solid var(--bx-border-glass);
+  box-shadow: var(--bx-shadow);
   margin-bottom: 22px;
   overflow-x: auto;
   scrollbar-width: none;
@@ -52,49 +55,55 @@
   gap: 6px;
   padding: 4px 10px;
   border-radius: 999px;
-  background: rgba(16, 185, 129, 0.14);
-  border: 1px solid rgba(16, 185, 129, 0.34);
-  color: #34D399;
+  background: rgba(37, 99, 235, 0.12);
+  border: 1px solid rgba(78, 124, 255, 0.34);
+  color: var(--bx-blue);
   font-size: 11px;
   font-weight: 800;
   flex-shrink: 0;
 }
-.bx-live-tag i { width: 7px; height: 7px; border-radius: 50%; background: #34D399; box-shadow: 0 0 8px #34D399; }
+.bx-live-tag i { width: 7px; height: 7px; border-radius: 50%; background: var(--bx-blue); box-shadow: 0 0 8px rgba(78,124,255,0.65); }
 .bx-drop-chip {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   padding: 5px 11px;
   border-radius: 12px;
-  background: var(--rbg, rgba(255,255,255,0.04));
-  border: 1px solid var(--rc, var(--bx-border));
+  background: var(--rbg, rgba(255,255,255,0.75));
+  border: 1px solid color-mix(in srgb, var(--rc, #94A3B8) 32%, transparent);
   font-size: 12px;
   white-space: nowrap;
   flex-shrink: 0;
 }
 .bx-drop-chip img { width: 20px; height: 20px; object-fit: contain; border-radius: 5px; }
 
-/* Featured Hero Box Card (Reference Screenshot 1) */
+/* Featured Hero Box Card — Liquid Glass Blanc/Bleu */
 .bx-featured {
   display: grid;
   grid-template-columns: auto 1fr;
   align-items: center;
   gap: 28px;
   padding: 26px 30px;
-  border-radius: 22px;
-  background: radial-gradient(circle at 88% 50%, rgba(16, 185, 129, 0.18), transparent 55%),
-              linear-gradient(135deg, #061820, #071912 60%, #091d14);
-  border: 1px solid rgba(52, 211, 153, 0.25);
-  box-shadow: 0 22px 55px rgba(0,0,0,0.5);
+  border-radius: 24px;
+  background: radial-gradient(circle at 88% 42%, rgba(78, 124, 255, 0.18), transparent 56%),
+              rgba(255, 255, 255, 0.80);
+  backdrop-filter: var(--bx-blur);
+  -webkit-backdrop-filter: var(--bx-blur);
+  border: 1px solid var(--bx-border-glass);
+  box-shadow: var(--bx-shadow);
   margin-bottom: 24px;
-  transition: border-color 0.25s ease, transform 0.25s ease;
+  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
 }
-.bx-featured:hover { border-color: rgba(255, 107, 74, 0.55); transform: translateY(-2px); }
+.bx-featured:hover {
+  border-color: var(--bx-border-glow);
+  transform: translateY(-2px);
+  box-shadow: 0 24px 56px rgba(37, 99, 235, 0.16), inset 0 1px 0 rgba(255,255,255,1);
+}
 .bx-featured-art {
   width: 148px;
   height: 148px;
   object-fit: contain;
-  filter: drop-shadow(0 16px 26px rgba(0,0,0,0.65));
+  filter: drop-shadow(0 16px 24px rgba(15, 23, 42, 0.22));
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .bx-featured:hover .bx-featured-art { transform: scale(1.06) translateY(-4px); }
@@ -102,11 +111,11 @@
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.08em;
-  color: #FBBF24;
+  color: var(--bx-blue);
   text-transform: uppercase;
   margin-bottom: 6px;
 }
-.bx-featured h2 { font-size: clamp(22px, 3vw, 30px); font-weight: 900; margin-bottom: 6px; }
+.bx-featured h2 { font-size: clamp(22px, 3vw, 30px); font-weight: 900; margin-bottom: 6px; color: var(--bx-ink); }
 .bx-featured p { font-size: 14px; color: var(--bx-muted); margin-bottom: 14px; }
 .bx-mini-icons {
   display: flex;
@@ -118,9 +127,10 @@
 .bx-mini-ico {
   width: 30px;
   height: 30px;
-  border-radius: 8px;
-  background: rgba(255,255,255,0.06);
-  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: 9px;
+  background: rgba(255,255,255,0.92);
+  border: 1px solid var(--bx-border);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -139,21 +149,23 @@
 .bx-cat-btn {
   padding: 8px 16px;
   border-radius: 999px;
-  background: rgba(255,255,255,0.04);
+  background: rgba(255,255,255,0.75);
+  backdrop-filter: blur(14px);
   border: 1px solid var(--bx-border);
   font-size: 13px;
   font-weight: 700;
   color: var(--bx-muted);
   transition: all 0.2s ease;
 }
-.bx-cat-btn:hover { color: var(--bx-ink); border-color: var(--bx-border-glow); }
+.bx-cat-btn:hover { color: var(--bx-ink); border-color: var(--bx-border-glow); background: #FFFFFF; }
 .bx-cat-btn.active {
-  background: rgba(255, 107, 74, 0.16);
-  border-color: var(--bx-coral);
+  background: linear-gradient(135deg, var(--bx-coral-2), var(--bx-blue));
+  border-color: transparent;
   color: #FFFFFF;
+  box-shadow: 0 6px 18px rgba(78, 124, 255, 0.30);
 }
 
-/* 3-Column Boxes Grid (Reference Screenshot 2) */
+/* 3-Column Boxes Grid */
 .bx-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -172,9 +184,12 @@
   display: flex;
   flex-direction: column;
   padding: 24px 20px 18px;
-  border-radius: 20px;
+  border-radius: 22px;
   background: var(--bx-card);
-  border: 1px solid var(--bx-border);
+  backdrop-filter: var(--bx-blur);
+  -webkit-backdrop-filter: var(--bx-blur);
+  border: 1px solid var(--bx-border-glass);
+  box-shadow: var(--bx-shadow);
   overflow: hidden;
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
 }
@@ -182,15 +197,15 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 50% 35%, rgba(16, 185, 129, 0.16), transparent 65%);
+  background: radial-gradient(circle at 50% 35%, rgba(78, 124, 255, 0.14), transparent 65%);
   opacity: 0;
   transition: opacity 0.28s ease;
   pointer-events: none;
 }
 .bx-card:hover {
   transform: translateY(-5px);
-  border-color: rgba(255, 107, 74, 0.52);
-  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55), 0 0 28px rgba(255, 107, 74, 0.14);
+  border-color: var(--bx-border-glow);
+  box-shadow: 0 24px 52px rgba(37, 99, 235, 0.16), inset 0 1px 0 rgba(255,255,255,1);
 }
 .bx-card:hover::before { opacity: 1; }
 
@@ -203,9 +218,9 @@
   font-size: 10.5px;
   font-weight: 800;
   text-transform: uppercase;
-  background: rgba(255,255,255,0.06);
-  border: 1px solid rgba(255,255,255,0.12);
-  color: var(--bx-muted);
+  background: rgba(78, 124, 255, 0.10);
+  border: 1px solid rgba(78, 124, 255, 0.22);
+  color: var(--bx-blue);
 }
 .bx-card-vis {
   height: 158px;
@@ -218,7 +233,7 @@
   width: 142px;
   height: 142px;
   object-fit: contain;
-  filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.65));
+  filter: drop-shadow(0 14px 22px rgba(15, 23, 42, 0.22));
   transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .bx-card:hover .bx-card-vis img { transform: scale(1.08) translateY(-4px); }
@@ -233,17 +248,17 @@
 .bx-card-name {
   font-size: 16px;
   font-weight: 800;
-  color: #FFFFFF;
+  color: var(--bx-ink);
 }
 .bx-price-pill {
   padding: 5px 12px;
   border-radius: 999px;
-  background: linear-gradient(135deg, var(--bx-coral-2), #F25030);
+  background: linear-gradient(135deg, var(--bx-coral-2), var(--bx-blue));
   color: #FFFFFF;
   font-size: 13px;
   font-weight: 800;
   flex-shrink: 0;
-  box-shadow: 0 4px 14px rgba(255, 107, 74, 0.32);
+  box-shadow: 0 5px 14px rgba(78, 124, 255, 0.30);
 }
 
 .bx-card-foot {
@@ -260,7 +275,7 @@
   white-space: nowrap;
 }
 
-/* Bottom Stats Panels (Top Wins & Recent Drops) */
+/* Bottom Stats Panels */
 .bx-boards {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -269,11 +284,14 @@
 @media (max-width: 800px) { .bx-boards { grid-template-columns: 1fr; } }
 .bx-panel {
   padding: 20px;
-  border-radius: 20px;
+  border-radius: 22px;
   background: var(--bx-card);
-  border: 1px solid var(--bx-border);
+  backdrop-filter: var(--bx-blur);
+  -webkit-backdrop-filter: var(--bx-blur);
+  border: 1px solid var(--bx-border-glass);
+  box-shadow: var(--bx-shadow);
 }
-.bx-panel h3 { font-size: 16px; font-weight: 800; margin-bottom: 14px; }
+.bx-panel h3 { font-size: 16px; font-weight: 800; margin-bottom: 14px; color: var(--bx-ink); }
 .bx-drop-list { display: flex; flex-direction: column; gap: 8px; }
 .bx-drop-row {
   display: flex;
@@ -281,9 +299,9 @@
   justify-content: space-between;
   gap: 10px;
   padding: 9px 12px;
-  border-radius: 12px;
-  background: rgba(255,255,255,0.03);
-  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 13px;
+  background: rgba(255,255,255,0.68);
+  border: 1px solid var(--bx-border);
   font-size: 13px;
 }
 .bx-drop-row-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
@@ -307,7 +325,7 @@
     <div class="bx-nav-right">
       <a href="/inventory" class="bx-pill">
         <span>Inventaire</span>
-        <b id="navInvCount" style="color:#34D399">0</b>
+        <b id="navInvCount" style="color:var(--bx-blue)">0</b>
       </a>
       <a href="/profile" class="bx-pill bx-pill-wallet" id="navWalletPill" title="Solde utilisable uniquement sur la boutique (non misable)">
         <img src="/logos/miaouss/miaouss-coins.png" alt="" style="width:17px;height:17px;object-fit:contain">
@@ -499,7 +517,7 @@
       // Trigger first-visit Miaouss prevention warning automatically
       await ensureWarningAccepted(userState, false);
     } catch (e) {
-      document.getElementById('boxesGrid').innerHTML = `<div style="grid-column:1/-1;text-align:center;color:#FCA5A5">Erreur de chargement des boxes.</div>`;
+      document.getElementById('boxesGrid').innerHTML = `<div style="grid-column:1/-1;text-align:center;color:#DC2626">Erreur de chargement des boxes.</div>`;
     }
   }
 

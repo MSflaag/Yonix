@@ -279,7 +279,7 @@ export default async function handler(req, res) {
       ust.warned = true;
       if (body.dailyLimit !== undefined) {
         const lim = parseFloat(body.dailyLimit);
-        if (Number.isFinite(lim) && lim >= 5 && lim <= 1000) {
+        if (Number.isFinite(lim) && lim >= 5 && lim <= 2500) {
           ust.dailyLimit = parseFloat(lim.toFixed(2));
         }
       }
@@ -290,8 +290,8 @@ export default async function handler(req, res) {
 
   if (action === 'set_limit') {
     const lim = parseFloat(body.dailyLimit);
-    if (!Number.isFinite(lim) || lim < 5 || lim > 1000) {
-      return res.status(400).json({ error: 'Limite journalière invalide (entre 5€ et 1000€).' });
+    if (!Number.isFinite(lim) || lim < 5 || lim > 2500) {
+      return res.status(400).json({ error: 'Limite journalière invalide (entre 5€ et 2500€).' });
     }
     return withUserBoxLock(authEmail, async () => {
       const ust = await getUserBoxState(authEmail);

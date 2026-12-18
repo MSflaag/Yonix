@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>YONIX — Mon Inventaire Miaouss Boxes</title>
-<meta name="theme-color" content="#04100b">
+<meta name="theme-color" content="#FAFBFF">
 <link rel="icon" href="/favicon.ico?v=8" sizes="any">
 <link rel="apple-touch-icon" sizes="180x180" href="/logos/Yonix-192.png?v=8">
 <link rel="icon" type="image/png" href="/logos/Yonix-48.png?v=8">
@@ -37,13 +37,15 @@
 }
 @media (max-width: 820px) { .inv-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .inv-kpi {
-  padding: 15px 16px;
-  border-radius: 16px;
+  padding: 16px 18px;
+  border-radius: 18px;
   background: var(--bx-card);
-  border: 1px solid var(--bx-border);
+  backdrop-filter: var(--bx-blur);
+  border: 1px solid var(--bx-border-glass);
+  box-shadow: var(--bx-shadow);
 }
 .inv-kpi span { display: block; font-size: 11.5px; font-weight: 700; color: var(--bx-muted); margin-bottom: 4px; }
-.inv-kpi b { font-size: 20px; font-weight: 900; color: #FFFFFF; }
+.inv-kpi b { font-size: 20px; font-weight: 900; color: var(--bx-ink); }
 
 .inv-filters {
   display: flex;
@@ -57,7 +59,8 @@
 .inv-tab {
   padding: 7px 14px;
   border-radius: 999px;
-  background: rgba(255,255,255,0.04);
+  background: rgba(255,255,255,0.78);
+  backdrop-filter: blur(12px);
   border: 1px solid var(--bx-border);
   font-size: 12.5px;
   font-weight: 700;
@@ -65,15 +68,16 @@
   transition: all 0.18s ease;
 }
 .inv-tab.active {
-  background: linear-gradient(135deg, var(--bx-coral-2), #F25030);
+  background: linear-gradient(135deg, var(--bx-coral-2), var(--bx-blue));
   border-color: transparent;
   color: #FFFFFF;
+  box-shadow: 0 6px 18px rgba(78, 124, 255, 0.30);
 }
 .inv-select {
   height: 36px;
   padding: 0 12px;
   border-radius: 999px;
-  background: rgba(7, 25, 18, 0.95);
+  background: rgba(255, 255, 255, 0.88);
   border: 1px solid var(--bx-border);
   font-size: 12.5px;
   font-weight: 700;
@@ -94,16 +98,18 @@
   display: flex;
   flex-direction: column;
   padding: 18px;
-  border-radius: 18px;
+  border-radius: 20px;
   background: var(--bx-card);
-  border: 1px solid var(--bx-border);
-  border-top: 3px solid var(--rc, #94A3B8);
+  backdrop-filter: var(--bx-blur);
+  border: 1px solid var(--bx-border-glass);
+  border-top: 3px solid var(--rc, #64748B);
+  box-shadow: var(--bx-shadow);
   transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 .inv-card:hover {
   transform: translateY(-3px);
   border-color: var(--rc, var(--bx-border-glow));
-  box-shadow: 0 16px 36px rgba(0,0,0,0.45);
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.14);
 }
 .inv-card-top {
   display: flex;
@@ -118,9 +124,9 @@
   font-size: 11px;
   font-weight: 800;
 }
-.inv-status.available { background: rgba(16,185,129,0.14); color: #34D399; border: 1px solid rgba(16,185,129,0.34); }
-.inv-status.claimed   { background: rgba(59,130,246,0.14); color: #93C5FD; border: 1px solid rgba(59,130,246,0.34); }
-.inv-status.sold      { background: rgba(245,158,11,0.14); color: #FCD34D; border: 1px solid rgba(245,158,11,0.34); }
+.inv-status.available { background: rgba(22,163,74,0.12); color: #15803D; border: 1px solid rgba(22,163,74,0.30); }
+.inv-status.claimed   { background: rgba(37,99,235,0.12); color: #1D4ED8; border: 1px solid rgba(37,99,235,0.30); }
+.inv-status.sold      { background: rgba(217,119,6,0.12); color: #B45309; border: 1px solid rgba(217,119,6,0.30); }
 
 .inv-body {
   display: flex;
@@ -132,15 +138,15 @@
   width: 62px;
   height: 62px;
   border-radius: 14px;
-  background: rgba(255,255,255,0.04);
-  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(239, 246, 255, 0.85);
+  border: 1px solid rgba(78, 124, 255, 0.20);
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
 }
 .inv-thumb img { width: 42px; height: 42px; object-fit: contain; }
-.inv-title { font-size: 15px; font-weight: 800; color: #FFFFFF; line-height: 1.25; margin-bottom: 4px; }
+.inv-title { font-size: 15px; font-weight: 800; color: var(--bx-ink); line-height: 1.25; margin-bottom: 4px; }
 .inv-meta { font-size: 12px; color: var(--bx-muted); }
 
 .inv-values {
@@ -149,8 +155,8 @@
   justify-content: space-between;
   padding: 9px 12px;
   border-radius: 12px;
-  background: rgba(255,255,255,0.03);
-  border: 1px solid rgba(255,255,255,0.06);
+  background: rgba(15, 23, 42, 0.04);
+  border: 1px solid var(--bx-border);
   font-size: 12.5px;
   margin-bottom: 14px;
 }
@@ -168,14 +174,14 @@
   gap: 8px;
   padding: 9px 12px;
   border-radius: 12px;
-  background: rgba(59,130,246,0.12);
-  border: 1px solid rgba(59,130,246,0.34);
+  background: rgba(239, 246, 255, 0.92);
+  border: 1px solid rgba(37, 99, 235, 0.30);
   font-size: 12.5px;
   font-weight: 800;
 }
 .inv-key-code {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  color: #BFDBFE;
+  color: #1D4ED8;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -199,7 +205,7 @@
     <div class="bx-nav-right">
       <a href="/inventory" class="bx-pill">
         <span>Disponibles</span>
-        <b id="navInvCount" style="color:#34D399">0</b>
+        <b id="navInvCount" style="color:var(--bx-blue)">0</b>
       </a>
       <a href="/profile" class="bx-pill bx-pill-wallet" title="Solde boutique utilisable sur YONIX (non misable)">
         <img src="/logos/miaouss/miaouss-coins.png" alt="" style="width:17px;height:17px;object-fit:contain">
@@ -220,9 +226,9 @@
 
   <section class="inv-kpis">
     <div class="inv-kpi"><span>Lots disponibles</span><b id="kpiAvail">0</b></div>
-    <div class="inv-kpi"><span>Valeur disponible</span><b id="kpiValue" style="color:#34D399">0,00 €</b></div>
+    <div class="inv-kpi"><span>Valeur disponible</span><b id="kpiValue" style="color:#16A34A">0,00 €</b></div>
     <div class="inv-kpi"><span>Lots réclamés</span><b id="kpiClaimed">0</b></div>
-    <div class="inv-kpi"><span>Solde boutique actuel</span><b id="kpiWallet" style="color:#FBBF24">0,00 €</b></div>
+    <div class="inv-kpi"><span>Solde boutique actuel</span><b id="kpiWallet" style="color:#2563EB">0,00 €</b></div>
   </section>
 
   <div class="inv-filters">
@@ -253,7 +259,7 @@
   <h3 id="actTitle" style="font-size:19px;font-weight:900;margin-bottom:8px">Confirmation</h3>
   <p id="actDesc" style="font-size:13.5px;color:var(--bx-muted);line-height:1.5;margin-bottom:16px"></p>
   <div id="actKeyWrap" style="display:none;margin-bottom:16px">
-    <div style="font-size:11.5px;font-weight:800;color:#6EE7B7;margin-bottom:6px">TA CLÉ / RÉFÉRENCE :</div>
+    <div style="font-size:11.5px;font-weight:800;color:#2563EB;margin-bottom:6px">TA CLÉ / RÉFÉRENCE :</div>
     <div class="inv-key-box">
       <span class="inv-key-code" id="actKeyVal"></span>
       <button type="button" class="bx-btn-ghost" id="copyKeyModalBtn" style="padding:5px 11px;font-size:12px">Copier</button>
@@ -325,7 +331,7 @@
     if (!list.length) {
       grid.innerHTML = `
         <div style="grid-column:1/-1;text-align:center;padding:48px 18px;border-radius:18px;background:var(--bx-card);border:1px solid var(--bx-border);color:var(--bx-muted)">
-          <p style="font-size:15px;font-weight:700;color:#fff;margin-bottom:8px">Aucun lot ici</p>
+          <p style="font-size:15px;font-weight:700;color:var(--bx-ink);margin-bottom:8px">Aucun lot ici</p>
           <p style="font-size:13px;margin-bottom:16px">Ouvre une Miaouss Box pour remplir ton inventaire.</p>
           <a href="/boxes" class="bx-btn-coral">Voir les Miaouss Boxes</a>
         </div>
@@ -355,7 +361,7 @@
         `;
       } else {
         footerHtml = `
-          <div style="margin-top:auto;padding:9px 12px;border-radius:12px;background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.25);font-size:12.5px;font-weight:700;color:#FCD34D;text-align:center">
+          <div style="margin-top:auto;padding:9px 12px;border-radius:12px;background:rgba(217,119,6,0.10);border:1px solid rgba(217,119,6,0.28);font-size:12.5px;font-weight:700;color:#B45309;text-align:center">
             Revendu pour +${fmtEur(item.soldFor || sellAmt)} (crédité boutique)
           </div>
         `;
@@ -375,8 +381,8 @@
             </div>
           </div>
           <div class="inv-values">
-            <span>Valeur : <strong style="color:#fff">${fmtEur(item.value)}</strong></span>
-            <span>Reprise : <strong style="color:#34D399">${fmtEur(sellAmt)}</strong></span>
+            <span>Valeur : <strong style="color:var(--bx-ink)">${fmtEur(item.value)}</strong></span>
+            <span>Reprise : <strong style="color:#16A34A">${fmtEur(sellAmt)}</strong></span>
           </div>
           ${footerHtml}
         </article>

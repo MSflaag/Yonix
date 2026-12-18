@@ -2595,43 +2595,43 @@ html[data-theme="dark"] .wallet-hero-val {
             </div>
 
             <!-- MIAOUSS BOXES ADMIN MANAGER -->
-            <div style="background:linear-gradient(155deg,#061810,#04100b);border:1.5px solid rgba(52,211,153,0.28);border-radius:18px;padding:22px;margin-bottom:24px;color:#F1F8F5">
+            <div style="background:var(--bg);border:1.5px solid var(--blue-border);border-radius:18px;padding:22px;margin-bottom:24px;color:var(--night)">
               <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px">
                 <div style="display:flex;align-items:center;gap:12px">
-                  <div style="width:40px;height:40px;border-radius:11px;background:rgba(255,107,74,0.16);border:1px solid rgba(255,107,74,0.38);display:flex;align-items:center;justify-content:center;color:#FF825C;font-weight:900">MB</div>
+                  <div style="width:40px;height:40px;border-radius:11px;background:rgba(78,124,255,0.14);border:1px solid rgba(78,124,255,0.34);display:flex;align-items:center;justify-content:center;color:var(--blue);font-weight:900">MB</div>
                   <div>
-                    <div style="font-size:16px;font-weight:800;color:#FFFFFF">Gestion Miaouss Boxes &amp; Récompenses</div>
-                    <div style="font-size:12.5px;color:#8FB3A2">Créer, modifier ou désactiver des boxes, ajuster probabilités/stocks/clés et suivre les ouvertures.</div>
+                    <div style="font-size:16px;font-weight:800;color:var(--night)">Gestion Miaouss Boxes &amp; Récompenses</div>
+                    <div style="font-size:12.5px;color:var(--gray)">Créer, modifier ou désactiver des boxes, ajuster probabilités/stocks/clés et suivre les ouvertures.</div>
                   </div>
                 </div>
                 <div style="display:flex;gap:8px;align-items:center">
-                  <button type="button" class="btn-blue" onclick="loadAdminBoxes()" style="background:#10B981;border-color:#059669;padding:8px 14px;font-size:12.5px">↻ Actualiser</button>
-                  <a href="/boxes" class="btn-blue" style="background:#FF6B4A;border-color:#F25030;padding:8px 14px;font-size:12.5px">Voir /boxes →</a>
+                  <button type="button" class="btn-blue" onclick="loadAdminBoxes()" style="padding:8px 14px;font-size:12.5px">↻ Actualiser</button>
+                  <a href="/boxes" class="btn-blue" style="background:#2563EB;border-color:#1D4ED8;padding:8px 14px;font-size:12.5px">Voir /boxes →</a>
                 </div>
               </div>
 
               <!-- Stats KPIs -->
               <div id="abxKpis" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:18px">
-                <div style="padding:11px 13px;border-radius:12px;background:rgba(255,255,255,0.04);border:1px solid rgba(52,211,153,0.16)"><div style="font-size:11px;color:#8FB3A2">Ouvertures</div><div id="abxKpiOpens" style="font-size:18px;font-weight:800">0</div></div>
-                <div style="padding:11px 13px;border-radius:12px;background:rgba(255,255,255,0.04);border:1px solid rgba(52,211,153,0.16)"><div style="font-size:11px;color:#8FB3A2">Mises encaissées</div><div id="abxKpiRev" style="font-size:18px;font-weight:800;color:#34D399">0,00 €</div></div>
-                <div style="padding:11px 13px;border-radius:12px;background:rgba(255,255,255,0.04);border:1px solid rgba(52,211,153,0.16)"><div style="font-size:11px;color:#8FB3A2">Valeur lots gagnés</div><div id="abxKpiLots" style="font-size:18px;font-weight:800;color:#FBBF24">0,00 €</div></div>
-                <div style="padding:11px 13px;border-radius:12px;background:rgba(255,255,255,0.04);border:1px solid rgba(52,211,153,0.16)"><div style="font-size:11px;color:#8FB3A2">Boxes actives</div><div id="abxKpiActive" style="font-size:18px;font-weight:800">0</div></div>
+                <div style="padding:11px 13px;border-radius:12px;background:rgba(255,255,255,0.68);border:1px solid var(--border)"><div style="font-size:11px;color:var(--gray)">Ouvertures</div><div id="abxKpiOpens" style="font-size:18px;font-weight:800">0</div></div>
+                <div style="padding:11px 13px;border-radius:12px;background:rgba(255,255,255,0.68);border:1px solid var(--border)"><div style="font-size:11px;color:var(--gray)">Mises encaissées</div><div id="abxKpiRev" style="font-size:18px;font-weight:800;color:#16A34A">0,00 €</div></div>
+                <div style="padding:11px 13px;border-radius:12px;background:rgba(255,255,255,0.68);border:1px solid var(--border)"><div style="font-size:11px;color:var(--gray)">Valeur lots gagnés</div><div id="abxKpiLots" style="font-size:18px;font-weight:800;color:#2563EB">0,00 €</div></div>
+                <div style="padding:11px 13px;border-radius:12px;background:rgba(255,255,255,0.68);border:1px solid var(--border)"><div style="font-size:11px;color:var(--gray)">Boxes actives</div><div id="abxKpiActive" style="font-size:18px;font-weight:800">0</div></div>
               </div>
 
               <!-- Box Editor + Box List -->
               <div style="display:grid;grid-template-columns:1fr 1.2fr;gap:16px;margin-bottom:18px">
-                <div style="padding:15px;border-radius:14px;background:rgba(255,255,255,0.03);border:1px solid rgba(52,211,153,0.16)">
+                <div style="padding:15px;border-radius:14px;background:rgba(255,255,255,0.55);border:1px solid var(--border)">
                   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
                     <strong style="font-size:13.5px" id="abxBoxFormTitle">Créer / Modifier une Box</strong>
-                    <button type="button" onclick="resetAdminBoxForm()" style="font-size:11.5px;color:#34D399;font-weight:700;background:none;border:none;cursor:pointer">+ Nouvelle</button>
+                    <button type="button" onclick="resetAdminBoxForm()" style="font-size:11.5px;color:var(--blue);font-weight:700;background:none;border:none;cursor:pointer">+ Nouvelle</button>
                   </div>
                   <input type="hidden" id="abxBoxId">
                   <div style="display:grid;grid-template-columns:1fr 110px;gap:8px;margin-bottom:8px">
-                    <input class="form-input" id="abxBoxName" placeholder="Nom de la box" style="background:rgba(0,0,0,0.35);color:#fff;border-color:rgba(52,211,153,0.25)">
-                    <input class="form-input" id="abxBoxPrice" type="number" step="0.1" min="0.5" placeholder="Prix €" style="background:rgba(0,0,0,0.35);color:#fff;border-color:rgba(52,211,153,0.25)">
+                    <input class="form-input" id="abxBoxName" placeholder="Nom de la box">
+                    <input class="form-input" id="abxBoxPrice" type="number" step="0.1" min="0.5" placeholder="Prix €">
                   </div>
                   <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px">
-                    <select class="form-input" id="abxBoxCat" style="background:#071912;color:#fff;border-color:rgba(52,211,153,0.25)">
+                    <select class="form-input" id="abxBoxCat">
                       <option value="starter">Starter Boxes</option>
                       <option value="premium">Premium Boxes</option>
                       <option value="rare">Rare Boxes</option>
@@ -2639,7 +2639,7 @@ html[data-theme="dark"] .wallet-hero-val {
                       <option value="exclusive">Exclusive Boxes</option>
                       <option value="limited">Limited Edition Boxes</option>
                     </select>
-                    <select class="form-input" id="abxBoxImgPreset" onchange="document.getElementById('abxBoxImg').value=this.value" style="background:#071912;color:#fff;border-color:rgba(52,211,153,0.25)">
+                    <select class="form-input" id="abxBoxImgPreset" onchange="document.getElementById('abxBoxImg').value=this.value">
                       <option value="/logos/boxes/box-starter.png">Image : Starter 3D</option>
                       <option value="/logos/boxes/box-premium.png">Image : Premium 3D</option>
                       <option value="/logos/boxes/box-rare.png">Image : Rare 3D</option>
@@ -2648,32 +2648,32 @@ html[data-theme="dark"] .wallet-hero-val {
                       <option value="/logos/boxes/box-limited.png">Image : Limited 3D</option>
                     </select>
                   </div>
-                  <input class="form-input" id="abxBoxImg" value="/logos/boxes/box-starter.png" placeholder="URL image 3D" style="background:rgba(0,0,0,0.35);color:#fff;border-color:rgba(52,211,153,0.25);margin-bottom:8px">
-                  <input class="form-input" id="abxBoxTagline" placeholder="Courte description (non verbeuse)" style="background:rgba(0,0,0,0.35);color:#fff;border-color:rgba(52,211,153,0.25);margin-bottom:8px">
+                  <input class="form-input" id="abxBoxImg" value="/logos/boxes/box-starter.png" placeholder="URL image 3D" style="margin-bottom:8px">
+                  <input class="form-input" id="abxBoxTagline" placeholder="Courte description (non verbeuse)" style="margin-bottom:8px">
                   <div style="display:flex;gap:14px;align-items:center;font-size:12px;margin-bottom:10px">
                     <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer"><input type="checkbox" id="abxBoxActive" checked> Active</label>
                     <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer"><input type="checkbox" id="abxBoxFeatured"> Mise en avant</label>
                   </div>
-                  <button type="button" class="btn-blue" onclick="saveAdminBox()" style="width:100%;background:#FF6B4A;border-color:#F25030">Enregistrer la Box</button>
+                  <button type="button" class="btn-blue" onclick="saveAdminBox()" style="width:100%">Enregistrer la Box</button>
                 </div>
 
-                <div style="padding:15px;border-radius:14px;background:rgba(255,255,255,0.03);border:1px solid rgba(52,211,153,0.16);max-height:330px;overflow-y:auto">
+                <div style="padding:15px;border-radius:14px;background:rgba(255,255,255,0.55);border:1px solid var(--border);max-height:330px;overflow-y:auto">
                   <strong style="display:block;font-size:13.5px;margin-bottom:10px">Toutes les Miaouss Boxes</strong>
                   <div id="abxBoxesList" style="display:flex;flex-direction:column;gap:8px;font-size:12.5px">Chargement…</div>
                 </div>
               </div>
 
               <!-- Rewards Manager for Selected Box -->
-              <div style="padding:15px;border-radius:14px;background:rgba(255,255,255,0.03);border:1px solid rgba(52,211,153,0.16);margin-bottom:16px">
+              <div style="padding:15px;border-radius:14px;background:rgba(255,255,255,0.55);border:1px solid var(--border);margin-bottom:16px">
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
-                  <strong style="font-size:13.5px">Récompenses de la box : <span id="abxSelectedBoxLbl" style="color:#FF825C">--</span></strong>
-                  <select class="form-input" id="abxBoxSelector" onchange="selectAdminBoxForRewards(this.value)" style="max-width:260px;background:#071912;color:#fff;border-color:rgba(52,211,153,0.25)"></select>
+                  <strong style="font-size:13.5px">Récompenses de la box : <span id="abxSelectedBoxLbl" style="color:var(--blue)">--</span></strong>
+                  <select class="form-input" id="abxBoxSelector" onchange="selectAdminBoxForRewards(this.value)" style="max-width:260px"></select>
                 </div>
                 <div style="display:grid;grid-template-columns:1.4fr 95px 95px 120px 90px 90px;gap:8px;margin-bottom:8px">
-                  <input class="form-input" id="abxRwName" placeholder="Nom du lot" style="background:rgba(0,0,0,0.35);color:#fff;border-color:rgba(52,211,153,0.25)">
-                  <input class="form-input" id="abxRwVal" type="number" step="0.01" min="0" placeholder="Valeur €" style="background:rgba(0,0,0,0.35);color:#fff;border-color:rgba(52,211,153,0.25)">
-                  <input class="form-input" id="abxRwSell" type="number" step="0.01" min="0" placeholder="Reprise €" style="background:rgba(0,0,0,0.35);color:#fff;border-color:rgba(52,211,153,0.25)">
-                  <select class="form-input" id="abxRwRarity" style="background:#071912;color:#fff;border-color:rgba(52,211,153,0.25)">
+                  <input class="form-input" id="abxRwName" placeholder="Nom du lot">
+                  <input class="form-input" id="abxRwVal" type="number" step="0.01" min="0" placeholder="Valeur €">
+                  <input class="form-input" id="abxRwSell" type="number" step="0.01" min="0" placeholder="Reprise €">
+                  <select class="form-input" id="abxRwRarity">
                     <option value="common">Common</option>
                     <option value="uncommon">Uncommon</option>
                     <option value="rare">Rare</option>
@@ -2681,24 +2681,24 @@ html[data-theme="dark"] .wallet-hero-val {
                     <option value="legendary">Legendary</option>
                     <option value="mythic">Mythic</option>
                   </select>
-                  <input class="form-input" id="abxRwProb" type="number" step="0.01" min="0.01" placeholder="Prob %" style="background:rgba(0,0,0,0.35);color:#fff;border-color:rgba(52,211,153,0.25)">
-                  <input class="form-input" id="abxRwStock" type="number" step="1" value="-1" placeholder="Stock (-1=∞)" style="background:rgba(0,0,0,0.35);color:#fff;border-color:rgba(52,211,153,0.25)">
+                  <input class="form-input" id="abxRwProb" type="number" step="0.01" min="0.01" placeholder="Prob %">
+                  <input class="form-input" id="abxRwStock" type="number" step="1" value="-1" placeholder="Stock (-1=∞)">
                 </div>
                 <div style="display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:8px;align-items:center;margin-bottom:10px">
                   <input type="hidden" id="abxRwId">
-                  <input class="form-input" id="abxRwImg" value="/logos/netflix.png" placeholder="URL icône" style="background:rgba(0,0,0,0.35);color:#fff;border-color:rgba(52,211,153,0.25)">
-                  <input class="form-input" id="abxRwKeys" placeholder="Clés à distribuer (séparées par / ou vide)" style="background:rgba(0,0,0,0.35);color:#fff;border-color:rgba(52,211,153,0.25)">
+                  <input class="form-input" id="abxRwImg" value="/logos/netflix.png" placeholder="URL icône">
+                  <input class="form-input" id="abxRwKeys" placeholder="Clés à distribuer (séparées par / ou vide)">
                   <label style="font-size:12px;display:inline-flex;align-items:center;gap:5px"><input type="checkbox" id="abxRwActive" checked> Actif</label>
                   <div style="display:flex;gap:6px">
-                    <button type="button" class="btn-blue" onclick="saveAdminReward()" style="background:#10B981;border-color:#059669;padding:8px 14px;font-size:12.5px">Enregistrer lot</button>
-                    <button type="button" onclick="resetAdminRewardForm()" style="padding:8px 10px;border-radius:10px;background:rgba(255,255,255,0.08);color:#fff;font-size:12px;border:none;cursor:pointer">RAZ</button>
+                    <button type="button" class="btn-blue" onclick="saveAdminReward()" style="padding:8px 14px;font-size:12.5px">Enregistrer lot</button>
+                    <button type="button" onclick="resetAdminRewardForm()" style="padding:8px 10px;border-radius:10px;background:rgba(15,23,42,0.08);color:var(--night);font-size:12px;border:none;cursor:pointer">RAZ</button>
                   </div>
                 </div>
                 <div id="abxRewardsList" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;max-height:260px;overflow-y:auto"></div>
               </div>
 
               <!-- Recent Openings Table -->
-              <div style="padding:14px;border-radius:14px;background:rgba(255,255,255,0.03);border:1px solid rgba(52,211,153,0.16)">
+              <div style="padding:14px;border-radius:14px;background:rgba(255,255,255,0.55);border:1px solid var(--border)">
                 <strong style="display:block;font-size:13.5px;margin-bottom:8px">Historique récent des ouvertures</strong>
                 <div id="abxOpeningsList" style="max-height:210px;overflow-y:auto;font-size:12px;display:flex;flex-direction:column;gap:6px">Aucune ouverture pour le moment.</div>
               </div>
@@ -4568,18 +4568,18 @@ html[data-theme="dark"] .wallet-hero-val {
     if (!host || !sel) return;
     sel.innerHTML = abxCatalog.map((b) => `<option value="${escHtml(b.id)}" ${b.id === abxSelectedBoxId ? 'selected' : ''}>${escHtml(b.name)} (${Number(b.price).toFixed(2)}€)</option>`).join('');
     host.innerHTML = abxCatalog.map((b) => `
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,0.04);border:1px solid ${b.active !== false ? 'rgba(52,211,153,0.22)' : 'rgba(239,68,68,0.35)'}">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,0.85);border:1px solid ${b.active !== false ? 'rgba(78,124,255,0.28)' : 'rgba(220,38,38,0.35)'}">
         <div style="display:flex;align-items:center;gap:8px;min-width:0">
           <img src="${escHtml(b.image)}" style="width:30px;height:30px;object-fit:contain">
           <div style="min-width:0">
-            <div style="font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escHtml(b.name)} (${Number(b.price).toFixed(2)}€)</div>
-            <div style="font-size:11px;color:#8FB3A2">${escHtml(b.category)} · ${(b.rewards || []).length} lots · ${b.active !== false ? 'Active' : 'Désactivée'}</div>
+            <div style="font-weight:700;color:var(--night);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escHtml(b.name)} (${Number(b.price).toFixed(2)}€)</div>
+            <div style="font-size:11px;color:var(--gray)">${escHtml(b.category)} · ${(b.rewards || []).length} lots · ${b.active !== false ? 'Active' : 'Désactivée'}</div>
           </div>
         </div>
         <div style="display:flex;gap:5px;flex-shrink:0">
-          <button type="button" onclick="editAdminBox('${escHtml(b.id)}')" style="padding:4px 8px;border-radius:7px;background:rgba(59,130,246,0.22);color:#93C5FD;border:none;font-size:11px;font-weight:700;cursor:pointer">Éditer</button>
-          <button type="button" onclick="toggleAdminBox('${escHtml(b.id)}', ${b.active === false})" style="padding:4px 8px;border-radius:7px;background:rgba(245,158,11,0.2);color:#FCD34D;border:none;font-size:11px;font-weight:700;cursor:pointer">${b.active !== false ? 'Off' : 'On'}</button>
-          <button type="button" onclick="deleteAdminBox('${escHtml(b.id)}')" style="padding:4px 8px;border-radius:7px;background:rgba(239,68,68,0.22);color:#FCA5A5;border:none;font-size:11px;font-weight:700;cursor:pointer">✕</button>
+          <button type="button" onclick="editAdminBox('${escHtml(b.id)}')" style="padding:4px 8px;border-radius:7px;background:rgba(37,99,235,0.12);color:#1D4ED8;border:none;font-size:11px;font-weight:700;cursor:pointer">Éditer</button>
+          <button type="button" onclick="toggleAdminBox('${escHtml(b.id)}', ${b.active === false})" style="padding:4px 8px;border-radius:7px;background:rgba(217,119,6,0.12);color:#B45309;border:none;font-size:11px;font-weight:700;cursor:pointer">${b.active !== false ? 'Off' : 'On'}</button>
+          <button type="button" onclick="deleteAdminBox('${escHtml(b.id)}')" style="padding:4px 8px;border-radius:7px;background:rgba(220,38,38,0.12);color:#DC2626;border:none;font-size:11px;font-weight:700;cursor:pointer">✕</button>
         </div>
       </div>
     `).join('');
@@ -4677,17 +4677,17 @@ html[data-theme="dark"] .wallet-hero-val {
     lbl.textContent = box.name;
     const rws = box.rewards || [];
     host.innerHTML = rws.map((rw) => `
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,0.04);border:1px solid rgba(52,211,153,0.16);font-size:12px">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,0.85);border:1px solid var(--border);font-size:12px">
         <div style="display:flex;align-items:center;gap:8px;min-width:0">
           <img src="${escHtml(rw.image)}" style="width:26px;height:26px;object-fit:contain">
           <div style="min-width:0">
-            <div style="font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escHtml(rw.name)}</div>
-            <div style="font-size:11px;color:#8FB3A2">${escHtml(rw.rarity)} · ${Number(rw.value).toFixed(2)}€ · ${Number(rw.exactProb ?? rw.prob ?? 0).toFixed(2)}% · Stock:${rw.stock < 0 ? '∞' : rw.stock}</div>
+            <div style="font-weight:700;color:var(--night);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escHtml(rw.name)}</div>
+            <div style="font-size:11px;color:var(--gray)">${escHtml(rw.rarity)} · ${Number(rw.value).toFixed(2)}€ · ${Number(rw.exactProb ?? rw.prob ?? 0).toFixed(2)}% · Stock:${rw.stock < 0 ? '∞' : rw.stock}</div>
           </div>
         </div>
         <div style="display:flex;gap:4px;flex-shrink:0">
-          <button type="button" onclick="editAdminReward('${escHtml(rw.id)}')" style="padding:3px 7px;border-radius:6px;background:rgba(59,130,246,0.22);color:#93C5FD;border:none;font-size:11px;cursor:pointer">Éditer</button>
-          <button type="button" onclick="deleteAdminReward('${escHtml(rw.id)}')" style="padding:3px 7px;border-radius:6px;background:rgba(239,68,68,0.22);color:#FCA5A5;border:none;font-size:11px;cursor:pointer">✕</button>
+          <button type="button" onclick="editAdminReward('${escHtml(rw.id)}')" style="padding:3px 7px;border-radius:6px;background:rgba(37,99,235,0.12);color:#1D4ED8;border:none;font-size:11px;cursor:pointer">Éditer</button>
+          <button type="button" onclick="deleteAdminReward('${escHtml(rw.id)}')" style="padding:3px 7px;border-radius:6px;background:rgba(220,38,38,0.12);color:#DC2626;border:none;font-size:11px;cursor:pointer">✕</button>
         </div>
       </div>
     `).join('');
@@ -4765,9 +4765,9 @@ html[data-theme="dark"] .wallet-hero-val {
     if (!host) return;
     if (!openings.length) { host.textContent = 'Aucune ouverture enregistrée.'; return; }
     host.innerHTML = openings.slice(0, 40).map((o) => `
-      <div style="display:flex;justify-content:space-between;gap:8px;padding:6px 9px;border-radius:8px;background:rgba(255,255,255,0.03)">
-        <span><b>${escHtml(o.userEmail || o.userMask || 'Client')}</b> · ${escHtml(o.boxName)} → <span style="color:#6EE7B7">${escHtml(o.rewardName)}</span></span>
-        <span style="color:#FBBF24;font-weight:700">${escHtml((o.rarity || '').toUpperCase())} · ${Number(o.rewardValue || 0).toFixed(2)}€</span>
+      <div style="display:flex;justify-content:space-between;gap:8px;padding:6px 9px;border-radius:8px;background:rgba(255,255,255,0.85);border:1px solid var(--border)">
+        <span><b>${escHtml(o.userEmail || o.userMask || 'Client')}</b> · ${escHtml(o.boxName)} → <span style="color:#16A34A;font-weight:700">${escHtml(o.rewardName)}</span></span>
+        <span style="color:#2563EB;font-weight:700">${escHtml((o.rarity || '').toUpperCase())} · ${Number(o.rewardValue || 0).toFixed(2)}€</span>
       </div>
     `).join('');
   }

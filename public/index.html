@@ -443,7 +443,7 @@ a {
   top: var(--nav-top, 0px);
   left: 0;
   right: 0;
-  z-index: 185;
+  z-index: 950;
   padding: 0;
   background: transparent;
   pointer-events: none;
@@ -451,7 +451,7 @@ a {
 }
 
 .nav.scrolled {
-  top: 12px !important;
+  top: max(10px, env(safe-area-inset-top, 10px)) !important;
   padding: 0 16px;
 }
 
@@ -5681,7 +5681,7 @@ html[data-theme="dark"] .cb-err-discord-tag {
 #mobileMenuBackdrop {
   position: fixed;
   inset: 0;
-  z-index: 175;
+  z-index: 890;
   background: var(--glass-backdrop);
   backdrop-filter: var(--glass-backdrop-blur);
   -webkit-backdrop-filter: var(--glass-backdrop-blur);
@@ -5701,7 +5701,7 @@ html[data-theme="dark"] .cb-err-discord-tag {
   left: 12px;
   right: 12px;
   max-height: calc(100dvh - var(--mob-menu-top, 76px) - 20px);
-  z-index: 182;
+  z-index: 900;
   display: flex;
   flex-direction: column;
   background: var(--glass-bg);
@@ -5991,7 +5991,14 @@ html[data-theme="dark"] .pcard-stock-pill.is-available {
   }
   .nav-in {
     height: 58px;
-    padding: 0 2px;
+    padding: 0 6px;
+  }
+  .nav.scrolled {
+    padding: 0 10px !important;
+  }
+  .nav.scrolled .nav-in {
+    height: 54px;
+    padding: 0 10px 0 14px !important;
   }
   .brand {
     font-size: 18px;
@@ -7216,9 +7223,18 @@ html[data-theme="light"] .cube-tile {
     display: none;
   }
   .hero-mascot-right {
-    right: -14px;
-    bottom: -20px;
-    width: 110px;
+    top: -46px !important;
+    right: 6px !important;
+    bottom: auto !important;
+    width: 78px !important;
+    pointer-events: none;
+    z-index: 4;
+  }
+  .hero-cube-showcase {
+    margin-top: 28px !important;
+  }
+  .hero.hero-miaouss {
+    padding: 34px 0 88px !important;
   }
   .hero-trust-strip {
     grid-template-columns: 1fr;
@@ -7281,7 +7297,7 @@ html[data-theme="light"] .cube-tile img {
   bottom: -18px !important;
   width: 136px !important;
 }
-@media (max-width: 1120px) {
+@media (max-width: 1120px) and (min-width: 921px) {
   .hero-mascot-right {
     right: -28px !important;
     bottom: -24px !important;
@@ -7300,12 +7316,27 @@ html[data-theme="dark"] .rv-filter-btn.active {
 }
 .floating-bottom-left {
   position: fixed !important;
-  left: 18px !important;
-  bottom: 18px !important;
-  z-index: 9999 !important;
+  left: 14px !important;
+  bottom: max(14px, env(safe-area-inset-bottom, 14px)) !important;
+  z-index: 140 !important;
   display: flex !important;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
+}
+@media (max-width: 640px) {
+  .floating-bottom-left {
+    left: 10px !important;
+    bottom: max(10px, env(safe-area-inset-bottom, 10px)) !important;
+    gap: 6px;
+  }
+  .float-glass-pill {
+    padding: 6px 11px !important;
+    font-size: 11.5px !important;
+  }
+  .float-music-icon-btn {
+    width: 34px !important;
+    height: 34px !important;
+  }
 }
 .float-glass-pill {
   display: inline-flex;
@@ -7710,7 +7741,7 @@ html[data-theme="light"] .cube-tile img {
 
     <nav class="nav-links" aria-label="Navigation principale">
       <a href="#boutique" data-nav="boutique" id="navBoutique">Boutique</a>
-      <a href="/boxes" id="navBoxes" style="color:#FF6B4A">Miaouss Boxes</a>
+      <a href="/boxes" id="navBoxes">Miaouss Boxes</a>
       <a href="/inventory" id="navInventory">Inventaire</a>
       <a href="#avis" data-nav="avis" id="navAvis">Avis</a>
       <a href="#faq" data-nav="faq" id="navFaq">FAQ</a>
@@ -12985,6 +13016,7 @@ window.toggleTheme = function() {
   updateTitle();
 })();
 </script>
+<script src="/yonix-nav-fx.js"></script>
 <script src="/yonix-music.js"></script>
 
 </body>

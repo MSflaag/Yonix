@@ -8,12 +8,27 @@
     st.textContent = `
       .yonix-float-music-wrap {
         position: fixed;
-        bottom: 18px;
-        left: 18px;
-        z-index: 9999;
+        bottom: max(14px, env(safe-area-inset-bottom, 14px));
+        left: 14px;
+        z-index: 140;
         display: flex;
         align-items: center;
-        gap: 8px;
+        gap: 7px;
+      }
+      @media (max-width: 640px) {
+        .yonix-float-music-wrap {
+          bottom: max(10px, env(safe-area-inset-bottom, 10px));
+          left: 10px;
+          gap: 6px;
+        }
+        .yonix-float-glass-pill {
+          padding: 6px 11px !important;
+          font-size: 11.5px !important;
+        }
+        .yonix-float-music-btn {
+          width: 34px !important;
+          height: 34px !important;
+        }
       }
       .yonix-float-glass-pill {
         display: inline-flex;

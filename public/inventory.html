@@ -55,24 +55,17 @@
   flex-wrap: wrap;
   margin-bottom: 18px;
 }
-.inv-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.inv-tabs { display: inline-flex; }
 .inv-tab {
   padding: 7px 14px;
-  border-radius: 999px;
-  background: rgba(255,255,255,0.78);
-  backdrop-filter: blur(12px);
-  border: 1px solid var(--bx-border);
+  border-radius: 13px;
   font-size: 12.5px;
   font-weight: 700;
   color: var(--bx-muted);
-  transition: all 0.18s ease;
+  transition: color 0.22s ease;
 }
-.inv-tab.active {
-  background: linear-gradient(135deg, var(--bx-coral-2), var(--bx-blue));
-  border-color: transparent;
-  color: #FFFFFF;
-  box-shadow: 0 6px 18px rgba(78, 124, 255, 0.30);
-}
+.inv-tab:hover:not(.active) { color: var(--bx-ink); }
+.inv-tab.active { color: #FFFFFF; }
 .inv-select {
   height: 36px;
   padding: 0 12px;
@@ -221,7 +214,7 @@
       <h1>Mon Inventaire</h1>
       <p>Récupère tes clés obtenues ou revends un lot vers ton solde boutique YONIX.</p>
     </div>
-    <a href="/boxes" class="bx-btn-coral">Ouvrir une Miaouss Box →</a>
+    <a href="/boxes" class="bx-btn-coral">Ouvrir une Miaouss Box</a>
   </div>
 
   <section class="inv-kpis">
@@ -232,7 +225,7 @@
   </section>
 
   <div class="inv-filters">
-    <div class="inv-tabs">
+    <div class="inv-tabs ynx-glass-bar" id="invTabsBar">
       <button type="button" class="inv-tab active" data-st="all">Tous</button>
       <button type="button" class="inv-tab" data-st="available">Disponibles</button>
       <button type="button" class="inv-tab" data-st="claimed">Réclamés</button>
@@ -272,13 +265,7 @@
   </div>
 </dialog>
 
-<div class="bx-mob-bar">
-  <a href="/#boutique">Boutique</a>
-  <a href="/boxes">Boxes</a>
-  <a href="/inventory" class="active">Inventaire</a>
-  <a href="/profile">Profil</a>
-</div>
-
+<script src="/yonix-nav-fx.js"></script>
 <script src="/boxes-fx.js"></script>
 <script src="/yonix-music.js"></script>
 <script>
@@ -488,6 +475,7 @@
     t.addEventListener('click', () => {
       document.querySelectorAll('.inv-tab').forEach((x) => x.classList.remove('active'));
       t.classList.add('active');
+      if (window.YonixSyncGlider) window.YonixSyncGlider(document.getElementById('invTabsBar'), '.inv-tab.active', true);
       statusFilter = t.dataset.st;
       renderGrid();
     });
@@ -513,6 +501,7 @@
     walletBalance = Number(data.walletBalance || 0);
     updateStats();
     renderGrid();
+    if (window.YonixSyncGlider) requestAnimationFrame(() => window.YonixSyncGlider(document.getElementById('invTabsBar'), '.inv-tab.active', false));
   }
 
   init();

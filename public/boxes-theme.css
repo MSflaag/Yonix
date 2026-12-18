@@ -59,9 +59,9 @@ button { cursor: pointer; border: none; background: none; }
 .bx-nav {
   position: sticky;
   top: 0;
-  z-index: 60;
-  height: 68px;
-  background: rgba(255, 255, 255, 0.76);
+  z-index: 200;
+  height: 66px;
+  background: rgba(255, 255, 255, 0.80);
   backdrop-filter: var(--bx-blur);
   -webkit-backdrop-filter: var(--bx-blur);
   border-bottom: 1px solid var(--bx-border);
@@ -77,7 +77,7 @@ button { cursor: pointer; border: none; background: none; }
   display: grid;
   grid-template-columns: auto 1fr auto;
   align-items: center;
-  gap: 16px;
+  gap: 14px;
 }
 .bx-brand {
   display: inline-flex;
@@ -168,11 +168,16 @@ button { cursor: pointer; border: none; background: none; }
 
 @media (max-width: 860px) {
   .bx-links { display: none; }
-  .bx-nav-in { grid-template-columns: 1fr auto; }
+  .bx-nav-in { grid-template-columns: 1fr auto; padding: 0 14px; }
 }
 @media (max-width: 560px) {
+  .bx-nav { height: 60px; }
+  .bx-nav-in { padding: 0 12px; gap: 8px; }
+  .bx-brand { font-size: 16px; gap: 8px; }
+  .bx-brand-mark { width: 31px; height: 31px; border-radius: 9px; }
+  .bx-pill { height: 34px; padding: 0 10px; font-size: 11.5px; }
   .bx-pill-wallet .bx-wlbl { display: none; }
-  .bx-nav-in { padding: 0 14px; }
+  .bx-wrap { padding: 20px 14px 86px; }
 }
 
 .bx-wrap {
@@ -181,40 +186,8 @@ button { cursor: pointer; border: none; background: none; }
   max-width: 1220px;
   margin: 0 auto;
   padding: 28px 22px 86px;
-  animation: bxFadeUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: yonixPageEnter 0.44s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
-@keyframes bxFadeUp {
-  0% { opacity: 0; transform: translateY(14px); }
-  100% { opacity: 1; transform: translateY(0); }
-}
-
-/* Mobile bottom quick bar */
-.bx-mob-bar {
-  display: none;
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  z-index: 55;
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(22px) saturate(180%);
-  -webkit-backdrop-filter: blur(22px) saturate(180%);
-  border-top: 1px solid var(--bx-border);
-  padding: 8px 12px;
-  justify-content: space-around;
-}
-.bx-mob-bar a {
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--bx-muted);
-  padding: 6px 12px;
-  border-radius: 999px;
-}
-.bx-mob-bar a.active {
-  color: #FFFFFF;
-  background: linear-gradient(135deg, var(--bx-coral-2), var(--bx-blue));
-}
-@media (max-width: 860px) { .bx-mob-bar { display: flex; } }
 
 /* Buttons */
 .bx-btn-coral {

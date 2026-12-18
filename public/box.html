@@ -116,18 +116,6 @@
   color: var(--bx-muted);
   margin-bottom: 16px;
 }
-.bx-realmoney-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 12px;
-  border-radius: 999px;
-  background: rgba(78, 124, 255, 0.10);
-  border: 1px solid rgba(78, 124, 255, 0.26);
-  color: var(--bx-blue);
-  font-size: 12px;
-  font-weight: 700;
-}
 
 /* Multiplier Circles */
 .bx-mults {
@@ -628,7 +616,7 @@
 
 <main class="bx-wrap">
   <div class="bx-subbar">
-    <a href="/boxes" class="bx-back-link">← Toutes les boxes</a>
+    <a href="/boxes" class="bx-back-link">Toutes les boxes</a>
     <div class="bx-controls-row">
       <button type="button" class="bx-toggle-btn" id="btnFastSpin" title="Mode ouverture rapide">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
@@ -641,7 +629,6 @@
       <button type="button" class="bx-toggle-btn" id="btnDailyLimit" style="display:none">
         <span>Limite 24h : <b id="lblLimit">--</b></span>
       </button>
-      <button type="button" class="bx-toggle-btn" id="btnWarningInfo">18+ Prévention</button>
     </div>
   </div>
 
@@ -654,10 +641,6 @@
     <div class="bx-stage-meta">
       <span id="boxCatBadge" class="bx-rar-pill" data-rarity="rare">Box</span>
       <span id="boxUnitPriceLbl">Prix : --</span>
-      <span>·</span>
-      <span class="bx-realmoney-badge">
-        Paiement réel uniquement · Solde boutique : <b id="stageWalletValue">0,00 €</b> (non misable)
-      </span>
     </div>
 
     <!-- Multiplier Buttons -->
@@ -723,14 +706,13 @@
     <button type="button" id="closePayModal" style="font-size:20px;color:var(--bx-muted)">✕</button>
   </div>
   <div style="padding:12px 14px;border-radius:14px;background:rgba(239,246,255,0.9);border:1px solid rgba(78,124,255,0.28);margin-bottom:14px;font-size:12.5px">
-    <div style="display:flex;justify-content:space-between;font-weight:800;margin-bottom:4px">
+    <div style="display:flex;justify-content:space-between;font-weight:800">
       <span id="paySummaryName">Box</span>
       <span id="paySummaryTotal" style="color:var(--bx-coral)">0,00 €</span>
     </div>
-    <div style="color:var(--bx-muted)">Le solde boutique n’est pas utilisable. Paiement direct Carte ou Stripe Checkout.</div>
   </div>
 
-  <div class="bx-pay-tabs">
+  <div class="bx-pay-tabs ynx-glass-bar" id="payTabsBar">
     <button type="button" class="bx-pay-tab active" data-pmode="direct_card">Carte bancaire</button>
     <button type="button" class="bx-pay-tab" data-pmode="stripe">Stripe Checkout</button>
   </div>
@@ -766,7 +748,7 @@
   <p id="payErr" style="display:none;color:#DC2626;font-size:12.5px;font-weight:700;margin-bottom:10px"></p>
 
   <button type="button" class="bx-btn-coral" id="confirmPayBtn" style="width:100%;height:46px">
-    Payer et lancer l’ouverture →
+    Payer et lancer l’ouverture
   </button>
 </dialog>
 
@@ -793,18 +775,12 @@
   </div>
   <div class="bx-reveal-grid" id="revealGrid"></div>
   <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
-    <a href="/inventory" class="bx-btn-coral">Récupérer / Revendre dans l’inventaire →</a>
+    <a href="/inventory" class="bx-btn-coral">Voir dans l’inventaire</a>
     <button type="button" class="bx-btn-ghost" id="closeRevealBtn">Fermer</button>
   </div>
 </dialog>
 
-<div class="bx-mob-bar">
-  <a href="/#boutique">Boutique</a>
-  <a href="/boxes" class="active">Boxes</a>
-  <a href="/inventory">Inventaire</a>
-  <a href="/profile">Profil</a>
-</div>
-
+<script src="/yonix-nav-fx.js"></script>
 <script src="/boxes-fx.js"></script>
 <script src="/yonix-music.js"></script>
 <script>
@@ -957,7 +933,6 @@
   function applyUserState() {
     if (!userState) return;
     document.getElementById('navWalletValue').textContent = fmtEur(userState.walletBalance || 0);
-    document.getElementById('stageWalletValue').textContent = fmtEur(userState.walletBalance || 0);
     document.getElementById('navInvCount').textContent = String(userState.inventoryCount || 0);
     if (userState.isAdmin) document.getElementById('navAdminBtn').style.display = 'inline-flex';
     const limBtn = document.getElementById('btnDailyLimit');
@@ -1241,7 +1216,6 @@
     syncSoundUi();
   });
 
-  document.getElementById('btnWarningInfo').addEventListener('click', () => ensureWarningAccepted(userState, true));
   document.getElementById('btnDailyLimit').addEventListener('click', () => document.getElementById('limitModal').showModal());
   document.getElementById('cancelLimitBtn').addEventListener('click', () => document.getElementById('limitModal').close());
   document.getElementById('saveLimitBtn').addEventListener('click', async () => {
@@ -1270,6 +1244,7 @@
     userState.ageVerified = true;
     document.getElementById('payErr').style.display = 'none';
     document.getElementById('payModal').showModal();
+    if (window.YonixSyncGlider) requestAnimationFrame(() => window.YonixSyncGlider(document.getElementById('payTabsBar'), '.bx-pay-tab.active', false));
   });
 
   document.getElementById('closePayModal').addEventListener('click', () => document.getElementById('payModal').close());
@@ -1279,6 +1254,7 @@
     tab.addEventListener('click', () => {
       document.querySelectorAll('.bx-pay-tab').forEach((t) => t.classList.remove('active'));
       tab.classList.add('active');
+      if (window.YonixSyncGlider) window.YonixSyncGlider(document.getElementById('payTabsBar'), '.bx-pay-tab.active', true);
       payMode = tab.dataset.pmode;
       document.getElementById('directCardZone').style.display = payMode === 'direct_card' ? 'block' : 'none';
       document.getElementById('stripeRedirectNote').style.display = payMode === 'stripe' ? 'block' : 'none';
@@ -1346,7 +1322,7 @@
         payErr.style.display = 'block';
         isSpinning = false;
         confirmBtn.disabled = false;
-        confirmBtn.textContent = 'Payer et lancer l’ouverture →';
+        confirmBtn.textContent = 'Payer et lancer l’ouverture';
         updateCtaAndTotals();
         return;
       }
@@ -1358,14 +1334,14 @@
 
       document.getElementById('payModal').close();
       confirmBtn.disabled = false;
-      confirmBtn.textContent = 'Payer et lancer l’ouverture →';
+      confirmBtn.textContent = 'Payer et lancer l’ouverture';
       await runSpinPresentation(data);
     } catch (_) {
       payErr.textContent = 'Erreur réseau. Réessaie dans un instant.';
       payErr.style.display = 'block';
       isSpinning = false;
       confirmBtn.disabled = false;
-      confirmBtn.textContent = 'Payer et lancer l’ouverture →';
+      confirmBtn.textContent = 'Payer et lancer l’ouverture';
       updateCtaAndTotals();
     }
   });

@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Finaliser la commande — YONIX</title>
 <meta name="theme-color" content="#0A0E17" id="metaThemeColor">
-<link rel="icon" href="/favicon.ico?v=4" sizes="any">
-<link rel="apple-touch-icon" sizes="180x180" href="/logos/Yonix-192.png?v=4">
-<link rel="icon" type="image/png" href="/logos/Yonix-192.png?v=4">
+<link rel="icon" href="/favicon.ico?v=5" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="/logos/Yonix-192.png?v=5">
+<link rel="icon" type="image/png" href="/logos/Yonix-192.png?v=5">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -194,12 +194,12 @@ html[data-theme="dark"] .icon-sun { display: block; } html[data-theme="dark"] .i
 }
 
 .wallet-pill-btn {
-  display: none; width: 100%; align-items: center; justify-content: space-between;
+  display: flex; width: 100%; align-items: center; justify-content: space-between;
   padding: 10px 13px; border-radius: 12px; margin-bottom: 16px;
   background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.35);
   font-size: 13px; font-weight: 700; transition: all 0.2s ease;
 }
-.wallet-pill-btn.active { background: rgba(245, 158, 11, 0.24); border-color: #F59E0B; }
+.wallet-pill-btn.active { background: rgba(245, 158, 11, 0.24); border-color: #F59E0B; box-shadow: 0 0 0 1px #F59E0B; }
 
 .card-group {
   border-radius: 13px; overflow: hidden;
@@ -329,7 +329,7 @@ html[data-theme="dark"] .icon-sun { display: block; } html[data-theme="dark"] .i
 <header class="nav">
   <div class="nav-in">
     <a href="/" class="brand">
-      <span class="brand-mark"><img src="/logos/Yonix-72.png?v=4" srcset="/logos/Yonix-72.png?v=4 1x, /logos/Yonix-144.png?v=4 2x" alt="YONIX"></span>
+      <span class="brand-mark"><img src="/logos/Yonix-nav.png?v=5" alt="YONIX" style="image-rendering:auto;transform:translateZ(0)"></span>
       <span>YONIX</span>
     </a>
     <nav class="nav-links">
@@ -380,10 +380,12 @@ html[data-theme="dark"] .icon-sun { display: block; } html[data-theme="dark"] .i
       <button type="button" class="wallet-pill-btn" id="walletToggleBtn" onclick="toggleWalletMode()">
         <span style="display:flex;align-items:center;gap:8px">
           <img src="/logos/miaouss/miaouss-coins.png" alt="" style="width:20px;height:20px;object-fit:contain">
-          <span>Utiliser mes Crédits Yonix</span>
+          <span>Utiliser mon Solde Yonix</span>
         </span>
         <span id="walletBalTxt" style="color:#F59E0B">0,00 €</span>
       </button>
+
+      <div class="info-panel panel-fluid" id="walletInfoBox" style="display:none;margin-bottom:16px"></div>
 
       <div id="cardFieldsBox" class="panel-fluid">
         <label class="field-lbl">Informations de carte</label>
@@ -519,7 +521,7 @@ html[data-theme="dark"] .icon-sun { display: block; } html[data-theme="dark"] .i
     const discCents = appliedPromo ? Math.round(subCents * (appliedPromo.pct / 100)) : 0;
     const gtaTax = gtaQty * 1000;
     let otherFee = 0;
-    if (otherSub > 0) {
+    if (!useWallet && otherSub > 0) {
       const otherDisc = appliedPromo ? Math.round(otherSub * (appliedPromo.pct / 100)) : 0;
       otherFee = Math.round(Math.max(50, otherSub - otherDisc) * 0.029) + 25;
     }
@@ -547,7 +549,7 @@ html[data-theme="dark"] .icon-sun { display: block; } html[data-theme="dark"] .i
       return `
         <div class="cart-item">
           <div class="cart-item-left">
-            <img class="cart-item-logo" src="${it.img || '/logos/Yonix.png?v=4'}" alt="">
+            <img class="cart-item-logo" src="${it.img || '/logos/Yonix.png?v=5'}" alt="">
             <div style="min-width:0">
               <div class="cart-item-name">${it.name}${q > 1 ? ' ×' + q : ''}</div>
               <div class="cart-item-sub">${it.tier || 'Accès officiel'}</div>
@@ -562,6 +564,11 @@ html[data-theme="dark"] .icon-sun { display: block; } html[data-theme="dark"] .i
     }).join('');
 
     const t = computeTotals();
+    if (useWallet && Math.round((Number(walletBalance) || 0) * 100) < t.totalCents) {
+      errEl.textContent = 'Solde insuffisant : impossible d’acheter ce produit ou de combler avec un autre paiement.';
+      errEl.style.display = 'block';
+      return;
+    }
     document.getElementById('ckSubVal').textContent = fmtCents(t.subCents);
     const dRow = document.getElementById('ckDiscRow');
     if (appliedPromo && t.discCents > 0) {
@@ -571,12 +578,31 @@ html[data-theme="dark"] .icon-sun { display: block; } html[data-theme="dark"] .i
     } else {
       dRow.style.display = 'none';
     }
+    document.getElementById('ckFeeLbl').textContent = useWallet ? 'TVA' : 'TVA & Frais Stripe';
     document.getElementById('ckFeeVal').textContent = fmtCents(t.feeCents);
     document.getElementById('ckTotalVal').textContent = fmtCents(t.totalCents);
-    document.getElementById('ckPayBtn').disabled = false;
-    document.getElementById('ckPayBtn').textContent = useWallet
-      ? `Payer ${fmtCents(t.totalCents)} (Crédits Yonix)`
-      : `Payer ${fmtCents(t.totalCents)}`;
+
+    const payBtn = document.getElementById('ckPayBtn');
+    const walletInfoBox = document.getElementById('walletInfoBox');
+    const balCents = Math.round((Number(walletBalance) || 0) * 100);
+
+    if (useWallet) {
+      const hasEnough = balCents >= t.totalCents;
+      if (walletInfoBox) {
+        walletInfoBox.style.display = 'block';
+        walletInfoBox.innerHTML = hasEnough
+          ? `Solde disponible : <b>${fmtCents(balCents)}</b><br>Total commande : <b>${fmtCents(t.totalCents)}</b><div style="color:#22C55E;font-weight:700;margin-top:6px">Solde suffisant · Nouveau solde après achat : ${fmtCents(balCents - t.totalCents)}</div>`
+          : `Solde disponible : <b>${fmtCents(balCents)}</b> · Total commande : <b>${fmtCents(t.totalCents)}</b><div style="color:#EF4444;font-weight:700;margin-top:6px">Solde insuffisant (il manque ${fmtCents(t.totalCents - balCents)}). Tu ne peux pas acheter ce produit ni combler avec un autre paiement.</div>`;
+      }
+      payBtn.disabled = !hasEnough;
+      payBtn.textContent = hasEnough
+        ? `Payer ${fmtCents(t.totalCents)} (Solde Yonix)`
+        : 'Solde insuffisant';
+    } else {
+      if (walletInfoBox) walletInfoBox.style.display = 'none';
+      payBtn.disabled = false;
+      payBtn.textContent = `Payer ${fmtCents(t.totalCents)}`;
+    }
   }
 
   window.removeCkItem = function(idx) {
@@ -616,7 +642,16 @@ html[data-theme="dark"] .icon-sun { display: block; } html[data-theme="dark"] .i
       document.querySelectorAll('.method-tab').forEach(b => b.classList.remove('active'));
       document.getElementById('cardFieldsBox').style.display = 'none';
       document.getElementById('extPayInfo').style.display = 'none';
+      const wBox = document.getElementById('walletInfoBox');
+      if (wBox) {
+        wBox.style.display = 'block';
+        wBox.classList.remove('panel-fluid');
+        void wBox.offsetWidth;
+        wBox.classList.add('panel-fluid');
+      }
     } else {
+      const wBox = document.getElementById('walletInfoBox');
+      if (wBox) wBox.style.display = 'none';
       document.querySelector('.method-tab[data-m="direct_card"]')?.click();
     }
     render();
@@ -677,6 +712,11 @@ html[data-theme="dark"] .icon-sun { display: block; } html[data-theme="dark"] .i
     }
 
     const t = computeTotals();
+    if (useWallet && Math.round((Number(walletBalance) || 0) * 100) < t.totalCents) {
+      errEl.textContent = 'Solde insuffisant : impossible d’acheter ce produit ou de combler avec un autre paiement.';
+      errEl.style.display = 'block';
+      return;
+    }
     const isMulti = items.length > 1;
     const combinedName = isMulti
       ? items.map(i => `${i.name}${i.quantity > 1 ? ' ×' + i.quantity : ''}`).join(' + ')
@@ -771,14 +811,14 @@ html[data-theme="dark"] .icon-sun { display: block; } html[data-theme="dark"] .i
       if (r.ok) {
         const d = await r.json();
         if (d.email) document.getElementById('ckEmail').value = d.email;
-        if (typeof d.walletBalance !== 'undefined') {
-          walletBalance = Number(d.walletBalance) || 0;
+        const rawBal = d.walletBalance !== undefined ? d.walletBalance : d.profile?.walletBalance;
+        if (typeof rawBal !== 'undefined') {
+          walletBalance = Number(rawBal) || 0;
           document.getElementById('navWalletValue').textContent = walletBalance.toFixed(2).replace('.', ',') + ' €';
           document.getElementById('navWalletPill').style.display = 'inline-flex';
-          if (walletBalance > 0) {
-            document.getElementById('walletBalTxt').textContent = walletBalance.toFixed(2).replace('.', ',') + ' €';
-            document.getElementById('walletToggleBtn').style.display = 'flex';
-          }
+          document.getElementById('walletBalTxt').textContent = walletBalance.toFixed(2).replace('.', ',') + ' €';
+          document.getElementById('walletToggleBtn').style.display = 'flex';
+          render();
         }
       }
     } catch (e) {}

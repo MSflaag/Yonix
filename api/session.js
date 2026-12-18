@@ -4,7 +4,7 @@
 
 import Stripe from 'stripe';
 import { buildOrderMessage, sendOwnerDM } from '../lib/notify.js';
-import { resolveProductLogoPath } from './account/orders.js';
+import { resolveProductLogoPath, loadCustomOrdersFromStripe } from './account/orders.js';
 
 const stripeKey = (process.env.STRIPE_SECRET_KEY || '').trim();
 const isRealStripeKey =
@@ -32,8 +32,12 @@ export default async function handler(req, res) {
 
   const localDeliv = localDeliveries.get(session_id) || {};
 
-  // 1. Check direct card orders in memory first
-  const directOrder = localOrders.get(session_id);
+  // 1. Check direct card / wallet orders in memory first (and reload custom orders from Stripe on cold start)
+  let directOrder = localOrders.get(session_id);
+  if (!directOrder && (String(session_id).startsWith('cs_wallet_') || String(session_id).startsWith('cs_live_') || String(session_id).startsWith('cs_direct_'))) {
+    await loadCustomOrdersFromStripe();
+    directOrder = localOrders.get(session_id);
+  }
   if (directOrder) {
     const m = directOrder.metadata || {};
     const deliveredProduct =

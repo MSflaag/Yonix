@@ -7,6 +7,7 @@ import crypto from 'crypto';
 import { buildOrderMessage, sendOwnerDM } from '../lib/notify.js';
 import { getAuthenticatedEmail, validateVerifiedEmail, findUserAccount } from './auth/send-link.js';
 import { validateUserRouletteCode, markUserRouletteCodeUsed } from './roulette.js';
+import { getOrCreateProfileData, persistProfileData, persistCustomOrderToStripe } from './account/orders.js';
 
 const stripeKey = (process.env.STRIPE_SECRET_KEY || '').trim();
 const isRealStripeKey =
@@ -219,54 +220,38 @@ export default async function handler(req, res) {
     ...(clientEmail ? { clientEmail: String(clientEmail).slice(0, 320) } : {}),
   };
 
-  // ── PAIEMENT PAR SOLDE / CRÉDITS YONIX ──
+  // ── PAIEMENT PAR SOLDE / CRÉDITS YONIX (AUCUN COMPLÉMENT POSSIBLE) ──
   if (paymentMode === 'wallet' || req.body?.useWallet) {
-    const key = authEmail.toLowerCase().trim();
-    let currentBalance = 0;
-    let stripeCust = null;
-    if (stripe) {
-      try {
-        const acct = await findUserAccount(key);
-        stripeCust = acct?.customer || null;
-      } catch (err) {}
-    }
-    const mem = localProfiles.get(key) || {};
-    const m = stripeCust?.metadata || {};
-    currentBalance = parseFloat(Number(mem.walletBalance !== undefined ? mem.walletBalance : (m.walletBalance || 0)).toFixed(2));
-
+    const { profile: walletProfile, cards: walletCards, stripeCust } = await getOrCreateProfileData(authEmail);
+    const currentBalance = parseFloat(Number(walletProfile.walletBalance || 0).toFixed(2));
+    const currentCents = Math.round(currentBalance * 100);
     const totalEuros = amountCents / 100;
-    if (currentBalance < totalEuros) {
+
+    if (currentCents < amountCents) {
       return res.status(400).json({
-        error: `Solde insuffisant : tu disposes de ${currentBalance.toFixed(2)}€ de crédits, mais la commande coûte ${totalEuros.toFixed(2)}€.`
+        error: `Solde insuffisant : tu disposes de ${currentBalance.toFixed(2)}€ de crédits, mais la commande coûte ${totalEuros.toFixed(2)}€. Impossible de combler avec un autre paiement.`
       });
     }
 
-    // Déduction du solde
-    const nextBalance = parseFloat((currentBalance - totalEuros).toFixed(2));
-    localProfiles.set(key, { ...mem, walletBalance: nextBalance });
+    // Déduction stricte du solde
+    const nextBalance = parseFloat(((currentCents - amountCents) / 100).toFixed(2));
+    await persistProfileData(authEmail, {
+      ...walletProfile,
+      walletBalance: nextBalance,
+    }, walletCards, stripeCust);
 
-    if (stripe && stripeCust?.id) {
-      try {
-        await stripe.customers.update(stripeCust.id, {
-          metadata: {
-            ...(stripeCust.metadata || {}),
-            walletBalance: String(nextBalance),
-            updatedAt: new Date().toISOString()
-          }
-        });
-      } catch (err) {}
-    }
-
-    // Création de la session commande locale
+    // Création et persistance de la session commande
     const sessionId = 'cs_wallet_' + crypto.randomBytes(12).toString('hex');
+    const createdTs = Math.floor(Date.now() / 1000);
     const orderRecord = {
       id: sessionId,
       payment_status: 'paid',
       payment_method: 'Solde Crédits Yonix',
       amount_total: amountCents,
       currency: 'eur',
-      customer_details: { email: authEmail, name: authEmail.split('@')[0] },
-      created: Math.floor(Date.now() / 1000),
+      customer_email: authEmail,
+      customer_details: { email: authEmail, name: walletProfile.displayName || authEmail.split('@')[0] },
+      created: createdTs,
       metadata: {
         ...metadata,
         paidWithWallet: 'true',
@@ -275,28 +260,28 @@ export default async function handler(req, res) {
       },
     };
     localOrders.set(sessionId, orderRecord);
+    await persistCustomOrderToStripe(orderRecord);
     if (cleanPromo) await markUserRouletteCodeUsed(authEmail);
 
     // Notification Discord Propriétaire
-    try {
-      const msg = buildOrderMessage({
-        email: authEmail,
-        productName,
-        tierName,
-        priceFormatted: priceRaw,
-        sessionId,
-        paymentMode: 'Solde Crédits Yonix (Portefeuille / Remboursement)',
-        metadata,
-      });
-      await sendOwnerDM(msg);
-    } catch (err) {}
+    sendOwnerDM(buildOrderMessage({
+      accountEmail: authEmail,
+      productName: finalQty > 1 ? `${productName} (×${finalQty})` : productName,
+      tierName,
+      priceRaw,
+      sessionId,
+      clientPrenom,
+      clientNom,
+      clientDOB,
+      clientEmail,
+    })).catch(() => {});
 
     return res.status(200).json({
       ok: true,
       paidWithWallet: true,
       newBalance: nextBalance,
       sessionId,
-      url: `/success.html?session_id=${sessionId}`,
+      url: `${siteUrl}/success?session_id=${encodeURIComponent(sessionId)}`,
     });
   }
 

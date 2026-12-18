@@ -273,7 +273,7 @@ function normalizeFrenchPhone(raw) {
   return { raw: clean, formatted, e164: '+33' + clean.slice(1) };
 }
 
-async function getOrCreateProfileData(email) {
+export async function getOrCreateProfileData(email) {
   const key = email.toLowerCase().trim();
   const mem = localProfiles.get(key) || {};
   let stripeCust = null;
@@ -350,7 +350,7 @@ async function getOrCreateProfileData(email) {
   return { profile, cards: savedCards, stripeCust };
 }
 
-async function persistProfileData(email, profile, cards, stripeCust = null) {
+export async function persistProfileData(email, profile, cards, stripeCust = null) {
   const key = email.toLowerCase().trim();
   const updatedAt = new Date().toISOString();
   const nextProfile = { ...profile, updatedAt };
@@ -574,7 +574,7 @@ async function persistReviewToStripe(review) {
 }
 
 
-async function persistCustomOrderToStripe(orderRecord) {
+export async function persistCustomOrderToStripe(orderRecord) {
   if (!orderRecord || !orderRecord.id) return;
   localOrders.set(orderRecord.id, orderRecord);
   if (!stripe) return;
@@ -615,7 +615,7 @@ async function persistCustomOrderToStripe(orderRecord) {
   }
 }
 
-async function loadCustomOrdersFromStripe() {
+export async function loadCustomOrdersFromStripe() {
   if (!stripe) return;
   try {
     const custs = await stripe.customers.list({ email: 'order@yonix.store', limit: 80 });
@@ -821,9 +821,9 @@ export default async function handler(req, res) {
         }, targetCards, stripeCust);
 
         try {
-          await sendOwnerDM({
-            content: `💰 **Remboursement / Crédit Portefeuille Effectué !**\n• Client : \`${targetEmail}\`\n• Montant : **+${amount.toFixed(2)}€**\n• Nouveau Solde : **${newBalance.toFixed(2)}€**\n• Motif : ${reason}`
-          });
+          await sendOwnerDM(
+            `💰 **Remboursement / Crédit Portefeuille Effectué !**\n• Client : \`${targetEmail}\`\n• Montant : **+${amount.toFixed(2)}€**\n• Nouveau Solde : **${newBalance.toFixed(2)}€**\n• Motif : ${reason}`
+          );
         } catch (err) {}
 
         return res.status(200).json({
@@ -1441,6 +1441,7 @@ export default async function handler(req, res) {
     return res.status(200).json({
       email,
       isAdmin: isAuthorizedAdmin(email, null),
+      walletBalance: Number(profile.walletBalance || 0),
       profile,
       cards,
       orders: directUserOrders,
@@ -1470,6 +1471,7 @@ export default async function handler(req, res) {
     return res.status(200).json({
       email,
       isAdmin: isAuthorizedAdmin(email, null),
+      walletBalance: Number(profile.walletBalance || 0),
       profile,
       cards,
       orders,
@@ -1479,6 +1481,7 @@ export default async function handler(req, res) {
     return res.status(200).json({
       email,
       isAdmin: isAuthorizedAdmin(email, null),
+      walletBalance: Number(profile.walletBalance || 0),
       profile,
       cards,
       orders: directUserOrders,

@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Produit — YONIX</title>
 <meta name="theme-color" content="#0A0E17" id="metaThemeColor">
-<link rel="icon" href="/favicon.ico?v=4" sizes="any">
-<link rel="apple-touch-icon" sizes="180x180" href="/logos/Yonix-192.png?v=4">
-<link rel="icon" type="image/png" href="/logos/Yonix-192.png?v=4">
+<link rel="icon" href="/favicon.ico?v=5" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="/logos/Yonix-192.png?v=5">
+<link rel="icon" type="image/png" href="/logos/Yonix-192.png?v=5">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -328,7 +328,7 @@ body.yonix-page-leaving {
 <header class="nav">
   <div class="nav-in">
     <a href="/" class="brand">
-      <span class="brand-mark"><img src="/logos/Yonix-72.png?v=4" srcset="/logos/Yonix-72.png?v=4 1x, /logos/Yonix-144.png?v=4 2x" alt="YONIX"></span>
+      <span class="brand-mark"><img src="/logos/Yonix-nav.png?v=5" alt="YONIX" style="image-rendering:auto;transform:translateZ(0)"></span>
       <span>YONIX</span>
     </a>
     <nav class="nav-links">
@@ -659,8 +659,9 @@ body.yonix-page-leaving {
       const r = await fetch('/api/account/orders', { credentials: 'same-origin', headers: { 'x-yonix-token': tok } });
       if (r.ok) {
         const d = await r.json();
-        if (typeof d.walletBalance !== 'undefined') {
-          document.getElementById('navWalletValue').textContent = Number(d.walletBalance).toFixed(2).replace('.', ',') + ' €';
+        const rawBal = d.walletBalance !== undefined ? d.walletBalance : d.profile?.walletBalance;
+        if (typeof rawBal !== 'undefined') {
+          document.getElementById('navWalletValue').textContent = Number(rawBal).toFixed(2).replace('.', ',') + ' €';
           document.getElementById('navWalletPill').style.display = 'inline-flex';
         }
       }

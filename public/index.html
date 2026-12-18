@@ -75,10 +75,10 @@
   } catch (e) {}
 })();
 </script>
-<link rel="icon" href="/favicon.ico?v=4" sizes="any">
-<link rel="shortcut icon" href="/favicon.ico?v=4">
-<link rel="icon" id="dynamicFavicon" type="image/png" sizes="192x192" href="/logos/Yonix-192.png?v=4">
-<link rel="apple-touch-icon" sizes="180x180" href="/logos/Yonix-192.png?v=4">
+<link rel="icon" href="/favicon.ico?v=5" sizes="any">
+<link rel="shortcut icon" href="/favicon.ico?v=5">
+<link rel="icon" id="dynamicFavicon" type="image/png" sizes="192x192" href="/logos/Yonix-192.png?v=5">
+<link rel="apple-touch-icon" sizes="180x180" href="/logos/Yonix-192.png?v=5">
 <style>
 :root {
   --bg: #FAFBFF;
@@ -521,9 +521,9 @@ html[data-theme="dark"] .nav.scrolled .nav-in {
 }
 
 .brand-mark {
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
   background: transparent;
   display: flex;
   align-items: center;
@@ -542,6 +542,8 @@ html[data-theme="dark"] .nav.scrolled .nav-in {
   object-position: center;
   display: block;
   border-radius: 0;
+  image-rendering: auto;
+  transform: translateZ(0);
 }
 
 .nav-links {
@@ -7661,7 +7663,7 @@ html[data-theme="light"] .cube-tile img {
 <header class="nav" id="nav">
   <div class="nav-in">
     <a class="brand" href="/" data-nav="top" aria-label="Yonix accueil">
-      <span class="brand-mark"><img class="js-yonix-logo" alt="Yonix logo"></span>
+      <span class="brand-mark"><img class="js-yonix-logo" src="/logos/Yonix-nav.png?v=5" alt="Yonix logo"></span>
       <span>YONIX</span>
     </a>
 
@@ -7789,7 +7791,7 @@ html[data-theme="light"] .cube-tile img {
               <span>GTA 6 PS5</span>
             </a>
             <a href="#boutique" class="cube-tile">
-              <img class="js-gemini-logo" src="/logos/Yonix.png?v=4" alt="Gemini Pro+">
+              <img class="js-gemini-logo" src="/logos/Yonix.png?v=5" alt="Gemini Pro+">
               <span>Gemini Pro+</span>
             </a>
             <a href="#boutique" class="cube-tile">
@@ -7813,7 +7815,7 @@ html[data-theme="light"] .cube-tile img {
               <span>Disney+</span>
             </a>
             <a href="#boutique" class="cube-tile">
-              <img class="js-chatgpt-logo" src="/logos/Yonix.png?v=4" alt="ChatGPT">
+              <img class="js-chatgpt-logo" src="/logos/Yonix.png?v=5" alt="ChatGPT">
               <span>ChatGPT</span>
             </a>
             <a href="#boutique" class="cube-tile">
@@ -8159,7 +8161,7 @@ html[data-theme="light"] .cube-tile img {
 <footer>
   <div class="wrap foot-grid">
     <a class="foot-brand" href="/" data-nav="top">
-      <span class="brand-mark"><img class="js-yonix-logo" alt="Yonix"></span>
+      <span class="brand-mark"><img class="js-yonix-logo" src="/logos/Yonix-nav.png?v=5" alt="Yonix"></span>
       <span>YONIX</span>
     </a>
     <nav aria-label="Pied de page">
@@ -8198,7 +8200,7 @@ html[data-theme="light"] .cube-tile img {
     <div class="roul-wheel-ring">
       <svg class="roul-wheel-svg" id="roulWheelSvg" viewBox="0 0 200 200" aria-hidden="true"></svg>
       <div class="roul-hub">
-        <img class="js-yonix-logo" src="/logos/Yonix.png?v=4" alt="YONIX">
+        <img class="js-yonix-logo" src="/logos/Yonix.png?v=5" alt="YONIX">
       </div>
     </div>
   </div>
@@ -8456,8 +8458,8 @@ html[data-theme="light"] .cube-tile img {
           <div style="font-size:14px;font-weight:700;color:var(--ink);margin-bottom:6px">Payer avec ton Solde Crédits Yonix</div>
           <div style="font-size:13px;color:var(--ink-secondary);line-height:1.5">
             Solde disponible : <b id="cbWalletAvail" style="color:var(--blue);font-size:15px">0,00 €</b>
-            <div id="cbWalletSuffWarning" style="margin-top:6px;font-size:12px;color:var(--amber, #f59e0b);display:none;">
-              ⚠️ Solde insuffisant pour ce montant. Reçois un remboursement ou choisis Carte / Apple Pay.
+            <div id="cbWalletSuffWarning" style="margin-top:6px;font-size:12px;color:#EF4444;font-weight:700;display:none;">
+              ⚠️ Solde insuffisant pour ce montant. Impossible de combler avec un autre moyen de paiement.
             </div>
           </div>
           <button type="button" class="cb-submit-btn" id="cbWalletPayBtn" onclick="submitWalletPayment()" style="margin-top:14px;width:100%;background:linear-gradient(135deg, #4E7CFF, #3B66E8);border:none;color:#fff;padding:12px;border-radius:12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;">
@@ -8642,7 +8644,7 @@ const SPOOFER_SVG = `<svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3
 </svg>`;
 
 /* Populate brand and product logos from new colorful assets */
-RES_IMGS.Yonix = '/logos/Yonix.png?v=4';
+RES_IMGS.Yonix = '/logos/Yonix.png?v=5';
 RES_IMGS.gta6 = '/logos/gta6.png';
 RES_IMGS.gemini = '/logos/gemini.png';
 RES_IMGS.adobe = '/logos/adobe.png';
@@ -8657,8 +8659,8 @@ RES_IMGS.canva = '/logos/canva.png';
 RES_IMGS.disneyplus = '/logos/disneyplus.png';
 $$('.js-yonix-logo').forEach(el => {
   if (el.closest('.brand-mark')) {
-    el.src = '/logos/Yonix-72.png?v=4';
-    el.srcset = '/logos/Yonix-72.png?v=4 1x, /logos/Yonix-144.png?v=4 2x';
+    el.removeAttribute('srcset');
+    el.src = '/logos/Yonix-nav.png?v=5';
   } else {
     el.src = RES_IMGS.Yonix;
   }
@@ -8668,7 +8670,7 @@ $$('.js-chatgpt-logo').forEach(el => { el.src = RES_IMGS.chatgpt; });
 $$('.js-cs2-logo').forEach(el => { el.src = RES_IMGS.csgo; });
 $$('.js-cheat-preview').forEach(el => { el.src = RES_IMGS.cheat_preview; });
 const fav = $('#dynamicFavicon');
-if (fav) fav.href = '/logos/Yonix-192.png?v=4';
+if (fav) fav.href = '/logos/Yonix-192.png?v=5';
 
 /* ===== PRODUCTS (Streamlined & Concise Official Services) ===== */
 const PRODUCTS = [
@@ -9171,6 +9173,17 @@ window.closeDialogSmooth = function closeDialogSmooth(dlg) {
     }
     if (walletPanel) {
       walletPanel.style.display = activePayMethod === 'wallet' ? 'block' : 'none';
+      if (activePayMethod === 'wallet') {
+        const balCents = Math.round((Number(window.CURRENT_USER_WALLET) || 0) * 100);
+        const orderMatch = String(pendingOrder?.priceRaw || '0').replace(',', '.').match(/(\d+(?:\.\d+)?)/);
+        const orderCents = orderMatch ? Math.round(parseFloat(orderMatch[1]) * 100) : 0;
+        const hasEnough = balCents >= orderCents && orderCents > 0;
+        const warnEl = document.getElementById('cbWalletSuffWarning');
+        const lblEl = document.getElementById('cbWalletPayLabel');
+        if (warnEl) warnEl.style.display = hasEnough ? 'none' : 'block';
+        if (walletBtn) walletBtn.disabled = !hasEnough;
+        if (lblEl) lblEl.textContent = hasEnough ? 'Payer avec mon Solde' : 'Solde insuffisant';
+      }
     }
     if (cbBtn) cbBtn.style.display = activePayMethod === 'card' ? 'inline-flex' : 'none';
     if (apayBtn) apayBtn.style.display = activePayMethod === 'apple_pay' ? 'inline-flex' : 'none';
@@ -9186,7 +9199,7 @@ window.closeDialogSmooth = function closeDialogSmooth(dlg) {
     if (balSpan) balSpan.textContent = b.toFixed(2) + '€';
     if (availSpan) availSpan.textContent = b.toFixed(2).replace('.', ',') + ' €';
     if (tab) {
-      tab.style.display = b > 0 ? 'inline-flex' : 'none';
+      tab.style.display = 'inline-flex';
       tab.onclick = () => switchCbPayMethod('wallet');
     }
   };
@@ -9511,7 +9524,7 @@ window.closeDialogSmooth = function closeDialogSmooth(dlg) {
         name: orderPayload.productName || 'Service YONIX',
         tier: orderPayload.tierName || 'Accès officiel',
         price: orderPayload.unitPriceRaw || orderPayload.basePriceRaw || orderPayload.priceRaw || '0€',
-        img: orderPayload.img || '/logos/Yonix.png?v=4',
+        img: orderPayload.img || '/logos/Yonix.png?v=5',
         quantity: orderPayload.quantity || 1,
         ...(orderPayload.downloadFile ? { downloadFile: orderPayload.downloadFile } : {}),
         ...(orderPayload.clientPrenom ? { clientPrenom: orderPayload.clientPrenom } : {}),
@@ -10561,7 +10574,7 @@ function openProduct(id, initialTierIdx = null) {
 
   const vis = $('#dlgVis');
   vis.style.background = vTheme.bg;
-  const logoSrc = curProd.img || '/logos/Yonix.png?v=4';
+  const logoSrc = curProd.img || '/logos/Yonix.png?v=5';
   vis.innerHTML = `
     ${vTheme.banner ? `<img class="dlg-vis-bg-img" src="${vTheme.banner}" alt="${curProd.name}">` : ''}
     <div class="dlg-vis-overlay"></div>
@@ -12065,14 +12078,15 @@ window.toast = toast;
         const data = await r.json();
         if (data && data.email) {
           applyAuthenticatedState(data.email, cachedTok);
-          if (typeof data.walletBalance !== 'undefined') {
-            window.CURRENT_USER_WALLET = data.walletBalance;
+          const rawBal = data.walletBalance !== undefined ? data.walletBalance : data.profile?.walletBalance;
+          if (typeof rawBal !== 'undefined') {
+            window.CURRENT_USER_WALLET = Number(rawBal) || 0;
             const wp = document.getElementById('navWalletPill');
             const wv = document.getElementById('navWalletValue');
-            if (wv) wv.textContent = Number(data.walletBalance).toFixed(2).replace('.', ',') + ' €';
+            if (wv) wv.textContent = Number(window.CURRENT_USER_WALLET).toFixed(2).replace('.', ',') + ' €';
             if (wp) wp.style.display = 'inline-flex';
             if (typeof window.updateCbWalletTabUI === 'function') {
-              window.updateCbWalletTabUI(data.walletBalance);
+              window.updateCbWalletTabUI(window.CURRENT_USER_WALLET);
             }
           }
         }

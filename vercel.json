@@ -24,6 +24,7 @@
     { "source": "/legal", "destination": "/legal.html" },
     { "source": "/boxes", "destination": "/boxes.html" },
     { "source": "/boxes/(.*)", "destination": "/box.html" },
+    { "source": "/minijeux", "destination": "/minijeux.html" },
     { "source": "/box", "destination": "/box.html" },
     { "source": "/box/(.*)", "destination": "/box.html" },
     { "source": "/inventory", "destination": "/inventory.html" },

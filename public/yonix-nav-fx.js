@@ -639,7 +639,9 @@
     const p = location.pathname.replace(/\.html$/i, '').replace(/\/+$/, '') || '/';
     let target = links.find((a) => a.classList.contains('active'));
     if (!target) {
-      if (p.startsWith('/boxes') || p.startsWith('/box')) {
+      if (p.startsWith('/minijeux')) {
+        target = links.find((a) => (a.getAttribute('href') || '').startsWith('/minijeux'));
+      } else if (p.startsWith('/boxes') || p.startsWith('/box')) {
         target = links.find((a) => (a.getAttribute('href') || '').startsWith('/boxes'));
       } else if (p.startsWith('/inventory') || p.startsWith('/inventaire')) {
         target = links.find((a) => (a.getAttribute('href') || '').startsWith('/inventory'));
@@ -763,6 +765,7 @@
       const p = location.pathname.replace(/\/+$/, '') || '/';
       const items = [
         { href: '/#boutique', label: 'Boutique', match: (p === '/' || p.startsWith('/product') || p.startsWith('/checkout')) },
+        { href: '/minijeux', label: 'Mini-Jeux', match: p.startsWith('/minijeux') },
         { href: '/boxes', label: 'Miaouss Boxes', match: (p.startsWith('/boxes') || p.startsWith('/box')) },
         { href: '/inventory', label: 'Inventaire', match: p.startsWith('/inventory') },
         { href: '/#avis', label: 'Avis', match: false },
@@ -812,7 +815,7 @@
   // Elastic liquid squish on click across boxes/inventory/nav controls
   document.addEventListener('pointerdown', (e) => {
     if (e.button && e.button !== 0) return;
-    const el = e.target.closest('.bx-card, .bx-btn-coral, .bx-btn-ghost, .bx-cat-btn, .inv-tab, .bx-mult, .bx-toggle-btn, .bx-links a, .nav-links a, .bx-pill, .bx-back-link');
+    const el = e.target.closest('.bx-card, .mg-card, .mg-play-btn, .mg-mini-btn, .mg-seg-btn, .bx-btn-coral, .bx-btn-ghost, .bx-cat-btn, .inv-tab, .bx-mult, .bx-toggle-btn, .bx-links a, .nav-links a, .bx-pill, .bx-back-link');
     if (!el || el.disabled || typeof el.animate !== 'function') return;
     const isCard = el.classList.contains('bx-card');
     el.animate(isCard ? [

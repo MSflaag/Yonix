@@ -21,13 +21,15 @@
   }
 
   window.BoxFX = {
-    isSoundOn: () => soundEnabled,
+    isSoundOn: () => (window.YonixSFX ? window.YonixSFX.isSoundOn() : soundEnabled),
     toggleSound: () => {
+      if (window.YonixSFX) return !window.YonixSFX.toggleMute();
       soundEnabled = !soundEnabled;
       try { localStorage.setItem(SOUND_KEY, soundEnabled ? '1' : '0'); } catch (_) {}
       return soundEnabled;
     },
     playTick: (pitch = 1) => {
+      if (window.YonixSFX) { window.YonixSFX.rouletteTick(Math.max(0, Math.min(1, pitch))); return; }
       const c = ctx();
       if (!c) return;
       const o = c.createOscillator();
@@ -41,6 +43,7 @@
       o.start(); o.stop(c.currentTime + 0.042);
     },
     playLaunch: () => {
+      if (window.YonixSFX) { window.YonixSFX.rouletteStart(); return; }
       const c = ctx();
       if (!c) return;
       const o = c.createOscillator();
@@ -54,6 +57,7 @@
       o.start(); o.stop(c.currentTime + 0.28);
     },
     playReveal: (rarity) => {
+      if (window.YonixSFX) { window.YonixSFX.revealRarity(rarity); return; }
       const c = ctx();
       if (!c) return;
       const seqMap = {
@@ -130,21 +134,30 @@
   resize();
   window.addEventListener('resize', resize, { passive: true });
 
-  window.BoxFX.burst = (color = '#F97316', count = 28) => {
-    const cx = W * 0.5;
-    const cy = H * 0.42;
-    for (let i = 0; i < count; i++) {
-      const ang = Math.random() * Math.PI * 2;
-      const spd = 2 + Math.random() * 7;
+  const reducedMotion = () => {
+    try { return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (_) { return false; }
+  };
+
+  window.BoxFX.burstAt = (cx, cy, color = '#F97316', count = 24, dust = false) => {
+    if (reducedMotion()) return;
+    const cap = window.innerWidth < 680 ? Math.min(count, 16) : count;
+    for (let i = 0; i < cap; i++) {
+      const ang = dust ? (-Math.PI * 0.08 - Math.random() * Math.PI * 0.84) : Math.random() * Math.PI * 2;
+      const spd = (dust ? 1.5 : 2) + Math.random() * (dust ? 5.5 : 7);
       bursts.push({
-        x: cx, y: cy,
+        x: cx + (dust ? (Math.random() - 0.5) * 44 : 0),
+        y: cy,
         vx: Math.cos(ang) * spd,
-        vy: Math.sin(ang) * spd - 2,
-        r: 2 + Math.random() * 3,
+        vy: Math.sin(ang) * spd - (dust ? 0.5 : 2),
+        r: dust ? 2.5 + Math.random() * 4.5 : 2 + Math.random() * 3.2,
         life: 1,
-        color,
+        color: dust && Math.random() > 0.45 ? 'rgba(226,232,240,0.85)' : color,
       });
     }
+  };
+
+  window.BoxFX.burst = (color = '#F97316', count = 28) => {
+    window.BoxFX.burstAt(W * 0.5, H * 0.42, color, count, false);
   };
 
   (function loop() {

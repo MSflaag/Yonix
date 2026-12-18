@@ -7223,10 +7223,31 @@ html[data-theme="light"] .cube-tile {
   margin: 0;
 }
 
+.hero.hero-miaouss {
+  min-height: calc(100dvh - 68px) !important;
+  display: flex !important;
+  align-items: center !important;
+  padding: 48px 0 44px !important;
+}
+.hero-lusive-grid {
+  margin-bottom: 44px !important;
+}
+.hero-mascot-right {
+  right: -112px;
+  bottom: -18px;
+  width: 136px;
+}
+@media (max-width: 1120px) and (min-width: 921px) {
+  .hero-mascot-right {
+    right: -28px;
+    bottom: -24px;
+    width: 112px;
+  }
+}
 @media (max-width: 920px) {
   .hero-lusive-grid {
     grid-template-columns: 1fr;
-    gap: 32px;
+    gap: 24px;
     text-align: center;
   }
   .hero-lusive-sub {
@@ -7239,19 +7260,20 @@ html[data-theme="light"] .cube-tile {
   .hero-mascot-left {
     display: none;
   }
-  .hero-mascot-right {
-    top: -46px !important;
-    right: 6px !important;
-    bottom: auto !important;
-    width: 78px !important;
-    pointer-events: none;
-    z-index: 4;
+  .hero-lusive-right {
+    margin-top: 40px !important;
   }
-  .hero-cube-showcase {
-    margin-top: 28px !important;
+  .hero-mascot-right {
+    top: -58px !important;
+    right: 12px !important;
+    bottom: auto !important;
+    left: auto !important;
+    width: 70px !important;
+    pointer-events: none;
+    z-index: 8;
   }
   .hero.hero-miaouss {
-    padding: 34px 0 88px !important;
+    padding: 28px 0 56px !important;
   }
   .hero-trust-strip {
     grid-template-columns: 1fr;
@@ -7299,27 +7321,6 @@ html[data-theme="light"] .cube-tile img {
   background: #0B1120 !important;
   padding: 6px !important;
   box-shadow: 0 3px 10px rgba(15, 23, 42, 0.18) !important;
-}
-.hero.hero-miaouss {
-  min-height: calc(100dvh - 68px) !important;
-  display: flex !important;
-  align-items: center !important;
-  padding: 48px 0 44px !important;
-}
-.hero-lusive-grid {
-  margin-bottom: 44px !important;
-}
-.hero-mascot-right {
-  right: -112px !important;
-  bottom: -18px !important;
-  width: 136px !important;
-}
-@media (max-width: 1120px) and (min-width: 921px) {
-  .hero-mascot-right {
-    right: -28px !important;
-    bottom: -24px !important;
-    width: 112px !important;
-  }
 }
 html[data-theme="dark"] .rv-filter-btn.active {
   color: #0F172A !important;

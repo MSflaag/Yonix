@@ -561,6 +561,8 @@ html[data-theme="dark"] .mg-seg-btn.active {
   width: min(390px, 100%);
 }
 .mines-cell {
+  position: relative;
+  overflow: visible;
   aspect-ratio: 1 / 1;
   border-radius: 15px;
   background: linear-gradient(155deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.04));
@@ -596,6 +598,37 @@ html[data-theme="dark"] .mg-seg-btn.active {
 }
 .mines-cell.is-new {
   animation: mgPopReveal 0.32s cubic-bezier(0.22, 1, 0.36, 1), mgPulseRing 0.55s ease-out;
+}
+.mines-cell.is-bomb.is-new {
+  animation: mgBombHit 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mines-cell.is-bomb-cascade {
+  opacity: 0;
+  animation: mgBombCascade 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.mines-boom-ring {
+  position: absolute;
+  inset: -6px;
+  border-radius: 20px;
+  border: 3px solid rgba(251, 146, 60, 0.95);
+  box-shadow: 0 0 28px rgba(249, 115, 22, 0.85), inset 0 0 20px rgba(254, 240, 138, 0.55);
+  pointer-events: none;
+  animation: mgBoomWave 0.58s ease-out forwards;
+  z-index: 6;
+}
+@keyframes mgBombHit {
+  0%   { transform: scale(0.75); filter: brightness(1.9); }
+  38%  { transform: scale(1.16) rotate(-4deg); filter: brightness(1.45); }
+  70%  { transform: scale(0.95) rotate(3deg); }
+  100% { transform: scale(1) rotate(0); filter: brightness(1); }
+}
+@keyframes mgBombCascade {
+  0%   { opacity: 0; transform: scale(0.65); }
+  100% { opacity: 0.62; transform: scale(1); }
+}
+@keyframes mgBoomWave {
+  0%   { transform: scale(0.65); opacity: 1; }
+  100% { transform: scale(2.05); opacity: 0; }
 }
 .mines-cell.is-dim { opacity: 0.42; }
 
@@ -680,6 +713,12 @@ html[data-theme="dark"] .mg-seg-btn.active {
   to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
 }
 .bj-card.is-red { color: #DC2626; }
+.bj-card.is-static { animation: none; }
+.bj-card.is-flipping { animation: bjFlipIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes bjFlipIn {
+  0%   { transform: perspective(500px) rotateY(90deg) scale(0.92); opacity: 0.4; }
+  100% { transform: perspective(500px) rotateY(0deg) scale(1); opacity: 1; }
+}
 .bj-card.is-back {
   background: repeating-linear-gradient(45deg, rgba(30, 58, 138, 0.9), rgba(30, 58, 138, 0.9) 6px, rgba(37, 99, 235, 0.78) 6px, rgba(37, 99, 235, 0.78) 12px);
   border: 2px solid rgba(191, 219, 254, 0.7);
@@ -762,6 +801,19 @@ html[data-theme="dark"] .mg-seg-btn.active {
   color: #FCA5A5;
 }
 .tw-tile.is-new { animation: mgPopReveal 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+.tw-tile.is-safe.is-new { animation: twStepGlow 0.42s cubic-bezier(0.22, 1, 0.36, 1); }
+.tw-tile.is-bomb.is-new { animation: mgBombHit 0.42s cubic-bezier(0.22, 1, 0.36, 1); }
+.tw-tile.is-bomb-cascade { opacity: 0; animation: mgBombCascade 0.3s ease-out forwards; }
+.tw-row.is-floor-up { animation: twFloorRise 0.38s cubic-bezier(0.22, 1, 0.36, 1); }
+@keyframes twStepGlow {
+  0%   { transform: scale(0.84); filter: brightness(1.6); }
+  55%  { transform: scale(1.08); box-shadow: 0 0 28px rgba(74, 222, 128, 0.72); }
+  100% { transform: scale(1); }
+}
+@keyframes twFloorRise {
+  0%   { transform: translateY(6px); filter: brightness(1.3); }
+  100% { transform: translateY(0); filter: brightness(1); }
+}
 
 /* Plinko Canvas Stage */
 .plinko-wrap {
@@ -1008,6 +1060,9 @@ dialog.mg-dlg::backdrop { background: var(--bx-backdrop); backdrop-filter: blur(
       <button type="button" class="bx-btn-coral" onclick="openBankModal('topup')">Recharger (Stripe)</button>
       <button type="button" class="bx-btn-ghost" onclick="openBankModal('withdraw')">Retirer / Convertir</button>
       <button type="button" class="mg-mini-btn" id="mgSfxToggleBtn" onclick="window.__toggleSfx()" style="height:40px;padding:0 15px"></button>
+      <button type="button" class="mg-mini-btn" data-sfx-settings onclick="window.YonixSFX?.openSettingsPopover(this)" title="Volume et réglages audio" aria-label="Réglages audio" style="height:40px;width:40px;padding:0">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+      </button>
     </div>
   </section>
 
@@ -1082,6 +1137,7 @@ dialog.mg-dlg::backdrop { background: var(--bx-backdrop); backdrop-filter: blur(
 </dialog>
 
 <script src="/yonix-nav-fx.js"></script>
+<script src="/yonix-sfx.js"></script>
 <script src="/boxes-fx.js"></script>
 <script src="/yonix-music.js"></script>
 <script>
@@ -1102,8 +1158,13 @@ dialog.mg-dlg::backdrop { background: var(--bx-backdrop); backdrop-filter: blur(
   let bjLastResult = null;
   let lastMinesBoard = null;
   let lastMinesCell = -1;
+  let lastMinesLost = false;
   let lastTowersBoard = null;
   let lastTowersRow = -1;
+  let lastTowersLost = false;
+  let lastTowersCol = -1;
+  let bjAnimTimers = [];
+  let bjDisplayState = null; // { dealer: [], player: [], dealerTotal, playerTotal, banner, animateDealerFrom, animatePlayerFrom, flipHoleIdx }
   let plinkoBalls = [];
   let plinkoFlashes = [];
   let plinkoRaf = null;
@@ -1111,112 +1172,17 @@ dialog.mg-dlg::backdrop { background: var(--bx-backdrop); backdrop-filter: blur(
   let busy = false;
   let activeBankTab = 'topup';
 
-  // ─── STUDIO WEB AUDIO SFX ENGINE (Zero-latency procedural audio) ───
-  const YonixSFX = (() => {
-    let ctx = null;
-    let muted = false;
-    try { muted = localStorage.getItem('yonix_sfx_muted') === '1'; } catch (_) {}
+  const YonixSFX = window.YonixSFX;
 
-    function ac() {
-      if (muted) return null;
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return null;
-      if (!ctx) ctx = new AC();
-      if (ctx.state === 'suspended') ctx.resume().catch(() => {});
-      return ctx;
-    }
+  function clearBjTimers() {
+    while (bjAnimTimers.length) clearTimeout(bjAnimTimers.pop());
+  }
 
-    function tone(freq, dur, type = 'sine', vol = 0.14, delay = 0, endFreq = null) {
-      const c = ac();
-      if (!c) return;
-      const t0 = c.currentTime + delay;
-      const osc = c.createOscillator();
-      const g = c.createGain();
-      osc.type = type;
-      osc.frequency.setValueAtTime(freq, t0);
-      if (endFreq) osc.frequency.exponentialRampToValueAtTime(Math.max(20, endFreq), t0 + dur);
-      g.gain.setValueAtTime(0.0001, t0);
-      g.gain.linearRampToValueAtTime(vol, t0 + 0.012);
-      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-      osc.connect(g);
-      g.connect(c.destination);
-      osc.start(t0);
-      osc.stop(t0 + dur + 0.03);
-    }
-
-    function noise(dur, filterFreq, filterType = 'lowpass', vol = 0.18, endFreq = null) {
-      const c = ac();
-      if (!c) return;
-      const len = Math.floor(c.sampleRate * dur);
-      const buf = c.createBuffer(1, len, c.sampleRate);
-      const data = buf.getChannelData(0);
-      for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
-      const src = c.createBufferSource();
-      src.buffer = buf;
-      const flt = c.createBiquadFilter();
-      flt.type = filterType;
-      flt.frequency.setValueAtTime(filterFreq, c.currentTime);
-      if (endFreq) flt.frequency.exponentialRampToValueAtTime(Math.max(40, endFreq), c.currentTime + dur);
-      const g = c.createGain();
-      g.gain.setValueAtTime(vol, c.currentTime);
-      g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + dur);
-      src.connect(flt);
-      flt.connect(g);
-      g.connect(c.destination);
-      src.start();
-    }
-
-    return {
-      isMuted: () => muted,
-      toggle() {
-        muted = !muted;
-        try { localStorage.setItem('yonix_sfx_muted', muted ? '1' : '0'); } catch (_) {}
-        if (!muted) this.click();
-        return muted;
-      },
-      click() { tone(520, 0.055, 'triangle', 0.08, 0, 260); },
-      gem(streak = 1) {
-        const scale = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66, 1318.5, 1567.98];
-        const base = scale[Math.min(scale.length - 1, Math.max(0, streak - 1))];
-        tone(base, 0.16, 'sine', 0.15, 0);
-        tone(base * 1.5, 0.22, 'triangle', 0.09, 0.04);
-      },
-      bomb() {
-        tone(140, 0.42, 'sawtooth', 0.22, 0, 28);
-        tone(90, 0.50, 'sine', 0.25, 0, 24);
-        noise(0.55, 1100, 'lowpass', 0.30, 85);
-      },
-      cashout() {
-        [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, idx) => tone(f, 0.20, 'triangle', 0.12, idx * 0.055));
-      },
-      card() {
-        noise(0.065, 2200, 'bandpass', 0.14);
-        tone(220, 0.04, 'sine', 0.06, 0, 140);
-      },
-      win(isBig = false) {
-        const notes = isBig ? [523.25, 659.25, 783.99, 1046.5, 1318.5] : [440, 554.37, 659.25, 880];
-        notes.forEach((f, i) => tone(f, 0.24, 'triangle', 0.12, i * 0.065));
-      },
-      lose() {
-        tone(220, 0.18, 'triangle', 0.11, 0, 140);
-        tone(160, 0.28, 'sine', 0.12, 0.10, 95);
-      },
-      climb(floor = 1) {
-        const f = 360 * Math.pow(1.12, Math.max(0, floor - 1));
-        tone(f, 0.14, 'sine', 0.14, 0, f * 1.25);
-        tone(f * 2, 0.14, 'triangle', 0.06, 0.03);
-      },
-      peg(row = 0) {
-        const f = 640 + row * 38 + (Math.random() * 24 - 12);
-        tone(f, 0.045, 'sine', 0.065, 0, f * 0.86);
-      },
-      slot(mult = 1) {
-        if (mult >= 4) this.cashout();
-        else if (mult >= 1) { tone(660, 0.13, 'triangle', 0.12, 0); tone(880, 0.18, 'sine', 0.10, 0.05); }
-        else tone(260, 0.11, 'sine', 0.07, 0, 170);
-      },
-    };
-  })();
+  function fxBurstAtEl(el, color, count, dust) {
+    if (!el || !window.BoxFX?.burstAt) return;
+    const r = el.getBoundingClientRect();
+    window.BoxFX.burstAt(r.left + r.width / 2, r.top + r.height / 2, color, count, dust);
+  }
 
   function syncSfxBtn() {
     const btn = document.getElementById('mgSfxToggleBtn');
@@ -1226,7 +1192,8 @@ dialog.mg-dlg::backdrop { background: var(--bx-backdrop); backdrop-filter: blur(
       ? '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg><span>Son : OFF</span>'
       : '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg><span>Son : ON</span>';
   }
-  window.__toggleSfx = () => { YonixSFX.toggle(); syncSfxBtn(); };
+  window.__toggleSfx = () => { YonixSFX.toggleMute(); syncSfxBtn(); };
+  YonixSFX.subscribe(syncSfxBtn);
 
   const GAME_META_FALLBACK = [
     { id: 'mines',     name: 'Mines',     tagline: 'Évite les bombes cachées et encaisse à tout moment.',     theme: 'violet-orange', rtp: '97.0 %', image: '/logos/minijeux/mines.webp',     available: true },
@@ -1292,6 +1259,10 @@ dialog.mg-dlg::backdrop { background: var(--bx-backdrop); backdrop-filter: blur(
   }
 
   window.__selectMiniGame = function (id) {
+    if (activeGame !== id) {
+      clearBjTimers();
+      YonixSFX.stopCategory('games');
+    }
     activeGame = id;
     renderGamesGrid();
     renderArena();
@@ -1449,19 +1420,30 @@ dialog.mg-dlg::backdrop { background: var(--bx-backdrop); backdrop-filter: blur(
         const isNew = (i === lastMinesCell) ? ' is-new' : '';
         let cls = 'mines-cell';
         let inner = '';
+        let stAttr = '';
         if (g && isRev) {
           cls += ' is-safe' + isNew;
           inner = '<svg width="26" height="26" viewBox="0 0 24 24" fill="#38BDF8" stroke="#E0F2FE" stroke-width="1.5"><polygon points="6 3 18 3 22 9 12 21 2 9"/><polyline points="2 9 22 9" fill="none"/></svg>';
         } else if (!g && show) {
           if (isMine) {
-            cls += ' is-bomb' + (isRev ? isNew : ' is-dim');
-            inner = '<svg width="25" height="25" viewBox="0 0 24 24" fill="#FB923C" stroke="#FEF08A" stroke-width="1.7"><circle cx="11" cy="13" r="6.5"/><path d="M15.5 8.5L18.5 5.5" fill="none"/><path d="M19 3l1 2 2 1-2 1-1 2-1-2-2-1 2-1z" fill="#FDE047" stroke="none"/></svg>';
+            if (isRev && i === lastMinesCell && lastMinesLost) {
+              cls += ' is-bomb is-new';
+              inner = '<span class="mines-boom-ring"></span><svg width="25" height="25" viewBox="0 0 24 24" fill="#FB923C" stroke="#FEF08A" stroke-width="1.7"><circle cx="11" cy="13" r="6.5"/><path d="M15.5 8.5L18.5 5.5" fill="none"/><path d="M19 3l1 2 2 1-2 1-1 2-1-2-2-1 2-1z" fill="#FDE047" stroke="none"/></svg>';
+            } else if (lastMinesLost) {
+              const cascadeOrder = mines.filter((m) => m !== lastMinesCell).indexOf(i);
+              cls += ' is-bomb is-bomb-cascade';
+              stAttr = `style="animation-delay:${120 + Math.max(0, cascadeOrder) * 75}ms"`;
+              inner = '<svg width="24" height="24" viewBox="0 0 24 24" fill="#FB923C" stroke="#FEF08A" stroke-width="1.6"><circle cx="11" cy="13" r="6.5"/><path d="M15.5 8.5L18.5 5.5" fill="none"/><path d="M19 3l1 2 2 1-2 1-1 2-1-2-2-1 2-1z" fill="#FDE047" stroke="none"/></svg>';
+            } else {
+              cls += ' is-bomb is-dim';
+              inner = '<svg width="24" height="24" viewBox="0 0 24 24" fill="#FB923C" stroke="#FEF08A" stroke-width="1.6"><circle cx="11" cy="13" r="6.5"/><path d="M15.5 8.5L18.5 5.5" fill="none"/><path d="M19 3l1 2 2 1-2 1-1 2-1-2-2-1 2-1z" fill="#FDE047" stroke="none"/></svg>';
+            }
           } else {
             cls += ' is-safe' + (isRev ? '' : ' is-dim');
             inner = '<svg width="23" height="23" viewBox="0 0 24 24" fill="#38BDF8" stroke="#E0F2FE" stroke-width="1.5"><polygon points="6 3 18 3 22 9 12 21 2 9"/></svg>';
           }
         }
-        return `<button type="button" class="${cls}" ${g && !isRev ? `onclick="window.__minesPick(${i})"` : 'disabled'}>${inner}</button>`;
+        return `<button type="button" id="mcell-${i}" class="${cls}" ${stAttr} ${g && !isRev ? `onclick="window.__minesPick(${i})"` : 'disabled'}>${inner}</button>`;
       }).join('');
       const gemsFound = g ? g.revealed.length : 0;
       stage.innerHTML = `
@@ -1474,22 +1456,32 @@ dialog.mg-dlg::backdrop { background: var(--bx-backdrop); backdrop-filter: blur(
     } else if (activeGame === 'blackjack') {
       const g = userState?.activeBlackjack;
       const res = !g ? bjLastResult : null;
-      const dealerCards = g ? g.dealerVisible : (res ? res.dealer : [{ r: 'A', s: '♠' }, { r: '?', s: '?', hidden: true }]);
-      const playerCards = g ? g.player : (res ? res.player : [{ r: 'K', s: '♥' }, { r: 'A', s: '♦' }]);
-      const dTotal = g ? g.dealerVisibleTotal : (res ? res.dealerTotal : '?');
-      const pTotal = g ? g.playerTotal : (res ? res.playerTotal : '21');
-      const cardHtml = (c, idx) => {
-        const delay = `style="animation-delay:${idx * 75}ms"`;
-        if (c.hidden) return `<div class="bj-card is-back" ${delay}>YONIX</div>`;
+      const ds = bjDisplayState;
+      const dealerCards = ds ? ds.dealer : (g ? g.dealerVisible : (res ? res.dealer : [{ r: 'A', s: '♠' }, { r: '?', s: '?', hidden: true }]));
+      const playerCards = ds ? ds.player : (g ? g.player : (res ? res.player : [{ r: 'K', s: '♥' }, { r: 'A', s: '♦' }]));
+      const dTotal = ds ? ds.dealerTotal : (g ? g.dealerVisibleTotal : (res ? res.dealerTotal : '?'));
+      const pTotal = ds ? ds.playerTotal : (g ? g.playerTotal : (res ? res.playerTotal : '21'));
+      const cardHtml = (c, idx, isDealer) => {
+        let extraCls = '';
+        if (ds) {
+          const from = isDealer ? ds.animateDealerFrom : ds.animatePlayerFrom;
+          if (isDealer && ds.flipHoleIdx === idx) extraCls = ' is-flipping';
+          else if (idx < from) extraCls = ' is-static';
+        }
+        if (c.hidden) return `<div class="bj-card is-back${extraCls}">YONIX</div>`;
         const isRed = c.s === '♥' || c.s === '♦';
-        return `<div class="bj-card ${isRed ? 'is-red' : ''}" ${delay}>
+        return `<div class="bj-card ${isRed ? 'is-red' : ''}${extraCls}">
           <div class="bj-card-corner"><span>${esc(c.r)}</span><span style="font-size:11px">${esc(c.s)}</span></div>
           <div style="font-size:26px;text-align:center;line-height:1">${esc(c.s)}</div>
           <div class="bj-card-corner is-bot"><span>${esc(c.r)}</span><span style="font-size:11px">${esc(c.s)}</span></div>
         </div>`;
       };
       let banner = '';
-      if (res) {
+      if (ds && ds.showBanner && res) {
+        const bCls = (res.outcome === 'win' || res.outcome === 'blackjack') ? 'win' : res.outcome === 'push' ? 'push' : 'lose';
+        const bTxt = res.outcome === 'blackjack' ? `BLACKJACK ! +${res.payout} Jetons` : res.outcome === 'win' ? `Gagné ! +${res.payout} Jetons` : res.outcome === 'push' ? `Égalité · Mise rendue (${res.payout})` : 'Croupier gagnant';
+        banner = `<div class="bj-banner ${bCls}">${bTxt}</div>`;
+      } else if (!ds && res) {
         const bCls = (res.outcome === 'win' || res.outcome === 'blackjack') ? 'win' : res.outcome === 'push' ? 'push' : 'lose';
         const bTxt = res.outcome === 'blackjack' ? `BLACKJACK ! +${res.payout} Jetons` : res.outcome === 'win' ? `Gagné ! +${res.payout} Jetons` : res.outcome === 'push' ? `Égalité · Mise rendue (${res.payout})` : 'Croupier gagnant';
         banner = `<div class="bj-banner ${bCls}">${bTxt}</div>`;
@@ -1498,12 +1490,12 @@ dialog.mg-dlg::backdrop { background: var(--bx-backdrop); backdrop-filter: blur(
         <div class="bj-table">
           <div class="bj-hand-wrap">
             <div class="bj-hand-title"><span>Croupier Miaouss</span><span class="bj-score">${dTotal}</span></div>
-            <div class="bj-cards">${dealerCards.map(cardHtml).join('')}</div>
+            <div class="bj-cards">${dealerCards.map((c, idx) => cardHtml(c, idx, true)).join('')}</div>
           </div>
           ${banner || '<div class="bj-felt-rule">Blackjack paie 3 pour 2 · Croupier à 17</div>'}
           <div class="bj-hand-wrap">
             <div class="bj-hand-title"><span>Ta main</span><span class="bj-score">${pTotal}</span></div>
-            <div class="bj-cards">${playerCards.map(cardHtml).join('')}</div>
+            <div class="bj-cards">${playerCards.map((c, idx) => cardHtml(c, idx, false)).join('')}</div>
           </div>
         </div>
       `;
@@ -1527,21 +1519,33 @@ dialog.mg-dlg::backdrop { background: var(--bx-backdrop); backdrop-filter: blur(
         const tiles = Array.from({ length: cols }, (_, c) => {
           let cls = 'tw-tile';
           let lbl = isCurrent ? 'Choisir' : '';
+          let stAttr = '';
           if (show && r < (show.picks?.length || 0)) {
             if (rowBombs.includes(c)) {
-              cls += ' is-bomb' + (isNewRow && pickedCol === c ? ' is-new' : '');
-              lbl = '<svg width="16" height="16" viewBox="0 0 24 24" fill="#FB7185" stroke="#FECDD3" stroke-width="1.8"><circle cx="12" cy="13" r="6"/><path d="M16 7l3-3" fill="none"/></svg>';
+              if (isNewRow && pickedCol === c && lastTowersLost) {
+                cls += ' is-bomb is-new';
+                lbl = '<span class="mines-boom-ring"></span><svg width="16" height="16" viewBox="0 0 24 24" fill="#FB7185" stroke="#FECDD3" stroke-width="1.8"><circle cx="12" cy="13" r="6"/><path d="M16 7l3-3" fill="none"/></svg>';
+              } else if (lastTowersLost && !g) {
+                cls += ' is-bomb is-bomb-cascade';
+                stAttr = `style="animation-delay:${110 + c * 65}ms"`;
+                lbl = '<svg width="16" height="16" viewBox="0 0 24 24" fill="#FB7185" stroke="#FECDD3" stroke-width="1.8"><circle cx="12" cy="13" r="6"/><path d="M16 7l3-3" fill="none"/></svg>';
+              } else {
+                cls += ' is-bomb';
+                lbl = '<svg width="16" height="16" viewBox="0 0 24 24" fill="#FB7185" stroke="#FECDD3" stroke-width="1.8"><circle cx="12" cy="13" r="6"/><path d="M16 7l3-3" fill="none"/></svg>';
+              }
             } else if (pickedCol === c) {
               cls += ' is-safe' + (isNewRow ? ' is-new' : '');
               lbl = '<svg width="16" height="16" viewBox="0 0 24 24" fill="#4ADE80" stroke="#DCFCE7" stroke-width="1.6"><polygon points="6 3 18 3 22 9 12 21 2 9"/></svg>';
             }
           } else if (!g && show && rowBombs.includes(c)) {
-            cls += ' is-bomb';
-            lbl = '<svg width="14" height="14" viewBox="0 0 24 24" fill="#FB7185" opacity="0.65"><circle cx="12" cy="12" r="5.5"/></svg>';
+            cls += ' is-bomb' + (lastTowersLost ? ' is-bomb-cascade' : '');
+            if (lastTowersLost) stAttr = `style="animation-delay:${150 + r * 40 + c * 45}ms"`;
+            lbl = '<svg width="14" height="14" viewBox="0 0 24 24" fill="#FB7185" opacity="0.72"><circle cx="12" cy="12" r="5.5"/></svg>';
           }
-          return `<button type="button" class="${cls}" ${isCurrent ? `onclick="window.__towersPick(${c})"` : 'disabled'}>${lbl}</button>`;
+          return `<button type="button" id="tw-${r}-${c}" class="${cls}" ${stAttr} ${isCurrent ? `onclick="window.__towersPick(${c})"` : 'disabled'}>${lbl}</button>`;
         }).join('');
-        return `<div class="tw-row ${isCurrent ? 'is-current' : isCleared ? 'is-cleared' : ''}" style="--tw-cols:${cols};grid-template-columns:60px repeat(${cols}, 1fr)">
+        const floorUpCls = (g && r === level && lastTowersRow === level - 1) ? ' is-floor-up' : '';
+        return `<div class="tw-row ${isCurrent ? 'is-current' : isCleared ? 'is-cleared' : ''}${floorUpCls}" style="--tw-cols:${cols};grid-template-columns:60px repeat(${cols}, 1fr)">
           <span class="tw-row-tag">x${mult.toFixed(2)}</span>
           ${tiles}
         </div>`;
@@ -1671,7 +1675,7 @@ dialog.mg-dlg::backdrop { background: var(--bx-backdrop); backdrop-filter: blur(
         if (r >= 0) {
           const hitPt = b.pts[r + 1] || b.pts[idx];
           plinkoFlashes.push({ x: hitPt.x, y: hitPt.y, t: now });
-          YonixSFX.peg(r);
+          YonixSFX.plinkoPeg(r, b.drop.rows);
         }
       }
 
@@ -1685,7 +1689,7 @@ dialog.mg-dlg::backdrop { background: var(--bx-backdrop); backdrop-filter: blur(
       if (p < 1) {
         survivors.push(b);
       } else {
-        YonixSFX.slot(b.drop.mult);
+        YonixSFX.plinkoSlot(b.drop.mult);
         const binEl = document.querySelector(`#plinkoBinsRow .plinko-bin[data-bin="${b.drop.bin}"]`);
         if (binEl) {
           binEl.classList.remove('is-hit');
@@ -1825,13 +1829,14 @@ dialog.mg-dlg::backdrop { background: var(--bx-backdrop); backdrop-filter: blur(
     }
   };
 
-  // Interactive handlers with SFX & Animations
-  window.__setMinesCount = (n) => { YonixSFX.click(); minesCount = n; renderControls(); renderStage(); };
+  // Interactive handlers with SFX & Animations (strictly synchronized with visual reveals)
+  window.__setMinesCount = (n) => { YonixSFX.click(); minesCount = n; lastMinesLost = false; renderControls(); renderStage(); };
   window.__minesStart = async () => {
     if (busy) return; busy = true;
     YonixSFX.click();
     lastMinesBoard = null;
     lastMinesCell = -1;
+    lastMinesLost = false;
     const d = await apiPost({ action: 'mines_start', betTokens, minesCount });
     if (d && userState) userState.activeMines = d.game;
     busy = false; renderArena(); renderFeeds();
@@ -1842,20 +1847,28 @@ dialog.mg-dlg::backdrop { background: var(--bx-backdrop); backdrop-filter: blur(
     const d = await apiPost({ action: 'mines_pick', cellIndex: cell });
     if (d && userState) {
       if (d.status === 'playing') {
+        lastMinesLost = false;
         userState.activeMines = d.game;
+        renderArena();
         YonixSFX.gem(d.game.revealed.length);
+        fxBurstAtEl(document.getElementById('mcell-' + cell), '#38BDF8', 12, false);
+        busy = false; renderFeeds(); return;
       } else {
         userState.activeMines = null;
         lastMinesBoard = d.game;
         if (d.status === 'lost') {
+          lastMinesLost = true;
+          renderArena();
           YonixSFX.bomb();
-          toast('Mine touchée !', true);
-          renderArena();
           pulseStageShake();
+          fxBurstAtEl(document.getElementById('mcell-' + cell), '#FB923C', 32, true);
+          toast('Mine touchée !', true);
         } else if (d.status === 'cashed_out') {
-          YonixSFX.cashout();
-          toast(`Grille complétée : +${d.payoutTokens} Jetons ✓`);
+          lastMinesLost = false;
           renderArena();
+          YonixSFX.cashout();
+          fxBurstAtEl(document.getElementById('mcell-' + cell), '#4ADE80', 26, false);
+          toast(`Grille complétée : +${d.payoutTokens} Jetons ✓`);
         }
         busy = false; renderFeeds(); return;
       }
@@ -1865,82 +1878,239 @@ dialog.mg-dlg::backdrop { background: var(--bx-backdrop); backdrop-filter: blur(
   window.__minesCashout = async () => {
     if (busy) return; busy = true;
     lastMinesCell = -1;
+    lastMinesLost = false;
     const d = await apiPost({ action: 'mines_cashout' });
     if (d && userState) {
       userState.activeMines = null;
       lastMinesBoard = d.game;
+      renderArena();
       YonixSFX.cashout();
       toast(`Encaissé x${d.mult.toFixed(2)} : +${d.payoutTokens} Jetons ✓`);
+      busy = false; renderFeeds(); return;
     }
     busy = false; renderArena(); renderFeeds();
   };
 
+  function runBjDealSequence(targetGame, finalResult) {
+    clearBjTimers();
+    const dealerFull = finalResult ? finalResult.dealer : targetGame.dealerVisible;
+    const playerFull = finalResult ? finalResult.player : targetGame.player;
+    const stepItems = [
+      { who: 'p', card: playerFull[0] },
+      { who: 'd', card: dealerFull[0] },
+      { who: 'p', card: playerFull[1] },
+      { who: 'd', card: dealerFull[1] },
+    ];
+    bjDisplayState = {
+      dealer: [], player: [], dealerTotal: '?', playerTotal: '?',
+      animateDealerFrom: 0, animatePlayerFrom: 0, flipHoleIdx: -1, showBanner: false,
+    };
+    renderStage();
+    stepItems.forEach((it, idx) => {
+      const tm = setTimeout(() => {
+        if (!bjDisplayState || activeGame !== 'blackjack') return;
+        if (it.who === 'p') {
+          bjDisplayState.animatePlayerFrom = bjDisplayState.player.length;
+          bjDisplayState.player.push(it.card);
+        } else {
+          bjDisplayState.animateDealerFrom = bjDisplayState.dealer.length;
+          bjDisplayState.dealer.push(it.card);
+        }
+        if (idx === stepItems.length - 1 && !finalResult) {
+          bjDisplayState.dealerTotal = targetGame.dealerVisibleTotal;
+          bjDisplayState.playerTotal = targetGame.playerTotal;
+        }
+        renderStage();
+        YonixSFX.cardDraw({ isDealer: it.who === 'd' });
+      }, idx * 165);
+      bjAnimTimers.push(tm);
+    });
+    const endTm = setTimeout(() => {
+      if (finalResult && activeGame === 'blackjack') {
+        bjDisplayState.dealerTotal = finalResult.dealerTotal;
+        bjDisplayState.playerTotal = finalResult.playerTotal;
+        bjDisplayState.showBanner = true;
+        renderStage();
+        if (finalResult.outcome === 'blackjack' || finalResult.outcome === 'win') YonixSFX.bjWin(finalResult.outcome === 'blackjack');
+        else if (finalResult.outcome === 'lose' || finalResult.outcome === 'bust') YonixSFX.bjLose();
+        else YonixSFX.bjPush();
+      }
+      bjDisplayState = null;
+      busy = false;
+      renderControls();
+      renderFeeds();
+    }, stepItems.length * 165 + 140);
+    bjAnimTimers.push(endTm);
+  }
+
+  function runBjActionSequence(prevPlayerLen, prevDealerLen, hadHiddenHole, nextGame, finalResult) {
+    clearBjTimers();
+    const targetPlayer = finalResult ? finalResult.player : nextGame.player;
+    const targetDealer = finalResult ? finalResult.dealer : nextGame.dealerVisible;
+    let curP = targetPlayer.slice(0, prevPlayerLen);
+    let curD = hadHiddenHole
+      ? [targetDealer[0], { r: '?', s: '?', hidden: true }]
+      : targetDealer.slice(0, Math.min(prevDealerLen, targetDealer.length));
+
+    bjDisplayState = {
+      dealer: curD, player: curP,
+      dealerTotal: hadHiddenHole ? (targetDealer[0] ? '?' : '?') : (nextGame?.dealerVisibleTotal ?? finalResult?.dealerTotal),
+      playerTotal: nextGame?.playerTotal ?? finalResult?.playerTotal,
+      animateDealerFrom: curD.length, animatePlayerFrom: curP.length, flipHoleIdx: -1, showBanner: false,
+    };
+
+    let t = 0;
+    const newPlayerCards = targetPlayer.slice(prevPlayerLen);
+    newPlayerCards.forEach((c) => {
+      const tm = setTimeout(() => {
+        if (!bjDisplayState || activeGame !== 'blackjack') return;
+        bjDisplayState.flipHoleIdx = -1;
+        bjDisplayState.animatePlayerFrom = bjDisplayState.player.length;
+        bjDisplayState.animateDealerFrom = bjDisplayState.dealer.length;
+        bjDisplayState.player.push(c);
+        renderStage();
+        YonixSFX.cardDraw({ isDealer: false });
+      }, t);
+      bjAnimTimers.push(tm);
+      t += 190;
+    });
+
+    if (finalResult) {
+      if (hadHiddenHole && targetDealer[1]) {
+        const flipTm = setTimeout(() => {
+          if (!bjDisplayState || activeGame !== 'blackjack') return;
+          bjDisplayState.dealer[1] = targetDealer[1];
+          bjDisplayState.flipHoleIdx = 1;
+          bjDisplayState.animatePlayerFrom = bjDisplayState.player.length;
+          bjDisplayState.animateDealerFrom = 99;
+          renderStage();
+          YonixSFX.cardFlip();
+        }, t);
+        bjAnimTimers.push(flipTm);
+        t += 260;
+      }
+      const startExtraDealer = hadHiddenHole ? 2 : prevDealerLen;
+      targetDealer.slice(startExtraDealer).forEach((c) => {
+        const tm = setTimeout(() => {
+          if (!bjDisplayState || activeGame !== 'blackjack') return;
+          bjDisplayState.flipHoleIdx = -1;
+          bjDisplayState.animateDealerFrom = bjDisplayState.dealer.length;
+          bjDisplayState.animatePlayerFrom = bjDisplayState.player.length;
+          bjDisplayState.dealer.push(c);
+          renderStage();
+          YonixSFX.cardDraw({ isDealer: true });
+        }, t);
+        bjAnimTimers.push(tm);
+        t += 240;
+      });
+    }
+
+    const doneTm = setTimeout(() => {
+      if (finalResult && activeGame === 'blackjack') {
+        bjDisplayState.flipHoleIdx = -1;
+        bjDisplayState.dealerTotal = finalResult.dealerTotal;
+        bjDisplayState.playerTotal = finalResult.playerTotal;
+        bjDisplayState.showBanner = true;
+        renderStage();
+        if (finalResult.outcome === 'blackjack' || finalResult.outcome === 'win') YonixSFX.bjWin(finalResult.outcome === 'blackjack');
+        else if (finalResult.outcome === 'lose' || finalResult.outcome === 'bust') YonixSFX.bjLose();
+        else YonixSFX.bjPush();
+      }
+      bjDisplayState = null;
+      busy = false;
+      renderControls();
+      renderFeeds();
+    }, t + 120);
+    bjAnimTimers.push(doneTm);
+  }
+
   window.__bjDeal = async () => {
     if (busy) return; busy = true;
-    YonixSFX.card();
     bjLastResult = null;
+    clearBjTimers();
     const d = await apiPost({ action: 'bj_deal', betTokens });
     if (d && userState) {
       if (d.status === 'playing') {
         userState.activeBlackjack = d.game;
-        setTimeout(() => YonixSFX.card(), 120);
+        renderControls();
+        runBjDealSequence(d.game, null);
+        return;
       } else {
         userState.activeBlackjack = null;
         bjLastResult = d.result;
-        if (d.result?.outcome === 'blackjack' || d.result?.outcome === 'win') YonixSFX.win(d.result.outcome === 'blackjack');
-        else if (d.result?.outcome === 'lose' || d.result?.outcome === 'bust') YonixSFX.lose();
+        renderControls();
+        runBjDealSequence(null, d.result);
+        return;
       }
     }
     busy = false; renderArena(); renderFeeds();
   };
   window.__bjAction = async (act) => {
     if (busy) return; busy = true;
-    YonixSFX.card();
+    const prevG = userState?.activeBlackjack;
+    const prevPLen = prevG?.player?.length || 0;
+    const prevDLen = prevG?.dealerVisible?.length || 0;
+    const hadHidden = Boolean(prevG?.dealerVisible?.some((c) => c.hidden));
     const d = await apiPost({ action: act });
     if (d && userState) {
       if (d.status === 'playing') {
         userState.activeBlackjack = d.game;
+        renderControls();
+        runBjActionSequence(prevPLen, prevDLen, false, d.game, null);
+        return;
       } else {
         userState.activeBlackjack = null;
         bjLastResult = d.result;
-        if (d.result?.outcome === 'blackjack' || d.result?.outcome === 'win') YonixSFX.win(d.result.outcome === 'blackjack');
-        else if (d.result?.outcome === 'lose' || d.result?.outcome === 'bust') YonixSFX.lose();
-        else YonixSFX.click();
+        renderControls();
+        runBjActionSequence(prevPLen, prevDLen, hadHidden, null, d.result);
+        return;
       }
     }
     busy = false; renderArena(); renderFeeds();
   };
 
-  window.__setTowersMode = (m) => { YonixSFX.click(); towersMode = m; renderControls(); renderStage(); };
+  window.__setTowersMode = (m) => { YonixSFX.click(); towersMode = m; lastTowersLost = false; renderControls(); renderStage(); };
   window.__towersStart = async () => {
     if (busy) return; busy = true;
     YonixSFX.click();
     lastTowersBoard = null;
     lastTowersRow = -1;
+    lastTowersLost = false;
+    lastTowersCol = -1;
     const d = await apiPost({ action: 'towers_start', betTokens, mode: towersMode });
     if (d && userState) userState.activeTowers = d.game;
     busy = false; renderArena();
   };
   window.__towersPick = async (col) => {
     if (busy) return; busy = true;
-    lastTowersRow = userState?.activeTowers?.level ?? -1;
+    const rowIdx = userState?.activeTowers?.level ?? -1;
+    lastTowersRow = rowIdx;
+    lastTowersCol = col;
     const d = await apiPost({ action: 'towers_pick', colIndex: col });
     if (d && userState) {
       if (d.status === 'playing') {
+        lastTowersLost = false;
         userState.activeTowers = d.game;
-        YonixSFX.climb(d.game.level);
+        renderArena();
+        YonixSFX.towerSafe(d.game.level);
+        fxBurstAtEl(document.getElementById(`tw-${rowIdx}-${col}`), '#4ADE80', 14, false);
+        busy = false; renderFeeds(); return;
       } else {
         userState.activeTowers = null;
         lastTowersBoard = d.game;
         if (d.status === 'lost') {
-          YonixSFX.bomb();
-          toast('Piège touché !', true);
+          lastTowersLost = true;
           renderArena();
+          YonixSFX.towerTrap();
           pulseStageShake();
+          fxBurstAtEl(document.getElementById(`tw-${rowIdx}-${col}`), '#FB7185', 28, true);
+          toast('Piège touché !', true);
         } else {
-          YonixSFX.cashout();
-          toast(`Tour terminée : +${d.payoutTokens} Jetons ✓`);
+          lastTowersLost = false;
           renderArena();
+          YonixSFX.cashout();
+          fxBurstAtEl(document.getElementById(`tw-${rowIdx}-${col}`), '#4ADE80', 30, false);
+          toast(`Tour terminée : +${d.payoutTokens} Jetons ✓`);
         }
         busy = false; renderFeeds(); return;
       }
@@ -1950,12 +2120,15 @@ dialog.mg-dlg::backdrop { background: var(--bx-backdrop); backdrop-filter: blur(
   window.__towersCashout = async () => {
     if (busy) return; busy = true;
     lastTowersRow = -1;
+    lastTowersLost = false;
     const d = await apiPost({ action: 'towers_cashout' });
     if (d && userState) {
       userState.activeTowers = null;
       lastTowersBoard = d.game;
+      renderArena();
       YonixSFX.cashout();
       toast(`Encaissé x${d.mult.toFixed(2)} : +${d.payoutTokens} Jetons ✓`);
+      busy = false; renderFeeds(); return;
     }
     busy = false; renderArena(); renderFeeds();
   };

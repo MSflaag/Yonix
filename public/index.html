@@ -242,9 +242,9 @@ html[data-theme="dark"] .reviews-marquee-wrap::after {
 }
 
 html[data-theme="dark"] .toast {
-  background: #1E293B;
-  color: #FFFFFF;
-  border: 1px solid var(--blue-border);
+  background: rgba(18, 32, 68, 0.80);
+  color: #F8FAFC;
+  border: 1px solid rgba(147, 197, 253, 0.36);
 }
 
 .theme-toggle {
@@ -5201,7 +5201,7 @@ html[data-theme="dark"] .cb-err-discord-tag {
 #cartOverlay {
   position: fixed;
   inset: 0;
-  z-index: 190;
+  z-index: 995;
   background: var(--glass-backdrop);
   backdrop-filter: var(--glass-backdrop-blur);
   -webkit-backdrop-filter: var(--glass-backdrop-blur);
@@ -5221,7 +5221,7 @@ html[data-theme="dark"] .cb-err-discord-tag {
   right: 0;
   bottom: 0;
   width: min(400px, 100vw);
-  z-index: 200;
+  z-index: 1000;
   background: var(--glass-bg);
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
@@ -5854,14 +5854,17 @@ html[data-theme="dark"] #mobileMenu {
   position: fixed;
   left: 50%;
   bottom: 24px;
-  z-index: 250;
+  z-index: 990;
   transform: translateX(-50%);
   padding: 12px 22px;
   border-radius: 999px;
-  background: var(--night);
-  color: var(--white);
-  box-shadow: var(--shadow-md);
-  font-weight: 600;
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(24px) saturate(190%);
+  -webkit-backdrop-filter: blur(24px) saturate(190%);
+  border: 1px solid rgba(78, 124, 255, 0.34);
+  color: #0F172A;
+  box-shadow: 0 18px 42px -10px rgba(15, 23, 42, 0.18), inset 0 1px 0 rgba(255, 255, 255, 1);
+  font-weight: 700;
   font-size: 14px;
   white-space: nowrap;
   max-width: calc(100vw - 24px);
@@ -7684,7 +7687,6 @@ html[data-theme="light"] .cube-tile img {
       <span class="cart-total-val" id="cartTotal">0,00 €</span>
     </div>
     <button class="cart-checkout-btn" id="cartCheckoutBtn" onclick="checkoutCart()">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
       <span>Passer la commande</span>
     </button>
   </div>
@@ -10508,6 +10510,7 @@ function smoothNavigate(url) {
   document.body.classList.add('yonix-page-leaving');
   setTimeout(() => { window.location.href = url; }, 200);
 }
+window.smoothNavigate = smoothNavigate;
 window.addEventListener('pageshow', (e) => {
   if (e.persisted) document.body.classList.remove('yonix-page-leaving');
 });
@@ -12482,7 +12485,10 @@ window.toast = toast;
   };
   window.checkoutCart = function() {
     if (!cart.length) return;
-    smoothNavigate('/checkout.html?mode=cart');
+    if (window.closeCart) window.closeCart();
+    if (typeof window.smoothNavigate === 'function') window.smoothNavigate('/checkout.html?mode=cart');
+    else if (typeof window.YonixSmoothNavigate === 'function') window.YonixSmoothNavigate('/checkout.html?mode=cart');
+    else window.location.href = '/checkout.html?mode=cart';
     return;
     if (!window.CURRENT_USER_EMAIL) {
       if (window.closeCart) window.closeCart();

@@ -39,12 +39,12 @@
         height: calc(100% - 8px);
         width: 0;
         border-radius: 999px;
-        background: linear-gradient(165deg, rgba(255, 255, 255, 0.85), rgba(78, 124, 255, 0.16));
+        background: linear-gradient(165deg, rgba(224, 238, 255, 0.92), rgba(78, 124, 255, 0.28));
         backdrop-filter: blur(18px) saturate(200%);
         -webkit-backdrop-filter: blur(18px) saturate(200%);
-        border: 1px solid rgba(78, 124, 255, 0.34);
+        border: 1px solid rgba(78, 124, 255, 0.44);
         box-shadow:
-          0 6px 18px rgba(78, 124, 255, 0.16),
+          0 6px 20px rgba(78, 124, 255, 0.22),
           inset 0 1px 0 rgba(255, 255, 255, 0.98);
         z-index: 1;
         pointer-events: none;
@@ -56,11 +56,11 @@
           opacity 0.2s ease;
       }
       html[data-theme="dark"] .ynx-nav-glider {
-        background: linear-gradient(165deg, rgba(78, 124, 255, 0.26), rgba(37, 99, 235, 0.14));
-        border-color: rgba(147, 197, 253, 0.38);
+        background: linear-gradient(165deg, rgba(78, 124, 255, 0.34), rgba(37, 99, 235, 0.18));
+        border-color: rgba(147, 197, 253, 0.45);
         box-shadow:
-          0 6px 20px rgba(37, 99, 235, 0.28),
-          inset 0 1px 0 rgba(255, 255, 255, 0.22);
+          0 6px 22px rgba(37, 99, 235, 0.34),
+          inset 0 1px 0 rgba(255, 255, 255, 0.26);
       }
       .ynx-nav-glider.is-ready { opacity: 1; }
 
@@ -226,6 +226,24 @@
         color: #FFFFFF;
         box-shadow: 0 6px 18px rgba(78, 124, 255, 0.30);
       }
+
+      /* Global Liquid Glass Toasts across every page (Clair & Sombre) */
+      .toast:not(.toast-err), .bx-toast {
+        background: rgba(255, 255, 255, 0.84) !important;
+        backdrop-filter: blur(24px) saturate(190%) !important;
+        -webkit-backdrop-filter: blur(24px) saturate(190%) !important;
+        border: 1px solid rgba(78, 124, 255, 0.34) !important;
+        color: #0F172A !important;
+        box-shadow: 0 18px 42px -10px rgba(15, 23, 42, 0.18), inset 0 1px 0 rgba(255, 255, 255, 1) !important;
+        border-radius: 999px !important;
+      }
+      html[data-theme="dark"] .toast:not(.toast-err),
+      html[data-theme="dark"] .bx-toast {
+        background: rgba(18, 32, 68, 0.82) !important;
+        border-color: rgba(147, 197, 253, 0.36) !important;
+        color: #F8FAFC !important;
+        box-shadow: 0 18px 46px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+      }
     `;
     document.head.appendChild(st);
   }
@@ -297,7 +315,7 @@
 
   function resolveInitialNavLink(bar) {
     const links = [...bar.querySelectorAll('a')];
-    const p = location.pathname.replace(/\/+$/, '') || '/';
+    const p = location.pathname.replace(/\.html$/i, '').replace(/\/+$/, '') || '/';
     let target = links.find((a) => a.classList.contains('active'));
     if (!target) {
       if (p.startsWith('/boxes') || p.startsWith('/box')) {
@@ -320,6 +338,10 @@
       }
     }
     links.forEach((a) => a.classList.toggle('active', a === target));
+    const loginBtn = document.getElementById('navLoginBtn');
+    if (loginBtn && (p.startsWith('/profile') || p.startsWith('/account') || p.startsWith('/admin'))) {
+      loginBtn.classList.add('active');
+    }
     return target;
   }
 

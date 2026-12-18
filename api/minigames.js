@@ -3,7 +3,7 @@ import crypto from 'crypto';
 import { getAuthenticatedEmail, validateVerifiedEmail } from './auth/send-link.js';
 import { getOrCreateProfileData, persistProfileData, isAuthorizedAdmin } from './account/orders.js';
 import { stripe } from '../lib/boxStore.js';
-import { sendOwnerDM } from '../lib/notify.js';
+import { createDiscordWithdrawTicket } from '../lib/notify.js';
 import {
   TOKEN_RATE_PER_EUR,
   MIN_BET_TOKENS,
@@ -397,23 +397,28 @@ export default async function handler(req, res) {
       };
 
       ust.tokensBalance -= amount;
+      const profData = await getOrCreateProfileData(authEmail).catch(() => ({ profile: {} }));
+      const discordRes = await createDiscordWithdrawTicket({
+        ticket,
+        discordId: profData.profile?.discordId || '',
+        discordTag: profData.profile?.discordTag || '',
+      }).catch((e) => ({ ok: false, channelCreated: false, channelUrl: null, reason: e?.message || 'Erreur Discord' }));
+
+      if (discordRes?.channelUrl) {
+        ticket.discordChannelUrl = discordRes.channelUrl;
+      }
+      ticket.discordSent = Boolean(discordRes?.ok);
+
       ust.withdrawTickets.unshift(ticket);
       await saveMiniUserState(authEmail, ust);
 
       logs.tickets = [ticket, ...(logs.tickets || [])].slice(0, 80);
       await saveMiniGlobalLogs(logs);
 
-      sendOwnerDM(
-        `🎫 **Nouveau Ticket Retrait Mini-Jeux : ${ticket.id}**\n` +
-        `Joueur : \`${authEmail}\`\n` +
-        `Montant : **${amount} Jetons (${eurVal.toFixed(2)} €)**\n` +
-        `Méthode : **${method}**\n` +
-        `Destination : \`${destination}\``
-      ).catch(() => {});
-
       return res.status(200).json({
         ok: true,
         ticket,
+        discord: discordRes,
         tokensBalance: ust.tokensBalance,
         withdrawTickets: ust.withdrawTickets,
       });

@@ -339,6 +339,7 @@ export async function getOrCreateProfileData(email) {
 
   const profile = {
     displayName: mem.displayName !== undefined ? mem.displayName : (m.displayName || stripeCust?.name || defaultName),
+    discordId: mem.discordId !== undefined ? mem.discordId : (m.discordId || ''),
     discordTag: mem.discordTag !== undefined ? mem.discordTag : (m.discordTag || ''),
     bio: mem.bio !== undefined ? mem.bio : (m.bio || 'Membre vérifié YONIX'),
     avatarUrl: mem.avatarUrl !== undefined ? mem.avatarUrl : (metaAvatar || ''),

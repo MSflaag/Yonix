@@ -1698,7 +1698,7 @@ dialog.mg-dlg::backdrop { background: var(--bx-backdrop); backdrop-filter: blur(
     if (userState) {
       const ticketsHtml = (userState.withdrawTickets || []).slice(0, 5).map((t) => `
         <div class="mg-log-row" style="border-color:rgba(78,124,255,0.34)">
-          <span>Ticket <b>${esc(t.id)}</b> · ${esc(t.method)} (${Number(t.amountEur).toFixed(2)} €)</span>
+          <span>Ticket <b>${esc(t.id)}</b> · ${esc(t.method)} (${Number(t.amountEur).toFixed(2)} €)${t.discordChannelUrl ? ` · <a href="${esc(t.discordChannelUrl)}" target="_blank" rel="noopener" style="color:#60A5FA;font-weight:800;text-decoration:underline">Ouvrir Discord</a>` : ''}</span>
           <span style="font-weight:800;color:${t.status === 'paid' ? '#22C55E' : t.status === 'refunded' ? '#F59E0B' : '#60A5FA'}">${esc(t.status)}</span>
         </div>
       `).join('');
@@ -2014,7 +2014,13 @@ dialog.mg-dlg::backdrop { background: var(--bx-backdrop); backdrop-filter: blur(
     const destination = document.getElementById('mgWdDest')?.value || '';
     const d = await apiPost({ action: 'request_withdraw', amountTokens, method, destination });
     if (!d) return;
-    toast(`Ticket ${d.ticket.id} créé ✓`);
+    if (d.discord?.channelCreated) {
+      toast(`Ticket ${d.ticket.id} créé sur Discord ✓`);
+    } else if (d.discord?.dmSent) {
+      toast(`Ticket ${d.ticket.id} envoyé en MP Discord (ajoute le bot avec Gérer les salons pour créer un salon) ✓`);
+    } else {
+      toast(`Ticket ${d.ticket.id} enregistré (${d.discord?.reason || 'Discord non configuré en local'})`, true);
+    }
     renderFeeds();
     document.getElementById('bankModal').close();
   };

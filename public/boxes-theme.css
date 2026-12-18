@@ -248,15 +248,17 @@ html[data-theme="dark"] .bx-theme-btn .icon-moon { display: none; }
 
 @media (max-width: 860px) {
   .bx-links { display: none; }
-  .bx-nav-in { grid-template-columns: 1fr auto; padding: 0 14px; }
+  .bx-nav-in { grid-template-columns: auto 1fr; padding: 0 12px; gap: 8px; max-width: 100%; overflow: hidden; }
+  .bx-nav-right { justify-self: end; min-width: 0; }
 }
 @media (max-width: 560px) {
-  .bx-nav { height: 60px; }
-  .bx-nav-in { padding: 0 12px; gap: 6px; }
-  .bx-brand { font-size: 16px; gap: 8px; }
+  .bx-nav { height: 60px; overflow: hidden; }
+  .bx-nav-in { padding: 0 10px; gap: 6px; }
+  .bx-brand { font-size: 16px; gap: 7px; }
   .bx-brand-mark { width: 31px; height: 31px; border-radius: 9px; }
   .bx-theme-btn { width: 34px; height: 34px; }
-  .bx-pill { height: 34px; padding: 0 10px; font-size: 11.5px; }
+  .bx-pill { height: 34px; padding: 0 10px; font-size: 11.5px; max-width: 135px; overflow: hidden; }
+  .bx-pill span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .bx-pill-wallet .bx-wlbl { display: none; }
   .bx-wrap { padding: 16px 12px max(92px, calc(76px + env(safe-area-inset-bottom, 0px))); }
 }

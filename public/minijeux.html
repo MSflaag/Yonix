@@ -913,6 +913,9 @@ dialog.mg-dlg::backdrop { background: var(--bx-backdrop); backdrop-filter: blur(
 }
 @media (max-width: 720px) {
   .mg-adm-adj { grid-template-columns: 1fr; }
+  #navWalletPill { display: none !important; }
+  .mg-token-chip { max-width: 148px; overflow: hidden; }
+  .mg-token-chip > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 }
 @media (max-width: 880px) {
   .mg-stage { order: -1; }
@@ -957,7 +960,7 @@ dialog.mg-dlg::backdrop { background: var(--bx-backdrop); backdrop-filter: blur(
   .mg-panel { padding: 14px; border-radius: 18px; }
 }
 @media (max-width: 440px) {
-  #navWalletPill { display: none !important; }
+  .mg-token-chip .bx-wlbl { display: none; }
 }
 </style>
 </head>

@@ -160,7 +160,8 @@
       @media (max-width: 860px) {
         .ynx-ham-btn { display: inline-flex; }
         .nav-links, .bx-links { display: none !important; }
-        .nav-in, .bx-nav-in { grid-template-columns: 1fr auto !important; padding-inline: 12px !important; }
+        .nav-in, .bx-nav-in { grid-template-columns: auto minmax(0, 1fr) !important; padding-inline: 12px !important; max-width: 100% !important; overflow: hidden !important; }
+        .nav-right, .bx-nav-right { justify-self: end !important; min-width: 0 !important; max-width: 100% !important; }
       }
       @media (max-width: 560px) {
         .nav-right { gap: 6px !important; }
@@ -209,23 +210,37 @@
         transform: translateY(0) scale(1);
         pointer-events: auto;
       }
-      #ynxAutoMobDrawer a {
+      #ynxAutoMobDrawer a, #ynxAutoMobDrawer button {
         display: flex;
         align-items: center;
-        justify-content: space-between;
+        justify-content: flex-start;
+        gap: 11px;
         padding: 11px 14px;
         border-radius: 13px;
         font-size: 14.5px;
         font-weight: 700;
         color: inherit;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        text-align: left;
+        width: 100%;
+        text-decoration: none;
         transition: background 0.18s ease, color 0.18s ease;
       }
-      #ynxAutoMobDrawer a:hover { background: rgba(78, 124, 255, 0.10); }
+      #ynxAutoMobDrawer a svg, #ynxAutoMobDrawer button svg {
+        width: 18px;
+        height: 18px;
+        flex-shrink: 0;
+        opacity: 0.88;
+      }
+      #ynxAutoMobDrawer a:hover, #ynxAutoMobDrawer button:hover { background: rgba(78, 124, 255, 0.10); }
       #ynxAutoMobDrawer a.active {
         background: linear-gradient(135deg, #4E7CFF, #2563EB);
         color: #FFFFFF;
         box-shadow: 0 6px 18px rgba(78, 124, 255, 0.30);
       }
+      #ynxAutoMobDrawer a.active svg { opacity: 1; }
 
       /* Global Liquid Glass Toasts across every page (Clair & Sombre) */
       .toast:not(.toast-err), .bx-toast {
@@ -762,18 +777,53 @@
       const drawer = document.createElement('nav');
       drawer.id = 'ynxAutoMobDrawer';
       drawer.setAttribute('aria-label', 'Navigation mobile');
-      const p = location.pathname.replace(/\/+$/, '') || '/';
+      const p = location.pathname.replace(/\.html$/i, '').replace(/\/+$/, '') || '/';
       const items = [
-        { href: '/#boutique', label: 'Boutique', match: (p === '/' || p.startsWith('/product') || p.startsWith('/checkout')) },
-        { href: '/minijeux', label: 'Mini-Jeux', match: p.startsWith('/minijeux') },
-        { href: '/boxes', label: 'Miaouss Boxes', match: (p.startsWith('/boxes') || p.startsWith('/box')) },
-        { href: '/inventory', label: 'Inventaire', match: p.startsWith('/inventory') },
-        { href: '/#avis', label: 'Avis', match: false },
-        { href: '/#faq', label: 'FAQ', match: false },
-        { href: '/profile', label: 'Mon Profil', match: p.startsWith('/profile') },
+        {
+          href: '/#boutique',
+          label: 'Boutique',
+          match: (p === '/' || p.startsWith('/product') || p.startsWith('/checkout')),
+          icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>',
+        },
+        {
+          href: '/minijeux',
+          label: 'Mini-Jeux',
+          match: p.startsWith('/minijeux'),
+          icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>',
+        },
+        {
+          href: '/boxes',
+          label: 'Miaouss Boxes',
+          match: (p.startsWith('/boxes') || p.startsWith('/box')),
+          icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>',
+        },
+        {
+          href: '/inventory',
+          label: 'Inventaire',
+          match: p.startsWith('/inventory'),
+          icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>',
+        },
+        {
+          href: '/#avis',
+          label: 'Avis',
+          match: false,
+          icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
+        },
+        {
+          href: '/#faq',
+          label: 'FAQ',
+          match: false,
+          icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
+        },
+        {
+          href: '/profile',
+          label: 'Mon Profil',
+          match: p.startsWith('/profile'),
+          icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
+        },
       ];
-      drawer.innerHTML = items.map((it) => `<a href="${it.href}" class="${it.match ? 'active' : ''}">${it.label}</a>`).join('') +
-        `<button type="button" id="ynxDrawerThemeBtn" style="display:flex;align-items:center;justify-content:space-between;padding:11px 14px;border-radius:13px;font-size:14.5px;font-weight:700;color:inherit;background:transparent;border:none;cursor:pointer;text-align:left;width:100%"><span>Thème (Sombre / Clair)</span></button>`;
+      drawer.innerHTML = items.map((it) => `<a href="${it.href}" class="${it.match ? 'active' : ''}">${it.icon}<span>${it.label}</span></a>`).join('') +
+        `<button type="button" id="ynxDrawerThemeBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span>Thème (Sombre / Clair)</span></button>`;
       document.body.appendChild(backdrop);
       document.body.appendChild(drawer);
 

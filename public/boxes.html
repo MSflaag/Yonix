@@ -341,10 +341,6 @@
         <span>Inventaire</span>
         <b id="navInvCount" style="color:var(--bx-blue)">0</b>
       </a>
-      <a href="/profile" class="bx-pill bx-pill-wallet" id="navWalletPill" title="Solde utilisable uniquement sur la boutique (non misable)">
-        <img src="/logos/miaouss/miaouss-coins.png" alt="" style="width:17px;height:17px;object-fit:contain">
-        <span><span class="bx-wlbl">Solde boutique : </span><b id="navWalletValue">0,00 €</b></span>
-      </a>
       <a href="/profile#admin" class="bx-pill bx-pill-admin" id="navAdminBtn" style="display:none">Admin</a>
     </div>
   </div>
@@ -528,7 +524,8 @@
       userState = d.userState || null;
 
       if (userState) {
-        document.getElementById('navWalletValue').textContent = fmtEur(userState.walletBalance);
+        const wv = document.getElementById('navWalletValue');
+        if (wv) wv.textContent = fmtEur(userState.walletBalance);
         document.getElementById('navInvCount').textContent = String(userState.inventoryCount || 0);
         if (userState.isAdmin) document.getElementById('navAdminBtn').style.display = 'inline-flex';
         const streakHost = document.getElementById('boxesStreakHost');
@@ -536,7 +533,8 @@
           window.YonixMountStreak(streakHost, userState.streak, {
             onClaimed(res) {
               if (res && typeof res.newBalance === 'number') {
-                document.getElementById('navWalletValue').textContent = fmtEur(res.newBalance);
+                const wv2 = document.getElementById('navWalletValue');
+                if (wv2) wv2.textContent = fmtEur(res.newBalance);
               }
               const r = res?.reward || {};
               const parts = [];

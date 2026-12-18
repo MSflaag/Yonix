@@ -28,8 +28,66 @@ const stripe = isRealStripeKey
 const localOrders = globalThis.__yonixOrders || (globalThis.__yonixOrders = new Map());
 const localDeliveries = globalThis.__yonixDeliveries || (globalThis.__yonixDeliveries = new Map());
 const localProfiles = globalThis.__yonixProfiles || (globalThis.__yonixProfiles = new Map());
+const adminHiddenOrders = globalThis.__yonixAdminHiddenOrders || (globalThis.__yonixAdminHiddenOrders = new Set());
 const phoneCodes = globalThis.__yonixPhoneCodes || (globalThis.__yonixPhoneCodes = new Map());
 const liveReviews = globalThis.__yonixReviews || (globalThis.__yonixReviews = []);
+
+function shortOrderHash(id) {
+  return crypto.createHash('sha256').update(String(id || '')).digest('hex').slice(0, 12);
+}
+
+function parseHiddenHashes(meta) {
+  const out = new Set();
+  const raw = String(meta?.hiddenOrderHashes || '');
+  if (raw) raw.split(',').filter(Boolean).forEach((h) => out.add(h));
+  const raw2 = String(meta?.hiddenOrderHashes2 || '');
+  if (raw2) raw2.split(',').filter(Boolean).forEach((h) => out.add(h));
+  return out;
+}
+
+function packHiddenHashes(arr) {
+  const uniq = [...new Set((arr || []).filter(Boolean))].slice(-74);
+  const joined = uniq.join(',');
+  return {
+    hiddenOrderHashes: joined.slice(0, 490),
+    hiddenOrderHashes2: joined.slice(490, 980),
+  };
+}
+
+async function loadAdminHiddenOrders() {
+  if (!stripe) return adminHiddenOrders;
+  try {
+    const custs = await stripe.customers.list({ email: 'admin-hidden@yonix.store', limit: 5 });
+    const c = custs.data.find((x) => x.description === 'YONIX_ADMIN_HIDDEN_ORDERS_V1');
+    if (c?.metadata) {
+      parseHiddenHashes(c.metadata).forEach((h) => adminHiddenOrders.add(h));
+    }
+  } catch (err) {
+    console.warn('[orders] admin hidden load warning:', err.message);
+  }
+  return adminHiddenOrders;
+}
+
+async function persistAdminHiddenOrders() {
+  if (!stripe) return;
+  try {
+    const meta = { ...packHiddenHashes([...adminHiddenOrders]), updatedAt: new Date().toISOString() };
+    const custs = await stripe.customers.list({ email: 'admin-hidden@yonix.store', limit: 5 });
+    const c = custs.data.find((x) => x.description === 'YONIX_ADMIN_HIDDEN_ORDERS_V1');
+    if (c) {
+      await stripe.customers.update(c.id, { metadata: meta });
+    } else {
+      await stripe.customers.create({
+        email: 'admin-hidden@yonix.store',
+        name: 'YONIX Admin Hidden Orders',
+        description: 'YONIX_ADMIN_HIDDEN_ORDERS_V1',
+        metadata: meta,
+      });
+    }
+  } catch (err) {
+    console.warn('[orders] admin hidden save warning:', err.message);
+  }
+}
 
 function getSiteOrigin(req) {
   if (process.env.SITE_URL && !process.env.SITE_URL.includes('your-project.vercel.app')) {
@@ -398,6 +456,7 @@ export async function getOrCreateProfileData(email) {
     streakTotal: parseInt(mem.streakTotal !== undefined ? mem.streakTotal : (m.streakTotal || '0'), 10) || 0,
     streakBest: parseInt(mem.streakBest !== undefined ? mem.streakBest : (m.streakBest || '0'), 10) || 0,
     rouletteBonusSpins: Math.max(0, parseInt(mem.rouletteBonusSpins !== undefined ? mem.rouletteBonusSpins : (m.rouletteBonusSpins || '0'), 10) || 0),
+    hiddenOrderHashes: Array.isArray(mem.hiddenOrderHashes) ? mem.hiddenOrderHashes : [...parseHiddenHashes(m)],
     updatedAt: mem.updatedAt || m.updatedAt || null,
   };
 
@@ -443,6 +502,7 @@ export async function persistProfileData(email, profile, cards, stripeCust = nul
         streakTotal: String(nextProfile.streakTotal || 0),
         streakBest: String(nextProfile.streakBest || 0),
         rouletteBonusSpins: String(Math.max(0, parseInt(nextProfile.rouletteBonusSpins || 0, 10) || 0)),
+        ...packHiddenHashes(nextProfile.hiddenOrderHashes || []),
         savedCardsJson: cardsJson,
         updatedAt,
         ...avatarChunks,
@@ -838,16 +898,46 @@ export default async function handler(req, res) {
       });
     }
 
-    // 1. Actions d'administration (list_all, deliver, send_service_email, delete_review, admin_credit_wallet)
+    // 1. Actions d'administration (list_all, deliver, send_service_email, delete_review, admin_credit_wallet, admin_delete_order, admin_clear_orders)
     if (
       action === 'list_all' ||
       action === 'deliver' ||
       action === 'send_service_email' ||
       action === 'delete_review' ||
-      action === 'admin_credit_wallet'
+      action === 'admin_credit_wallet' ||
+      action === 'admin_delete_order' ||
+      action === 'admin_clear_orders'
     ) {
       if (!isAuthorizedAdmin(email, adminKey)) {
         return res.status(403).json({ error: 'Code administrateur invalide.' });
+      }
+
+      if (action === 'admin_delete_order' || action === 'admin_clear_orders') {
+        const ids = action === 'admin_clear_orders'
+          ? (Array.isArray(body.orderIds) ? body.orderIds : [])
+          : [body.orderId];
+        const cleanIds = ids.map((x) => String(x || '').trim()).filter(Boolean);
+        if (!cleanIds.length) {
+          return res.status(400).json({ error: 'Identifiant de commande manquant.' });
+        }
+        await loadAdminHiddenOrders();
+        for (const id of cleanIds) {
+          adminHiddenOrders.add(shortOrderHash(id));
+          localOrders.delete(id);
+          localDeliveries.delete(id);
+        }
+        await persistAdminHiddenOrders();
+        if (stripe) {
+          try {
+            const custs = await stripe.customers.list({ email: 'order@yonix.store', limit: 80 });
+            for (const c of custs.data) {
+              if (cleanIds.includes(c.name) || cleanIds.includes(c.metadata?.sessionId)) {
+                await stripe.customers.del(c.id).catch(() => {});
+              }
+            }
+          } catch {}
+        }
+        return res.status(200).json({ ok: true, deleted: cleanIds });
       }
 
       if (action === 'delete_review') {
@@ -911,9 +1001,12 @@ export default async function handler(req, res) {
 
       if (action === 'list_all') {
         await loadCustomOrdersFromStripe();
+        await loadAdminHiddenOrders();
+        const notHidden = (o) => !adminHiddenOrders.has(shortOrderHash(o.id));
         const directList = Array.from(localOrders.values())
           .filter((s) => s.payment_status === 'paid')
-          .map(formatSessionOrder);
+          .map(formatSessionOrder)
+          .filter(notHidden);
 
         if (!stripe) {
           directList.sort((a, b) => (b.date || 0) - (a.date || 0));
@@ -924,7 +1017,8 @@ export default async function handler(req, res) {
           const sessions = await stripe.checkout.sessions.list({ limit: 100 });
           const stripeOrders = sessions.data
             .filter((s) => s.payment_status === 'paid')
-            .map(formatSessionOrder);
+            .map(formatSessionOrder)
+            .filter(notHidden);
           const seenIds = new Set(stripeOrders.map((o) => o.id));
           const merged = [
             ...directList.filter((o) => !seenIds.has(o.id)),
@@ -1235,6 +1329,21 @@ export default async function handler(req, res) {
       return res.status(401).json({ error: 'Tu dois être connecté pour modifier ton profil.' });
     }
 
+    if (action === 'delete_order' || action === 'clear_orders') {
+      const ids = action === 'clear_orders'
+        ? (Array.isArray(body.orderIds) ? body.orderIds : [])
+        : [body.orderId];
+      const cleanIds = ids.map((x) => String(x || '').trim()).filter(Boolean);
+      if (!cleanIds.length) {
+        return res.status(400).json({ error: 'Identifiant de commande manquant.' });
+      }
+      const { profile, cards, stripeCust } = await getOrCreateProfileData(email);
+      const nextHashes = new Set(profile.hiddenOrderHashes || []);
+      for (const id of cleanIds) nextHashes.add(shortOrderHash(id));
+      await persistProfileData(email, { ...profile, hiddenOrderHashes: [...nextHashes] }, cards, stripeCust);
+      return res.status(200).json({ ok: true, deleted: cleanIds });
+    }
+
     if (action === 'claim_streak') {
       const result = await claimDailyStreak({
         email,
@@ -1510,6 +1619,7 @@ export default async function handler(req, res) {
   }
 
   const { profile, cards } = await getOrCreateProfileData(email);
+  const hiddenSet = new Set(profile.hiddenOrderHashes || []);
   const target = email.toLowerCase().trim();
   await loadCustomOrdersFromStripe();
 
@@ -1520,7 +1630,8 @@ export default async function handler(req, res) {
       const cEmail = (s.customer_details?.email || s.customer_email || '').toLowerCase().trim();
       return mEmail === target || cEmail === target;
     })
-    .map(formatSessionOrder);
+    .map(formatSessionOrder)
+    .filter((o) => !hiddenSet.has(shortOrderHash(o.id)));
 
   if (!stripe) {
     directUserOrders.sort((a, b) => (b.date || 0) - (a.date || 0));
@@ -1547,7 +1658,8 @@ export default async function handler(req, res) {
         const cEmail = (s.customer_details?.email || s.customer_email || '').toLowerCase().trim();
         return mEmail === target || cEmail === target;
       })
-      .map(formatSessionOrder);
+      .map(formatSessionOrder)
+      .filter((o) => !hiddenSet.has(shortOrderHash(o.id)));
 
     const seenIds = new Set(stripeOrders.map((o) => o.id));
     const orders = [

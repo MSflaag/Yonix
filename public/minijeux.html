@@ -1093,9 +1093,6 @@ dialog.mg-dlg::backdrop { background: var(--bx-backdrop); backdrop-filter: blur(
         <img src="/logos/miaouss/miaouss-coins.png" alt="" style="width:17px;height:17px;object-fit:contain">
         <span><b id="navTokensVal">0</b> <span class="bx-wlbl">Jetons</span></span>
       </button>
-      <a href="/profile" class="bx-pill bx-pill-wallet" id="navWalletPill" title="Solde Boutique Yonix">
-        <span><span class="bx-wlbl">Boutique : </span><b id="navWalletValue">0,00 €</b></span>
-      </a>
     </div>
   </div>
 </header>
@@ -1292,8 +1289,10 @@ dialog.mg-dlg::backdrop { background: var(--bx-backdrop); backdrop-filter: blur(
   function syncHeaderStats() {
     const tok = userState ? Number(userState.tokensBalance || 0) : 0;
     const wal = userState ? Number(userState.walletBalance || 0) : 0;
-    document.getElementById('navTokensVal').textContent = tok.toLocaleString('fr-FR');
-    document.getElementById('navWalletValue').textContent = fmtEur(wal);
+    const tokEl = document.getElementById('navTokensVal');
+    if (tokEl) tokEl.textContent = tok.toLocaleString('fr-FR');
+    const wvEl = document.getElementById('navWalletValue');
+    if (wvEl) wvEl.textContent = fmtEur(wal);
   }
 
   function renderGamesGrid() {

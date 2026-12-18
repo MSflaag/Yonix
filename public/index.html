@@ -3568,7 +3568,8 @@ details {
   border-radius: 14px;
   margin-bottom: 10px;
   background: var(--bg);
-  transition: border-color 0.2s, background-color 0.2s;
+  overflow: hidden;
+  transition: border-color 0.28s ease, background-color 0.28s ease, box-shadow 0.28s ease;
 }
 
 details:last-child {
@@ -3592,6 +3593,7 @@ summary {
   justify-content: space-between;
   align-items: center;
   gap: 14px;
+  user-select: none;
 }
 
 summary::-webkit-details-marker {
@@ -3604,19 +3606,21 @@ summary::after {
   font-weight: 500;
   line-height: 1;
   color: var(--blue);
-  transition: transform 0.25s ease;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 details[open] summary::after {
   transform: rotate(45deg);
 }
 
+details .faq-answer,
 details div {
   margin: 0;
   padding: 0 20px 18px;
   color: var(--gray);
   font-size: 14.5px;
   line-height: 1.65;
+  overflow: hidden;
 }
 
 /* ===== CTA BAND ===== */
@@ -7387,25 +7391,36 @@ html[data-theme="dark"] .rv-filter-btn.active {
 
 .rv-meowth-board-wrap {
   position: relative;
-  margin-top: 12px;
+  margin-top: 16px;
 }
 .rv-meowth-holder {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: center;
-  gap: 12px;
-  margin-bottom: -18px;
+  margin-bottom: 16px;
   position: relative;
   z-index: 3;
   pointer-events: none;
 }
-.rv-meowth-holder-img {
-  width: 128px;
+.rv-meowth-sleep-img {
+  position: absolute;
+  right: -30px;
+  bottom: -24px;
+  width: 172px;
   height: auto;
-  filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.35)) drop-shadow(0 0 16px rgba(251, 191, 36, 0.3));
+  z-index: 6;
+  pointer-events: none;
+  filter: drop-shadow(0 12px 24px rgba(15, 23, 42, 0.28));
+}
+@media (max-width: 760px) {
+  .rv-meowth-sleep-img {
+    width: 108px;
+    right: -4px;
+    bottom: -18px;
+  }
 }
 .rv-meowth-bubble {
-  padding: 7px 14px;
+  padding: 7px 16px;
   border-radius: 999px;
   background: var(--glass-bg);
   backdrop-filter: var(--glass-blur);
@@ -7413,7 +7428,6 @@ html[data-theme="dark"] .rv-filter-btn.active {
   color: var(--ink);
   font-size: 12.5px;
   font-weight: 800;
-  margin-bottom: 42px;
   box-shadow: var(--shadow-sm);
 }
 
@@ -7731,10 +7745,6 @@ html[data-theme="light"] .cube-tile img {
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
       Avis
     </a>
-    <a class="mob-link" href="#faq" data-nav="faq" onclick="closeMobileMenu()">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-      FAQ
-    </a>
     <div class="mob-sep"></div>
     <button class="mob-link" onclick="closeMobileMenu();openCart()">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
@@ -7765,7 +7775,6 @@ html[data-theme="light"] .cube-tile img {
       <a href="/minijeux" id="navBoxes">Mini-Jeux</a>
       <a href="/inventory" id="navInventory">Inventaire</a>
       <a href="#avis" data-nav="avis" id="navAvis">Avis</a>
-      <a href="#faq" data-nav="faq" id="navFaq">FAQ</a>
     </nav>
 
     <div class="nav-right">
@@ -7807,10 +7816,6 @@ html[data-theme="light"] .cube-tile img {
         </div>
       </div>
 
-      <a href="/profile" class="nav-wallet-pill" id="navWalletPill" title="Mon Solde Crédits Yonix">
-        <img src="/logos/miaouss/miaouss-coins.png" alt="" style="width:17px;height:17px;object-fit:contain;flex-shrink:0">
-        <span><span class="wallet-lbl">Crédits : </span><b id="navWalletValue">0,00 €</b></span>
-      </a>
       <button class="nav-login" id="navLoginBtn" onclick="openAuth()" aria-label="Se connecter">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
         <span id="navLoginLabel">Se connecter</span>
@@ -8009,13 +8014,13 @@ html[data-theme="light"] .cube-tile img {
       <p>Retours authentiques publiés par notre communauté après commande.</p>
     </div>
 
-    <!-- Tableau des Avis tenu fièrement par Miaouss (sans carrousel ni cadrillage) -->
+    <!-- Tableau des Avis avec Miaouss endormi en bas à droite -->
     <div class="rv-meowth-board-wrap">
       <div class="rv-meowth-holder" aria-hidden="true">
-        <img src="/logos/miaouss/miaouss-hold.png" alt="Miaouss fier de nos avis" class="rv-meowth-holder-img">
         <span class="rv-meowth-bubble">Miaouss approuvé · 4.9/5 !</span>
       </div>
-      <div class="rv-dashboard rv" style="grid-template-columns: 0.85fr 1.15fr; position:relative; z-index:2; margin-bottom:0;">
+      <div class="rv-dashboard rv" style="grid-template-columns: 0.85fr 1.15fr; position:relative; z-index:2; margin-bottom:0; overflow:visible;">
+        <img src="/logos/miaouss/miaouss-sleep.png" alt="Miaouss endormi" class="rv-meowth-sleep-img" aria-hidden="true">
       <!-- 1. Score Block -->
       <div class="rv-score-block">
         <div class="rv-score-num"><span id="rvAvgScoreVal">4.9</span><small>/ 5</small></div>
@@ -11782,15 +11787,9 @@ window.submitLiveReviewFromIndex = async function() {
   } catch (e) {}
 })();
 
-/* ===== TOAST ===== */
-function toast(msg) {
+/* ===== TOAST (Désactivé — plus de bulles flottantes) ===== */
+function toast() {
   $$('.toast').forEach(t => t.remove());
-  const t = document.createElement('div');
-  t.className = 'toast';
-  t.setAttribute('role', 'status');
-  t.textContent = msg;
-  document.body.append(t);
-  setTimeout(() => t.remove(), 3000);
 }
 window.toast = toast;
 })();
@@ -13071,6 +13070,47 @@ window.toggleTheme = function() {
     raf = requestAnimationFrame(() => { raf = 0; updateTitle(); });
   }, { passive: true });
   updateTitle();
+})();
+
+/* ===== SMOOTH FAQ ACCORDION ANIMATION ===== */
+(function() {
+  document.querySelectorAll('.faq-container details').forEach((det) => {
+    const sum = det.querySelector('summary');
+    const body = det.querySelector('div');
+    if (!sum || !body) return;
+    let anim = null;
+    sum.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (anim) { anim.cancel(); anim = null; }
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (det.open) {
+        if (reduced) { det.open = false; return; }
+        const h = body.scrollHeight;
+        anim = body.animate(
+          [
+            { height: h + 'px', opacity: 1, paddingBottom: '18px' },
+            { height: '0px', opacity: 0, paddingBottom: '0px' },
+          ],
+          { duration: 240, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+        );
+        anim.onfinish = () => { det.open = false; body.style.height = ''; body.style.opacity = ''; body.style.paddingBottom = ''; anim = null; };
+        anim.oncancel = () => { anim = null; };
+      } else {
+        det.open = true;
+        if (reduced) return;
+        const h = body.scrollHeight;
+        anim = body.animate(
+          [
+            { height: '0px', opacity: 0, paddingBottom: '0px' },
+            { height: h + 'px', opacity: 1, paddingBottom: '18px' },
+          ],
+          { duration: 300, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+        );
+        anim.onfinish = () => { body.style.height = ''; body.style.opacity = ''; body.style.paddingBottom = ''; anim = null; };
+        anim.oncancel = () => { anim = null; };
+      }
+    });
+  });
 })();
 </script>
 <script src="/yonix-nav-fx.js"></script>

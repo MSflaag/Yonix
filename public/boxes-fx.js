@@ -82,19 +82,7 @@
         o.start(t); o.stop(t + 0.46);
       });
     },
-    toast: (msg) => {
-      let el = document.getElementById('bxToast');
-      if (!el) {
-        el = document.createElement('div');
-        el.id = 'bxToast';
-        el.className = 'bx-toast';
-        document.body.appendChild(el);
-      }
-      el.textContent = msg;
-      el.classList.add('show');
-      clearTimeout(el._t);
-      el._t = setTimeout(() => el.classList.remove('show'), 3200);
-    },
+    toast: () => {},
     getToken: () => {
       try { return localStorage.getItem('yonix_token') || sessionStorage.getItem('yonix_token') || ''; } catch (_) { return ''; }
     },

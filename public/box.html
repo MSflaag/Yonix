@@ -864,10 +864,6 @@
         <span>Inventaire</span>
         <b id="navInvCount" style="color:var(--bx-blue)">0</b>
       </a>
-      <a href="/profile" class="bx-pill bx-pill-wallet" title="Solde utilisable uniquement sur la boutique (non misable)">
-        <img src="/logos/miaouss/miaouss-coins.png" alt="" style="width:17px;height:17px;object-fit:contain">
-        <span><span class="bx-wlbl">Solde boutique : </span><b id="navWalletValue">0,00 €</b></span>
-      </a>
       <a href="/profile#admin" class="bx-pill bx-pill-admin" id="navAdminBtn" style="display:none">Admin</a>
     </div>
   </div>
@@ -1208,7 +1204,8 @@
 
   function applyUserState() {
     if (!userState) return;
-    document.getElementById('navWalletValue').textContent = fmtEur(userState.walletBalance || 0);
+    const wv = document.getElementById('navWalletValue');
+    if (wv) wv.textContent = fmtEur(userState.walletBalance || 0);
     document.getElementById('navInvCount').textContent = String(userState.inventoryCount || 0);
     if (userState.isAdmin) document.getElementById('navAdminBtn').style.display = 'inline-flex';
     const limBtn = document.getElementById('btnDailyLimit');

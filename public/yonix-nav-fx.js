@@ -242,22 +242,12 @@
       }
       #ynxAutoMobDrawer a.active svg { opacity: 1; }
 
-      /* Global Liquid Glass Toasts across every page (Clair & Sombre) */
-      .toast:not(.toast-err), .bx-toast {
-        background: rgba(255, 255, 255, 0.84) !important;
-        backdrop-filter: blur(24px) saturate(190%) !important;
-        -webkit-backdrop-filter: blur(24px) saturate(190%) !important;
-        border: 1px solid rgba(78, 124, 255, 0.34) !important;
-        color: #0F172A !important;
-        box-shadow: 0 18px 42px -10px rgba(15, 23, 42, 0.18), inset 0 1px 0 rgba(255, 255, 255, 1) !important;
-        border-radius: 999px !important;
-      }
-      html[data-theme="dark"] .toast:not(.toast-err),
-      html[data-theme="dark"] .bx-toast {
-        background: rgba(18, 32, 68, 0.82) !important;
-        border-color: rgba(147, 197, 253, 0.36) !important;
-        color: #F8FAFC !important;
-        box-shadow: 0 18px 46px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+      /* Suppression totale des bulles toast flottantes sur toutes les pages */
+      .toast, .bx-toast, #bxToast, #toastEl, #toast {
+        display: none !important;
+        opacity: 0 !important;
+        visibility: hidden !important;
+        pointer-events: none !important;
       }
 
       /* Daily Streak Liquid Glass Widget (/profile & /boxes) */
@@ -808,12 +798,6 @@
           label: 'Avis',
           match: false,
           icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
-        },
-        {
-          href: '/#faq',
-          label: 'FAQ',
-          match: false,
-          icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
         },
         {
           href: '/profile',

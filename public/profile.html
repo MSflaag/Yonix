@@ -2101,6 +2101,94 @@ html[data-theme="dark"] .toast.toast-err {
   color: #FFFFFF;
 }
 
+.btn-del-order {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #DC2626;
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.28);
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+.btn-del-order:hover {
+  background: rgba(239, 68, 68, 0.16);
+  border-color: rgba(239, 68, 68, 0.5);
+}
+html[data-theme="dark"] .btn-del-order {
+  color: #FCA5A5;
+  background: rgba(239, 68, 68, 0.14);
+  border-color: rgba(248, 113, 113, 0.34);
+}
+.adm-subtabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 6px;
+  border-radius: 16px;
+  background: var(--bg);
+  border: 1px solid var(--blue-border);
+  margin-bottom: 18px;
+}
+.adm-subtab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 15px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--gray);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+.adm-subtab:hover {
+  color: var(--night);
+  background: rgba(78, 124, 255, 0.08);
+}
+.adm-subtab.active {
+  background: linear-gradient(135deg, #2563EB, #4E7CFF);
+  color: #FFFFFF;
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.28);
+}
+.adm-subtab-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  background: rgba(245, 158, 11, 0.22);
+  color: #D97706;
+}
+.adm-subtab.active .adm-subtab-badge {
+  background: rgba(255, 255, 255, 0.24);
+  color: #FFFFFF;
+}
+.adm-panel { display: none; }
+.adm-panel.active { display: block; }
+.adm-filter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.adm-filter-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+.adm-order-editor { display: none; }
+.adm-order-editor.open { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); }
+
 .mail-studio-card {
   position: relative;
   border-radius: 24px;
@@ -2300,7 +2388,6 @@ html[data-theme="dark"] .toast.toast-err {
       <a href="/minijeux">Mini-Jeux</a>
       <a href="/inventory">Inventaire</a>
       <a href="/#avis">Avis</a>
-      <a href="/#faq">FAQ</a>
       <a href="/profile" class="active">Mon Profil</a>
     </nav>
 
@@ -2462,10 +2549,16 @@ html[data-theme="dark"] .toast.toast-err {
                 <p>Retrouve ici l'ensemble de tes achats et accès livrés.</p>
               </div>
             </div>
-            <button class="btn-outline" onclick="reloadUserOrders()">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
-              <span>Actualiser</span>
-            </button>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+              <button type="button" class="btn-del-order" id="clearUserDeliveredBtn" onclick="clearUserDeliveredOrders()" hidden>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+                <span>Supprimer livrées</span>
+              </button>
+              <button class="btn-outline" onclick="reloadUserOrders()">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                <span>Actualiser</span>
+              </button>
+            </div>
           </div>
           <div id="ordersContent"></div>
         </div>
@@ -2625,55 +2718,6 @@ html[data-theme="dark"] .toast.toast-err {
             </div>
           </div>
 
-          <!-- PHONE SECURITY CARD -->
-          <div class="phone-security-card">
-            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:14px">
-              <div>
-                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-                  <h3 style="font-size:16px;font-weight:800;color:var(--night)">Protection par téléphone</h3>
-                  <span id="secPhoneStatusBadge" class="badge-pill badge-phone-warn">Non activé</span>
-                </div>
-                <p style="font-size:13px;color:var(--ink-secondary);margin-top:4px">
-                  Associe ton numéro de téléphone pour sécuriser l'accès à ton compte.
-                </p>
-              </div>
-              <div id="secPhoneRemoveWrap" hidden>
-                <button type="button" class="btn-danger-outline" onclick="removePhoneSecurity()">Retirer</button>
-              </div>
-            </div>
-
-            <div class="form-grid" style="align-items:end">
-              <div class="form-group" style="margin-bottom:0">
-                <label for="secPhoneInput">Numéro de téléphone</label>
-                <input class="form-input" id="secPhoneInput" type="tel" maxlength="16" placeholder="06 12 34 56 78">
-              </div>
-              <div>
-                <button type="button" class="btn-blue" id="sendPhoneCodeBtn" onclick="sendPhoneSecurityCode()" style="width:100%">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                  <span>Envoyer le code</span>
-                </button>
-              </div>
-            </div>
-
-            <!-- CODE VERIFICATION BOX -->
-            <div id="phoneCodeVerifyBox" hidden style="margin-top:16px;padding:16px;border-radius:14px;background:var(--white);border:1.5px solid var(--blue)">
-              <div id="phoneCodeBanner" style="font-size:13px;font-weight:600;color:var(--blue-active);margin-bottom:10px"></div>
-              <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
-                <input class="form-input" id="secPhoneCodeInput" type="text" inputmode="numeric" maxlength="6" placeholder="Code à 6 chiffres" style="max-width:220px;font-weight:800;letter-spacing:0.12em">
-                <button type="button" class="btn-blue" onclick="verifyPhoneSecurityCode()">Valider</button>
-              </div>
-            </div>
-
-            <!-- 2FA TOGGLE WHEN VERIFIED -->
-            <div id="phone2faToggleRow" hidden style="margin-top:16px;padding-top:14px;border-top:1px solid var(--blue-border);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
-              <div>
-                <div style="font-weight:700;font-size:14px;color:var(--night)">Double validation active</div>
-                <div style="font-size:12.5px;color:var(--ink-secondary)">Numéro vérifié : <strong id="verifiedPhoneDisplay"></strong></div>
-              </div>
-              <button type="button" class="btn-outline" id="toggle2faBtn" onclick="togglePhone2fa()"></button>
-            </div>
-          </div>
-
           <!-- PASSWORD CHANGE -->
           <div style="padding:18px;border-radius:16px;background:var(--bg);border:1px solid var(--border);margin-bottom:18px">
             <div style="font-weight:800;font-size:15.5px;color:var(--night);margin-bottom:12px">Mot de passe</div>
@@ -2735,8 +2779,54 @@ html[data-theme="dark"] .toast.toast-err {
             <button type="button" class="btn-blue" onclick="loadAdminOrders()">Déverrouiller le panneau Admin</button>
           </div>
 
-          <!-- PROTECTED ADMIN WORKSPACE (ONLY VISIBLE WHEN ADMIN IS AUTHENTICATED) -->
+          <!-- PROTECTED ADMIN WORKSPACE (ORGANIZED IN 4 CLEAN TABS — ORDERS FIRST) -->
           <div id="adminProtectedZone" hidden>
+            <div class="adm-subtabs" role="tablist" aria-label="Sections Admin">
+              <button type="button" class="adm-subtab active" data-adm-tab="orders" onclick="switchAdminSubTab('orders', this)">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+                <span>Commandes</span>
+                <span class="adm-subtab-badge" id="admOrdersCountBadge">0</span>
+              </button>
+              <button type="button" class="adm-subtab" data-adm-tab="mail" onclick="switchAdminSubTab('mail', this)">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 2L11 13"/><path d="M22 2L15 22 11 13 2 9l20-7z"/></svg>
+                <span>Email Client</span>
+              </button>
+              <button type="button" class="adm-subtab" data-adm-tab="wallet" onclick="switchAdminSubTab('wallet', this)">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 18V6"/></svg>
+                <span>Crédits &amp; Jetons</span>
+              </button>
+              <button type="button" class="adm-subtab" data-adm-tab="boxes" onclick="switchAdminSubTab('boxes', this)">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                <span>Miaouss Boxes</span>
+              </button>
+            </div>
+
+            <!-- ADMIN TAB 1: COMMANDES (DIRECTLY AT THE TOP) -->
+            <div class="adm-panel active" id="adm-panel-orders">
+              <div class="adm-filter-bar">
+                <div class="adm-filter-pills">
+                  <button type="button" class="admin-cat-pill active" data-of="all" onclick="setAdminOrderFilter('all', this)">Toutes (<span id="admCntAll">0</span>)</button>
+                  <button type="button" class="admin-cat-pill" data-of="pending" onclick="setAdminOrderFilter('pending', this)">En attente (<span id="admCntPending">0</span>)</button>
+                  <button type="button" class="admin-cat-pill" data-of="delivered" onclick="setAdminOrderFilter('delivered', this)">Livrées (<span id="admCntDelivered">0</span>)</button>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap">
+                  <button type="button" class="btn-del-order" onclick="clearAdminDeliveredOrders()">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/></svg>
+                    <span>Supprimer livrées</span>
+                  </button>
+                  <button type="button" class="btn-outline" style="padding:7px 12px;font-size:12.5px" onclick="loadAdminOrders()">↻ Actualiser</button>
+                </div>
+              </div>
+              <div id="adminOrdersContent">
+                <div class="empty-state">
+                  <h3>Commandes Clients</h3>
+                  <p>Aucune commande en attente.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- ADMIN TAB 2: CRÉDITS & JETONS -->
+            <div class="adm-panel" id="adm-panel-wallet">
             <!-- REFUND & WALLET CREDIT TOOL FOR ADMIN -->
             <div style="background:var(--bg);border:1.5px solid var(--blue-border);border-radius:18px;padding:22px;margin-bottom:24px;box-shadow:var(--shadow-sm)">
               <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px">
@@ -2770,7 +2860,10 @@ html[data-theme="dark"] .toast.toast-err {
               </div>
               <div id="adminWalletFeedback" style="margin-top:12px;font-size:13px;font-weight:600;display:none"></div>
             </div>
+            </div>
 
+            <!-- ADMIN TAB 3: MIAOUSS BOXES -->
+            <div class="adm-panel" id="adm-panel-boxes">
             <!-- MIAOUSS BOXES ADMIN MANAGER -->
             <div style="background:var(--bg);border:1.5px solid var(--blue-border);border-radius:18px;padding:22px;margin-bottom:24px;color:var(--night)">
               <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px">
@@ -2880,6 +2973,10 @@ html[data-theme="dark"] .toast.toast-err {
                 <div id="abxOpeningsList" style="max-height:210px;overflow-y:auto;font-size:12px;display:flex;flex-direction:column;gap:6px">Aucune ouverture pour le moment.</div>
               </div>
             </div>
+            </div>
+
+            <!-- ADMIN TAB 4: STUDIO EMAIL CLIENT -->
+            <div class="adm-panel" id="adm-panel-mail">
             <!-- STUDIO EMAIL CLIENT — YONIX × MIAOUSS LIQUID GLASS -->
             <div class="mail-studio-card">
               <div class="mail-studio-head">
@@ -2964,12 +3061,6 @@ html[data-theme="dark"] .toast.toast-err {
                 </button>
               </div>
             </div>
-
-            <div id="adminOrdersContent">
-              <div class="empty-state">
-                <h3>Commandes Clients</h3>
-                <p>Aucune commande en attente.</p>
-              </div>
             </div>
           </div>
         </div>
@@ -3234,17 +3325,8 @@ html[data-theme="dark"] .toast.toast-err {
     }
   }, { passive: true });
 
-  // ─── TOAST ───
-  let toastTimer;
-  window.toast = function(msg, ok = true){
-    const t = document.getElementById('toast');
-    t.textContent = msg;
-    t.style.background = '';
-    t.classList.toggle('toast-err', !ok);
-    t.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => t.classList.remove('show'), 3400);
-  };
+  // ─── TOAST (Désactivé — plus de bulles flottantes) ───
+  window.toast = function(){};
 
   function escHtml(s){
     return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -3304,25 +3386,23 @@ html[data-theme="dark"] .toast.toast-err {
     const verifiedPhoneDisplay = document.getElementById('verifiedPhoneDisplay');
     const toggle2faBtn = document.getElementById('toggle2faBtn');
 
-    if (currentProfile.phone && currentProfile.phoneVerified) {
-      if (heroPhoneBadge) {
-        heroPhoneBadge.hidden = false;
-        heroPhoneBadge.className = 'badge-pill badge-phone-ok';
+    if (heroPhoneBadge) heroPhoneBadge.hidden = true;
+    if (secPhoneBadge) {
+      if (currentProfile.phone && currentProfile.phoneVerified) {
+        secPhoneBadge.className = 'badge-pill badge-phone-ok';
+        secPhoneBadge.textContent = currentProfile.twoFactorPhone ? '✓ Vérifié & 2FA' : '✓ Vérifié';
+        if (removeWrap) removeWrap.hidden = false;
+        if (toggleRow) toggleRow.hidden = false;
+        if (verifiedPhoneDisplay) verifiedPhoneDisplay.textContent = currentProfile.phone;
+        if (toggle2faBtn) toggle2faBtn.textContent = currentProfile.twoFactorPhone ? 'Désactiver' : 'Activer';
+        const spi = document.getElementById('secPhoneInput');
+        if (spi) spi.value = currentProfile.phone;
+      } else {
+        secPhoneBadge.className = 'badge-pill badge-phone-warn';
+        secPhoneBadge.textContent = 'Non activé';
+        if (removeWrap) removeWrap.hidden = true;
+        if (toggleRow) toggleRow.hidden = true;
       }
-      if (heroPhoneText) heroPhoneText.textContent = '✓ ' + currentProfile.phone;
-      secPhoneBadge.className = 'badge-pill badge-phone-ok';
-      secPhoneBadge.textContent = currentProfile.twoFactorPhone ? '✓ Vérifié & 2FA' : '✓ Vérifié';
-      removeWrap.hidden = false;
-      toggleRow.hidden = false;
-      verifiedPhoneDisplay.textContent = currentProfile.phone;
-      toggle2faBtn.textContent = currentProfile.twoFactorPhone ? 'Désactiver' : 'Activer';
-      document.getElementById('secPhoneInput').value = currentProfile.phone;
-    } else {
-      if (heroPhoneBadge) heroPhoneBadge.hidden = true;
-      secPhoneBadge.className = 'badge-pill badge-phone-warn';
-      secPhoneBadge.textContent = 'Non activé';
-      removeWrap.hidden = true;
-      toggleRow.hidden = true;
     }
 
     // Populate edit inputs
@@ -3453,14 +3533,17 @@ html[data-theme="dark"] .toast.toast-err {
     }
   };
 
-  // ─── 06 / 07 PHONE SECURITY ───
-  document.getElementById('secPhoneInput').addEventListener('input', function(){
-    let v = this.value.replace(/[^\d+]/g, '');
-    if (v.startsWith('0') && v.length <= 10) {
-      v = v.replace(/(\d{2})(?=\d)/g, '$1 ').trim();
-    }
-    this.value = v;
-  });
+  // ─── 06 / 07 PHONE SECURITY (retiré de l'interface) ───
+  const _secPhoneEl = document.getElementById('secPhoneInput');
+  if (_secPhoneEl) {
+    _secPhoneEl.addEventListener('input', function(){
+      let v = this.value.replace(/[^\d+]/g, '');
+      if (v.startsWith('0') && v.length <= 10) {
+        v = v.replace(/(\d{2})(?=\d)/g, '$1 ').trim();
+      }
+      this.value = v;
+    });
+  }
 
   window.sendPhoneSecurityCode = async function(){
     const phone = document.getElementById('secPhoneInput').value.trim();
@@ -4276,8 +4359,21 @@ html[data-theme="dark"] .toast.toast-err {
     }
   };
 
+  let cachedUserOrders = [];
+  let cachedAdminOrders = [];
+  let adminOrderFilter = 'all';
+
+  function isOrderDelivered(o) {
+    const isExplicitPending = o.deliveryStatus === 'pending' && !o.deliveredProduct && !o.customMessage;
+    return !isExplicitPending && Boolean(o.deliveredProduct || o.downloadFile || o.customMessage || o.deliveryStatus === 'delivered');
+  }
+
   function renderOrders(orders){
-    if (!orders || !orders.length) {
+    cachedUserOrders = Array.isArray(orders) ? orders : [];
+    const clearBtn = document.getElementById('clearUserDeliveredBtn');
+    if (clearBtn) clearBtn.hidden = !cachedUserOrders.some(isOrderDelivered);
+
+    if (!cachedUserOrders.length) {
       return `
         <div class="empty-state">
           <h3>Aucune commande pour le moment</h3>
@@ -4286,20 +4382,19 @@ html[data-theme="dark"] .toast.toast-err {
         </div>`;
     }
 
-    return `<div class="orders-list">${orders.map(o => {
+    return `<div class="orders-list">${cachedUserOrders.map(o => {
       const matchedSvc = findServiceForOrder(o.serviceId || o.serviceName || o.productName);
       const prodImg = o.serviceImage || matchedSvc.img || '/logos/Yonix.png';
       const displayProdName = o.serviceName || o.productName || matchedSvc.name;
       const cleanTierName = String(o.tierName || '').replace(/\s*\(1\s*Clé\s*\/\s*IP[^)]*\)/gi, '').trim();
-      const isExplicitPending = o.deliveryStatus === 'pending' && !o.deliveredProduct && !o.customMessage;
-      const isDelivered = !isExplicitPending && Boolean(o.deliveredProduct || o.downloadFile || o.customMessage || o.deliveryStatus === 'delivered');
+      const isDelivered = isOrderDelivered(o);
       const statusBadge = isDelivered
         ? `<span class="badge-pill badge-active">✓ Livré</span>`
         : `<span class="badge-pill badge-email">En cours de préparation</span>`;
       const isCs2Order = matchedSvc.id === 'cs2' || o.downloadFile === 'cs2-loader.zip' || String(o.downloadFile || '').includes('drive.proton.me');
 
       return `
-      <div class="order-card">
+      <div class="order-card" id="uord-${escHtml(o.id)}">
         <div style="margin-bottom:10px;padding:8px 12px;border-radius:9px;background:rgba(88,101,242,0.08);border:1px solid rgba(88,101,242,0.25);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
           <span style="font-size:12px;font-weight:700;color:var(--night)">Pour recevoir ton produit, crée un ticket sur notre Discord.</span>
           <a href="https://discord.gg/hWxTCnyVka" target="_blank" rel="noopener noreferrer" style="font-size:11.5px;font-weight:700;color:#5865F2;text-decoration:none">Créer un ticket →</a>
@@ -4319,12 +4414,16 @@ html[data-theme="dark"] .toast.toast-err {
               </div>
             </div>
           </div>
-          <div class="order-actions-row${(o.downloadFile || isCs2Order) ? '' : ' single-action'}" style="display:flex;gap:8px;flex-wrap:wrap">
+          <div class="order-actions-row" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
             ${(o.downloadFile || isCs2Order)
               ? `<button type="button" class="btn-blue" onclick="handleDl(this,'${escHtml(o.downloadFile || 'cs2-loader.zip')}')">${dlBtnInner()}</button>`
               : ''}
             <button type="button" class="btn-outline" style="border-color:var(--blue-border);color:var(--blue)" onclick="openProfileReviewModal('${escHtml(displayProdName)}','${escHtml(matchedSvc.id)}','${escHtml(prodImg)}')">
               ★ Laisser un avis
+            </button>
+            <button type="button" class="btn-del-order" title="Supprimer de mon historique" onclick="deleteUserOrder('${escHtml(o.id)}')">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/></svg>
+              <span>Supprimer</span>
             </button>
           </div>
         </div>
@@ -4541,19 +4640,132 @@ html[data-theme="dark"] .toast.toast-err {
     if (msgEl && prevMsgEl) prevMsgEl.textContent = msgEl.value;
   };
 
+  window.deleteUserOrder = async function(orderId){
+    if (!orderId) return;
+    if (!confirm('Supprimer cette commande de ton historique ?')) return;
+    try {
+      const r = await apiFetch('/api/account/orders', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'delete_order', orderId })
+      });
+      if (!r.ok) return;
+      try {
+        const localOrds = JSON.parse(localStorage.getItem('yonix_local_orders') || '[]');
+        localStorage.setItem('yonix_local_orders', JSON.stringify(localOrds.filter(o => o && o.id !== orderId)));
+      } catch (e) {}
+      cachedUserOrders = cachedUserOrders.filter(o => o.id !== orderId);
+      document.getElementById('ordersContent').innerHTML = renderOrders(cachedUserOrders);
+    } catch (e) {}
+  };
+
+  window.clearUserDeliveredOrders = async function(){
+    const deliveredIds = cachedUserOrders.filter(isOrderDelivered).map(o => o.id);
+    if (!deliveredIds.length) return;
+    if (!confirm(`Supprimer les ${deliveredIds.length} commande(s) livrée(s) de ton historique ?`)) return;
+    try {
+      const r = await apiFetch('/api/account/orders', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'clear_orders', orderIds: deliveredIds })
+      });
+      if (!r.ok) return;
+      const delSet = new Set(deliveredIds);
+      try {
+        const localOrds = JSON.parse(localStorage.getItem('yonix_local_orders') || '[]');
+        localStorage.setItem('yonix_local_orders', JSON.stringify(localOrds.filter(o => o && !delSet.has(o.id))));
+      } catch (e) {}
+      cachedUserOrders = cachedUserOrders.filter(o => !delSet.has(o.id));
+      document.getElementById('ordersContent').innerHTML = renderOrders(cachedUserOrders);
+    } catch (e) {}
+  };
+
+  window.switchAdminSubTab = function(name, btn){
+    document.querySelectorAll('.adm-subtab').forEach(b => b.classList.toggle('active', b.dataset.admTab === name));
+    document.querySelectorAll('.adm-panel').forEach(p => p.classList.toggle('active', p.id === 'adm-panel-' + name));
+    if (name === 'boxes' && typeof window.loadAdminBoxes === 'function') window.loadAdminBoxes();
+  };
+
+  window.setAdminOrderFilter = function(filter, btn){
+    adminOrderFilter = filter || 'all';
+    document.querySelectorAll('[data-of]').forEach(b => b.classList.toggle('active', b.dataset.of === adminOrderFilter));
+    renderAdminOrders(cachedAdminOrders);
+  };
+
+  window.toggleAdminOrderEditor = function(orderId){
+    const ed = document.getElementById('admEd_' + orderId);
+    if (!ed) return;
+    const isOpen = ed.classList.toggle('open');
+    if (isOpen) renderOrderCarouselItems(orderId);
+  };
+
+  window.deleteAdminOrder = async function(orderId){
+    if (!orderId) return;
+    if (!confirm('Supprimer définitivement cette commande de la liste Admin ?')) return;
+    const adminKey = document.getElementById('adminKeyInput').value.trim() || sessionStorage.getItem('yonix_admin_key') || localStorage.getItem('yonix_admin_key') || '';
+    try {
+      const r = await apiFetch('/api/account/orders', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'admin_delete_order', adminKey, orderId })
+      });
+      if (!r.ok) return;
+      try {
+        const localOrds = JSON.parse(localStorage.getItem('yonix_local_orders') || '[]');
+        localStorage.setItem('yonix_local_orders', JSON.stringify(localOrds.filter(o => o && o.id !== orderId)));
+      } catch (e) {}
+      cachedAdminOrders = cachedAdminOrders.filter(o => o.id !== orderId);
+      renderAdminOrders(cachedAdminOrders);
+    } catch (e) {}
+  };
+
+  window.clearAdminDeliveredOrders = async function(){
+    const delIds = cachedAdminOrders.filter(isOrderDelivered).map(o => o.id);
+    if (!delIds.length) return;
+    if (!confirm(`Supprimer les ${delIds.length} commande(s) livrée(s) de la vue Admin ?`)) return;
+    const adminKey = document.getElementById('adminKeyInput').value.trim() || sessionStorage.getItem('yonix_admin_key') || localStorage.getItem('yonix_admin_key') || '';
+    try {
+      const r = await apiFetch('/api/account/orders', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'admin_clear_orders', adminKey, orderIds: delIds })
+      });
+      if (!r.ok) return;
+      const delSet = new Set(delIds);
+      try {
+        const localOrds = JSON.parse(localStorage.getItem('yonix_local_orders') || '[]');
+        localStorage.setItem('yonix_local_orders', JSON.stringify(localOrds.filter(o => o && !delSet.has(o.id))));
+      } catch (e) {}
+      cachedAdminOrders = cachedAdminOrders.filter(o => !delSet.has(o.id));
+      renderAdminOrders(cachedAdminOrders);
+    } catch (e) {}
+  };
+
   function renderAdminOrders(orders){
+    cachedAdminOrders = Array.isArray(orders) ? orders : [];
+    const pendingList = cachedAdminOrders.filter(o => !isOrderDelivered(o));
+    const deliveredList = cachedAdminOrders.filter(isOrderDelivered);
+    const badge = document.getElementById('admOrdersCountBadge');
+    if (badge) badge.textContent = String(pendingList.length || cachedAdminOrders.length);
+    const ca = document.getElementById('admCntAll'); if (ca) ca.textContent = String(cachedAdminOrders.length);
+    const cp = document.getElementById('admCntPending'); if (cp) cp.textContent = String(pendingList.length);
+    const cd = document.getElementById('admCntDelivered'); if (cd) cd.textContent = String(deliveredList.length);
+
+    const visible = adminOrderFilter === 'pending' ? pendingList
+      : adminOrderFilter === 'delivered' ? deliveredList
+      : cachedAdminOrders;
+
     const box = document.getElementById('adminOrdersContent');
-    if (!orders.length) {
-      box.innerHTML = `<div class="empty-state"><h3>Aucune commande payée trouvée</h3></div>`;
+    if (!visible.length) {
+      box.innerHTML = `<div class="empty-state"><h3>Aucune commande dans cette vue</h3></div>`;
       return;
     }
-    box.innerHTML = `<div class="orders-list">${orders.map(o => {
+    box.innerHTML = `<div class="orders-list">${visible.map(o => {
       const matched = findServiceForOrder(o.serviceId || o.serviceName || o.productName);
       orderSelectedSvcMap[o.id] = matched;
       orderCatFilterMap[o.id] = 'all';
 
-      const isExplicitPending = o.deliveryStatus === 'pending' && !o.deliveredProduct && !o.customMessage;
-      const isDelivered = !isExplicitPending && Boolean(o.deliveredProduct || o.downloadFile || o.customMessage || o.deliveryStatus === 'delivered');
+      const isDelivered = isOrderDelivered(o);
       const defaultMsg = o.customMessage || matched.defaultMsg;
       const bfDetails = (o.clientPrenom || o.clientNom || o.clientDOB)
         ? `<div style="margin-top:6px;font-size:12.5px;color:var(--amber);font-weight:600">Infos Basic Fit : ${escHtml(o.clientPrenom)} ${escHtml(o.clientNom)} · Né(e): ${escHtml(o.clientDOB)} · Email: ${escHtml(o.clientEmail)}</div>`
@@ -4575,14 +4787,23 @@ html[data-theme="dark"] .toast.toast-err {
               </div>
             </div>
           </div>
-          <div id="admStatusBadge_${escHtml(o.id)}">
-            ${isDelivered
-              ? `<span class="badge-pill badge-active">✓ Livré</span>`
-              : `<span class="badge-pill badge-phone-warn">En attente de livraison</span>`}
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <div id="admStatusBadge_${escHtml(o.id)}">
+              ${isDelivered
+                ? `<span class="badge-pill badge-active">✓ Livré</span>`
+                : `<span class="badge-pill badge-phone-warn">En attente</span>`}
+            </div>
+            <button type="button" class="btn-outline" style="padding:7px 12px;font-size:12.5px" onclick="toggleAdminOrderEditor('${escHtml(o.id)}')">
+              ${isDelivered ? 'Modifier' : 'Livrer'}
+            </button>
+            <button type="button" class="btn-del-order" onclick="deleteAdminOrder('${escHtml(o.id)}')" title="Supprimer cette commande">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/></svg>
+              <span>Supprimer</span>
+            </button>
           </div>
         </div>
 
-        <div style="display:flex;flex-direction:column;gap:12px;margin-top:16px;padding-top:16px;border-top:1px solid var(--border)">
+        <div class="adm-order-editor${isDelivered ? '' : ' open'}" id="admEd_${escHtml(o.id)}">
           <div style="font-size:13px;font-weight:800;color:var(--night)">
             1. Choisis la catégorie / le service à envoyer dans l'email client (avec son image) :
           </div>
@@ -4653,7 +4874,7 @@ html[data-theme="dark"] .toast.toast-err {
       </div>`;
     }).join('')}</div>`;
 
-    orders.forEach(o => renderOrderCarouselItems(o.id));
+    visible.filter(o => !isOrderDelivered(o)).forEach(o => renderOrderCarouselItems(o.id));
   }
 
   window.sendProductToOrder = async function(sessionId, btn){

@@ -109,11 +109,12 @@ function escapeHtml(s) {
 }
 
 export function resolveProductLogoPath(serviceIdOrName, fallbackPath) {
-  if (fallbackPath && String(fallbackPath).startsWith('/logos/')) return fallbackPath;
+  if (fallbackPath && String(fallbackPath).startsWith('/logos/') && !String(fallbackPath).includes('/logos/Yonix.png')) return fallbackPath;
   const q = String(serviceIdOrName || '').toLowerCase();
   if (q.includes('gta')) return '/logos/gta6.png';
   if (q.includes('basic') || q.includes('fit')) return '/logos/basicfit.png';
   if (q.includes('photoshop') || q.includes('adobe')) return '/logos/adobe.png';
+  if (q.includes('tacos')) return '/logos/otacos.png';
   if (q.includes('spotify')) return '/logos/spotify.png';
   if (q.includes('netflix')) return '/logos/netflix.png';
   if (q.includes('crunchyroll')) return '/logos/crunchyroll.png';

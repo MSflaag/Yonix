@@ -908,7 +908,7 @@ main {
   })();
 
   function resolveProductLogo(nameOrId, fallback) {
-    if (fallback && String(fallback).startsWith('/logos/')) return fallback;
+    if (fallback && String(fallback).startsWith('/logos/') && !String(fallback).includes('/logos/Yonix.png')) return fallback;
     const q = String(nameOrId || '').toLowerCase();
     if (q.includes('gta')) return '/logos/gta6.png';
     if (q.includes('basic') || q.includes('fit')) return '/logos/basicfit.png';

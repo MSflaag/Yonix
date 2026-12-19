@@ -119,6 +119,16 @@ export function resolveProductLogoPath(serviceIdOrName, fallbackPath) {
   if (q.includes('crunchyroll')) return '/logos/crunchyroll.png';
   if (q.includes('canva')) return '/logos/canva.png';
   if (q.includes('disney')) return '/logos/disneyplus.png';
+  if (q.includes('deezer')) return '/logos/deezer.png';
+  if (q.includes('apple') && (q.includes('music') || q.includes('musique'))) return '/logos/apple-music.png';
+  if (q.includes('apple') && q.includes('tv')) return '/logos/apple-tv.png';
+  if (q.includes('sncf')) return '/logos/sncf.png';
+  if (q.includes('twitch')) return '/logos/twitch-prime.png';
+  if (q.includes('prime') || q.includes('amazon')) return '/logos/prime-video.png';
+  if (q.includes('fortnite')) return '/logos/fortnite.png';
+  if (q.includes('duolingo')) return '/logos/duolingo.png';
+  if (q.includes('vbuck') || q.includes('v-buck')) return '/logos/vbucks.png';
+  if (q.includes('booking')) return '/logos/booking.png';
   if (q.includes('snapchat') || q.includes('snap')) return '/logos/snapchat.png';
   if (q.includes('nitro') || q.includes('discord')) return '/logos/nitro_boost.png';
   if (q.includes('claude')) return '/logos/claude.png';
@@ -804,7 +814,7 @@ export default async function handler(req, res) {
     });
   }
 
-  // ── POST : Actions Publiques (Avis en direct, Offre Gratuite CS:GO 24H), Utilisateur & Administration ──
+  // ── POST : Actions Publiques (Avis en direct), Utilisateur & Administration ──
   if (req.method === 'POST') {
     const body = req.body || {};
     const { action, adminKey } = body;

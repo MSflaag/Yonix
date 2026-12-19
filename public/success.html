@@ -919,10 +919,17 @@ main {
     if (q.includes('crunchyroll')) return '/logos/crunchyroll.png';
     if (q.includes('canva')) return '/logos/canva.png';
     if (q.includes('disney')) return '/logos/disneyplus.png';
+    if (q.includes('deezer')) return '/logos/deezer.png';
+    if (q.includes('apple') && (q.includes('music') || q.includes('musique'))) return '/logos/apple-music.png';
+    if (q.includes('apple') && q.includes('tv')) return '/logos/apple-tv.png';
+    if (q.includes('sncf')) return '/logos/sncf.png';
+    if (q.includes('twitch')) return '/logos/twitch-prime.png';
+    if (q.includes('prime') || q.includes('amazon')) return '/logos/prime-video.png';
+    if (q.includes('fortnite')) return '/logos/fortnite.png';
+    if (q.includes('duolingo')) return '/logos/duolingo.png';
+    if (q.includes('vbuck') || q.includes('v-buck')) return '/logos/vbucks.png';
+    if (q.includes('booking')) return '/logos/booking.png';
     if (q.includes('nitro') || q.includes('discord')) return '/logos/nitro_boost.png';
-    if (q.includes('cs2') || q.includes('counter')) return '/logos/csgo.png';
-    if (q.includes('valorant') || q.includes('val')) return '/logos/valorant.png';
-    if (q.includes('spoofer') || q.includes('hwid')) return '/logos/spoofer.png';
     if (q.includes('antigravity') && q.includes('claude')) return '/logos/claude_antigravity.png';
     if (q.includes('antigravity') && q.includes('gemini')) return '/logos/gemini_antigravity.png';
     if (q.includes('claude')) return '/logos/claude.png';
@@ -1060,19 +1067,6 @@ main {
             <span>Ton produit / Tes accès sont disponibles :</span>
           </h3>
           <pre class="delivered-pre">${esc(m.deliveredProduct)}</pre>
-        </div>`;
-    } else if (m.downloadFile === 'cs2-loader.zip' || m.productId === 'cs2') {
-      deliveryHtml = `
-        <div class="delivery-info-box">
-          <h3>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            <span>Téléchargement du Cheat CS:GO / CS2 (Proton Drive)</span>
-          </h3>
-          <p style="margin-bottom:10px">Clé pour accéder au fichier Proton Drive : <strong style="color:var(--blue);background:var(--blue-soft);padding:3px 9px;border-radius:6px;border:1px solid var(--blue-border)">YONIX-123</strong></p>
-          <a class="btn-blue" style="width:100%" href="https://drive.proton.me/urls/367277226R#i9SCrjcTxvvb" target="_blank" rel="noopener noreferrer">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            <span>Télécharger le Cheat sur Proton Drive</span>
-          </a>
         </div>`;
     } else if (m.downloadFile) {
       deliveryHtml = `

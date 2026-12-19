@@ -2992,10 +2992,8 @@ html[data-theme="dark"] .btn-del-order {
 
               <!-- Category Filter Pills -->
               <div class="admin-cat-bar" id="masterCatBar">
-                <button type="button" class="admin-cat-pill active" data-cat="all" onclick="filterMasterCarousel('all', this)">Tous les services (26)</button>
+                <button type="button" class="admin-cat-pill active" data-cat="all" onclick="filterMasterCarousel('all', this)">Tous les services (34)</button>
                 <button type="button" class="admin-cat-pill" data-cat="services" onclick="filterMasterCarousel('services', this)">Services Premium</button>
-                <button type="button" class="admin-cat-pill" data-cat="gaming" onclick="filterMasterCarousel('gaming', this)">CS2 &amp; Valorant</button>
-                <button type="button" class="admin-cat-pill" data-cat="spoofer" onclick="filterMasterCarousel('spoofer', this)">HWID Spoofer</button>
                 <button type="button" class="admin-cat-pill" data-cat="jailbreak" onclick="filterMasterCarousel('jailbreak', this)">Jailbreaks IA</button>
               </div>
 
@@ -3037,7 +3035,7 @@ html[data-theme="dark"] .btn-del-order {
                 </div>
                 <div class="form-group" style="margin-bottom:10px">
                   <label for="masterDelivFile">Fichier téléchargeable optionnel</label>
-                  <input class="form-input" id="masterDelivFile" type="text" placeholder="Ex: Gemini_jailbreak.txt ou cs2-loader.zip">
+                  <input class="form-input" id="masterDelivFile" type="text" placeholder="Ex: Gemini_jailbreak.txt ou tech-otacos.txt">
                 </div>
               </div>
 
@@ -3178,7 +3176,7 @@ html[data-theme="dark"] .btn-del-order {
     });
   }
 
-  // Preset gaming/clean SVG data URLs for quick avatar selection
+  // Preset clean SVG data URLs for quick avatar selection
   const PRESET_AVATARS = [
     'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4E7CFF"/><stop offset="1" stop-color="#1E3A8A"/></linearGradient></defs><rect width="120" height="120" fill="url(#g)"/><path fill="#fff" d="M34 32h22l18 28v20l-14 12V60zM74 32h18L72 58l-8-10z"/></svg>'),
     'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#161618"/><stop offset="1" stop-color="#4E7CFF"/></linearGradient></defs><rect width="120" height="120" fill="url(#g)"/><circle cx="60" cy="46" r="20" fill="#fff"/><path d="M26 104c4-20 20-30 34-30s30 10 34 30" fill="#fff"/></svg>'),
@@ -3854,20 +3852,15 @@ html[data-theme="dark"] .btn-del-order {
   };
 
   // ─── ORDERS & DIRECT PRODUCT DELIVERY ───
-  const CS2_PROTON_URL = 'https://drive.proton.me/urls/367277226R#i9SCrjcTxvvb';
-  const CS2_PROTON_KEY = 'YONIX-123';
-
   function dlBtnInner(){
     return `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Télécharger le fichier</span>`;
   }
 
   window.handleDl = async function(btn, file){
     const rawFile = String(file || '').trim();
-    if (rawFile === 'cs2-loader.zip' || rawFile.includes('drive.proton.me') || rawFile.startsWith('http://') || rawFile.startsWith('https://')) {
-      const targetUrl = rawFile.startsWith('http') ? rawFile : CS2_PROTON_URL;
-      try { navigator.clipboard.writeText(CS2_PROTON_KEY); } catch (e) {}
-      window.open(targetUrl, '_blank', 'noopener,noreferrer');
-      toast(`Lien ouvert · Clé d'accès au fichier copiée : ${CS2_PROTON_KEY} ✓`);
+    if (rawFile.startsWith('http://') || rawFile.startsWith('https://')) {
+      window.open(rawFile, '_blank', 'noopener,noreferrer');
+      toast('Lien de téléchargement ouvert ✓');
       return;
     }
 
@@ -3930,10 +3923,16 @@ html[data-theme="dark"] .btn-del-order {
     { id: 'disneyplus', cat: 'services', catLabel: 'Services Premium', name: 'Disney+ 1 an', img: '/logos/disneyplus.png', defaultMsg: "Ton compte Disney+ 1 an est activé ! N'hésite pas à repasser commande ou à nous laisser un petit avis juste ici 👇" },
     { id: 'nitro-boost', cat: 'services', catLabel: 'Services Premium', name: 'Nitro Boost Discord', img: '/logos/nitro_boost.png', defaultMsg: "Ton Discord Nitro Boost est activé ! N'hésite pas à repasser commande ou à nous laisser un petit avis juste ici 👇" },
     { id: 'chatgpt-fa', cat: 'services', catLabel: 'Services Premium', name: 'ChatGPT FA Unlimited', img: '/logos/chatgpt.png', defaultMsg: "Ton compte ChatGPT FA Unlimited est activé ! N'hésite pas à repasser commande ou à nous laisser un petit avis juste ici 👇" },
-    { id: 'cs2', cat: 'gaming', catLabel: 'CS2 & Valorant', name: 'CS2 Loader', img: '/logos/csgo.png', defaultMsg: "Ta clé et ton accès CS2 Loader sont activés ! Télécharge le cheat ici : https://drive.proton.me/urls/367277226R#i9SCrjcTxvvb (Clé pour accéder au fichier : YONIX-123). N'hésite pas à nous laisser un petit avis juste ici 👇", file: 'cs2-loader.zip' },
-    { id: 'val-priv', cat: 'gaming', catLabel: 'CS2 & Valorant', name: 'Valorant Private', img: '/logos/valorant.png', defaultMsg: "Ton accès Valorant Private est activé ! N'hésite pas à repasser commande ou à nous laisser un petit avis juste ici 👇" },
-    { id: 'val-emu', cat: 'gaming', catLabel: 'CS2 & Valorant', name: 'Valorant Emu', img: '/logos/valorant.png', defaultMsg: "Ton accès Valorant Emu est activé ! N'hésite pas à repasser commande ou à nous laisser un petit avis juste ici 👇" },
-    { id: 'spoofer', cat: 'spoofer', catLabel: 'HWID Spoofer', name: 'HWID Spoofer Permanent', img: '/logos/spoofer.png', defaultMsg: "Ta licence HWID Spoofer est activée ! N'hésite pas à repasser commande ou à nous laisser un petit avis juste ici 👇" },
+    { id: 'deezer', cat: 'services', catLabel: 'Services Premium', name: 'Deezer Premium', img: '/logos/deezer.png', defaultMsg: "Ton accès Deezer Premium est activé ! N'hésite pas à repasser commande ou à nous laisser un petit avis juste ici 👇" },
+    { id: 'apple-music', cat: 'services', catLabel: 'Services Premium', name: 'Apple Music', img: '/logos/apple-music.png', defaultMsg: "Ton accès Apple Music est activé ! N'hésite pas à repasser commande ou à nous laisser un petit avis juste ici 👇" },
+    { id: 'sncf', cat: 'services', catLabel: 'Services Premium', name: 'SNCF -90% (1 An)', img: '/logos/sncf.png', defaultMsg: "Ton accès SNCF -90% (1 An) est livré ! N'hésite pas à repasser commande ou à nous laisser un petit avis juste ici 👇" },
+    { id: 'prime-video', cat: 'services', catLabel: 'Services Premium', name: 'Prime Video', img: '/logos/prime-video.png', defaultMsg: "Ton accès Prime Video est activé ! N'hésite pas à repasser commande ou à nous laisser un petit avis juste ici 👇" },
+    { id: 'fortnite', cat: 'services', catLabel: 'Services Premium', name: 'Fortnite', img: '/logos/fortnite.png', defaultMsg: "Ton compte Fortnite est livré ! N'hésite pas à repasser commande ou à nous laisser un petit avis juste ici 👇" },
+    { id: 'apple-tv', cat: 'services', catLabel: 'Services Premium', name: 'Apple TV+', img: '/logos/apple-tv.png', defaultMsg: "Ton accès Apple TV+ est activé ! N'hésite pas à repasser commande ou à nous laisser un petit avis juste ici 👇" },
+    { id: 'duolingo', cat: 'services', catLabel: 'Services Premium', name: 'Duolingo Super', img: '/logos/duolingo.png', defaultMsg: "Ton abonnement Duolingo Super est activé ! N'hésite pas à repasser commande ou à nous laisser un petit avis juste ici 👇" },
+    { id: 'twitch-prime', cat: 'services', catLabel: 'Services Premium', name: 'Twitch Prime FA', img: '/logos/twitch-prime.png', defaultMsg: "Ton compte Twitch Prime FA est activé ! N'hésite pas à repasser commande ou à nous laisser un petit avis juste ici 👇" },
+    { id: 'vbucks', cat: 'services', catLabel: 'Services Premium', name: 'V-Bucks Tech (800 pour 1€)', img: '/logos/vbucks.png', defaultMsg: "Ta Tech 800 V-Bucks pour 1€ est livrée ! N'hésite pas à repasser commande ou à nous laisser un petit avis juste ici 👇" },
+    { id: 'booking', cat: 'services', catLabel: 'Services Premium', name: 'Tech Booking', img: '/logos/booking.png', defaultMsg: "Ta Tech Booking est livrée ! N'hésite pas à repasser commande ou à nous laisser un petit avis juste ici 👇" },
     { id: 'jb-bundle', cat: 'jailbreak', catLabel: 'Jailbreaks IA', name: 'Bundle Jailbreak Complet (11 IA)', img: '/logos/Yonix.png?v=8', defaultMsg: "Ton Bundle Jailbreak Complet est livré et activé ! N'hésite pas à repasser commande ou à nous laisser un petit avis juste ici 👇" },
     { id: 'jb-gemini', cat: 'jailbreak', catLabel: 'Jailbreaks IA', name: 'Gemini Jailbreak', img: '/logos/gemini.png', defaultMsg: "Ton fichier Gemini Jailbreak est activé et prêt ! N'hésite pas à repasser commande ou à nous laisser un petit avis juste ici 👇", file: 'Gemini_jailbreak.txt' },
     { id: 'jb-claude', cat: 'jailbreak', catLabel: 'Jailbreaks IA', name: 'Claude 4.6 Jailbreak', img: '/logos/claude.png', defaultMsg: "Ton fichier Claude 4.6 Jailbreak est activé et prêt ! N'hésite pas à repasser commande ou à nous laisser un petit avis juste ici 👇", file: 'claude_4.6_jailbreak.txt' },
@@ -3962,11 +3961,17 @@ html[data-theme="dark"] .btn-del-order {
     if (q.includes('crunchyroll')) return byId('crunchyroll');
     if (q.includes('canva')) return byId('canva');
     if (q.includes('disney')) return byId('disneyplus');
-    if (q.includes('nitro')) return byId('nitro-boost');
-    if (q.includes('cs2') || q.includes('counter')) return byId('cs2');
-    if (q.includes('emu')) return byId('val-emu');
-    if (q.includes('valorant')) return byId('val-priv');
-    if (q.includes('spoofer')) return byId('spoofer');
+    if (q.includes('deezer')) return byId('deezer');
+    if (q.includes('apple') && (q.includes('music') || q.includes('musique'))) return byId('apple-music');
+    if (q.includes('apple') && q.includes('tv')) return byId('apple-tv');
+    if (q.includes('sncf')) return byId('sncf');
+    if (q.includes('twitch')) return byId('twitch-prime');
+    if (q.includes('prime') || q.includes('amazon')) return byId('prime-video');
+    if (q.includes('fortnite')) return byId('fortnite');
+    if (q.includes('duolingo')) return byId('duolingo');
+    if (q.includes('vbuck') || q.includes('v-buck')) return byId('vbucks');
+    if (q.includes('booking')) return byId('booking');
+    if (q.includes('nitro') || q.includes('discord') || q.includes('décoration') || q.includes('decoration')) return byId('nitro-boost');
     if (q.includes('bundle')) return byId('jb-bundle');
     if (q.includes('antigravity') && q.includes('claude')) return byId('jb-antigravity-claude');
     if (q.includes('antigravity')) return byId('jb-antigravity');
@@ -4391,7 +4396,6 @@ html[data-theme="dark"] .btn-del-order {
       const statusBadge = isDelivered
         ? `<span class="badge-pill badge-active">✓ Livré</span>`
         : `<span class="badge-pill badge-email">En cours de préparation</span>`;
-      const isCs2Order = matchedSvc.id === 'cs2' || o.downloadFile === 'cs2-loader.zip' || String(o.downloadFile || '').includes('drive.proton.me');
 
       return `
       <div class="order-card" id="uord-${escHtml(o.id)}">
@@ -4415,8 +4419,8 @@ html[data-theme="dark"] .btn-del-order {
             </div>
           </div>
           <div class="order-actions-row" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-            ${(o.downloadFile || isCs2Order)
-              ? `<button type="button" class="btn-blue" onclick="handleDl(this,'${escHtml(o.downloadFile || 'cs2-loader.zip')}')">${dlBtnInner()}</button>`
+            ${o.downloadFile
+              ? `<button type="button" class="btn-blue" onclick="handleDl(this,'${escHtml(o.downloadFile)}')">${dlBtnInner()}</button>`
               : ''}
             <button type="button" class="btn-outline" style="border-color:var(--blue-border);color:var(--blue)" onclick="openProfileReviewModal('${escHtml(displayProdName)}','${escHtml(matchedSvc.id)}','${escHtml(prodImg)}')">
               ★ Laisser un avis
@@ -4427,18 +4431,6 @@ html[data-theme="dark"] .btn-del-order {
             </button>
           </div>
         </div>
-
-        ${isCs2Order ? `
-        <div style="margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 15px;border-radius:12px;background:#0D1322;border:1px solid var(--blue-border);color:#F8FAFC">
-          <div style="display:flex;flex-direction:column;gap:3px">
-            <div style="font-size:12px;font-weight:800;color:#60A5FA">📥 Téléchargement Cheat CS:GO / CS2 (Proton Drive)</div>
-            <div style="font-size:12.5px;color:#E2E8F0">Clé d'accès : <code style="font-weight:800;color:#fff;background:#070A12;padding:3px 8px;border-radius:6px;border:1px solid rgba(78,124,255,0.4);margin-left:4px">${CS2_PROTON_KEY}</code></div>
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <button type="button" class="btn-outline" style="padding:7px 12px;font-size:12px;background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.22)" onclick="copyDeliveredText(this,'${encodeURIComponent(CS2_PROTON_KEY)}')">Copier ${CS2_PROTON_KEY}</button>
-            <a href="${CS2_PROTON_URL}" target="_blank" rel="noopener noreferrer" class="btn-blue" style="padding:7px 14px;font-size:12px;text-decoration:none">Ouvrir Proton Drive →</a>
-          </div>
-        </div>` : ''}
 
         ${o.customMessage ? `
         <div style="margin-top:14px;display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:14px;background:var(--blue-soft);border:1px solid var(--blue-border);flex-wrap:wrap">
@@ -4811,8 +4803,6 @@ html[data-theme="dark"] .btn-del-order {
           <div class="admin-cat-bar" id="ordCatBar_${escHtml(o.id)}" style="margin-bottom:4px">
             <button type="button" class="admin-cat-pill active" onclick="filterOrderCarousel('${escHtml(o.id)}','all',this)">Tous</button>
             <button type="button" class="admin-cat-pill" onclick="filterOrderCarousel('${escHtml(o.id)}','services',this)">Services Premium</button>
-            <button type="button" class="admin-cat-pill" onclick="filterOrderCarousel('${escHtml(o.id)}','gaming',this)">CS2 &amp; Valorant</button>
-            <button type="button" class="admin-cat-pill" onclick="filterOrderCarousel('${escHtml(o.id)}','spoofer',this)">Spoofer</button>
             <button type="button" class="admin-cat-pill" onclick="filterOrderCarousel('${escHtml(o.id)}','jailbreak',this)">Jailbreaks IA</button>
           </div>
 
@@ -4843,7 +4833,7 @@ html[data-theme="dark"] .btn-del-order {
             </div>
             <div class="form-group" style="margin-bottom:0">
               <label style="font-size:12.5px">Fichier téléchargeable optionnel :</label>
-              <input class="form-input" id="delivFile_${escHtml(o.id)}" type="text" value="${escHtml(o.downloadFile || matched.file || '')}" placeholder="Ex: cs2-loader.zip">
+              <input class="form-input" id="delivFile_${escHtml(o.id)}" type="text" value="${escHtml(o.downloadFile || matched.file || '')}" placeholder="Ex: tech-otacos.txt">
             </div>
           </div>
 

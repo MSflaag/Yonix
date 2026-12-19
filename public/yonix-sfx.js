@@ -1,5 +1,5 @@
 // public/yonix-sfx.js — Centralized Audio Engine for Yonix Mini-Jeux & Miaouss Boxes
-// Real MP3 sample bank + CS2-style procedural roulette/impact synthesis + independent buses + safe lifecycle
+// Real MP3 sample bank + procedural roulette/impact synthesis + independent buses + safe lifecycle
 (function () {
   if (window.YonixSFX && window.YonixSFX.__v2) return;
 
@@ -486,7 +486,7 @@
       }
     },
 
-    // ─── 3D BOX DROP PHYSICS SFX (CS2 CRATE DROP) ───
+    // ─── 3D BOX DROP PHYSICS SFX (CRATE DROP) ───
     boxDropStart(intensity = 1) {
       const rate = 0.80 + (1 - Math.min(1, intensity)) * 0.18;
       playSample('cardSlide', {
@@ -524,7 +524,7 @@
       noiseBurst(0.06, { bus: 'fx', filterType: 'lowpass', freq: 720, gain: 0.09 * k });
     },
 
-    // ─── CS2-INSPIRED ROULETTE SFX ───
+    // ─── ROULETTE SFX ───
     rouletteStart() {
       // Crisp lock release + upward tension sweep
       noiseBurst(0.12, { bus: 'roulette', filterType: 'bandpass', freq: 1200, endFreq: 2800, q: 2.0, gain: 0.14 });
@@ -630,7 +630,7 @@
             <input type="range" min="0" max="100" class="ysx-range" id="ysxMasterVol">
           </div>
           <div class="ysx-row">
-            <div class="ysx-lbl"><span>Roulette CS2</span><button type="button" id="ysxRlTog"></button></div>
+            <div class="ysx-lbl"><span>Roulette Boxes</span><button type="button" id="ysxRlTog"></button></div>
             <input type="range" min="0" max="100" class="ysx-range" id="ysxRlVol">
           </div>
           <div class="ysx-row">

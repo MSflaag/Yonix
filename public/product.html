@@ -206,23 +206,23 @@ body.yonix-page-leaving {
 .stock-tag { font-size: 13px; font-weight: 700; color: var(--green); }
 
 .tiers-wrap {
-  position: relative; display: flex; flex-wrap: nowrap; gap: 4px;
+  position: relative; display: flex; flex-wrap: wrap; gap: 4px;
   padding: 4px; border-radius: 16px; margin-bottom: 16px;
   background: var(--glass-bg); backdrop-filter: var(--glass-blur);
   border: var(--glass-border); box-shadow: var(--glass-shadow);
   isolation: isolate; overflow: hidden;
 }
 .tiers-glider {
-  position: absolute; top: 4px; bottom: 4px; left: 0;
+  position: absolute; top: 0; left: 0; height: 42px;
   border-radius: 12px;
   background: var(--blue-soft); border: 1.5px solid var(--blue);
   box-shadow: 0 3px 12px rgba(78, 124, 255, 0.22);
   z-index: 0; pointer-events: none;
-  transition: transform 0.44s cubic-bezier(0.22, 1, 0.36, 1), width 0.44s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), width 0.42s cubic-bezier(0.22, 1, 0.36, 1), height 0.42s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .tier-pill {
   position: relative; z-index: 1;
-  flex: 1 1 0; min-width: 0; padding: 9px 10px; border-radius: 12px;
+  flex: 1 1 116px; min-width: 0; padding: 9px 10px; border-radius: 12px;
   background: transparent; border: none;
   text-align: center; color: var(--ink-sec);
   transition: color 0.2s ease;
@@ -527,7 +527,8 @@ body.yonix-page-leaving {
     const glider = document.getElementById('tiersGlider');
     if (!glider || !btn) return;
     glider.style.width = btn.offsetWidth + 'px';
-    glider.style.transform = `translate3d(${btn.offsetLeft}px, 0, 0)`;
+    glider.style.height = btn.offsetHeight + 'px';
+    glider.style.transform = `translate3d(${btn.offsetLeft}px, ${btn.offsetTop}px, 0)`;
   }
   if (prod.tiers.length > 1) {
     tiersWrap.style.display = 'flex';

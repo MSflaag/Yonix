@@ -4,7 +4,7 @@ window.YONIX_PRODUCTS = [
     id: 'gta-6',
     img: '/logos/gta6.png',
     banner: '/logos/paysages/gta-6.jpg',
-    cat: 'gaming',
+    cat: 'services',
     name: 'GTA 6 — PS5',
     sub: 'Profil PSN Secondaire · PS5 Uniquement',
     badge: 'PS5 EXCLUSIF',
@@ -118,14 +118,15 @@ window.YONIX_PRODUCTS = [
     tiers: [
       { dur: '1 Jour', price: '11,28€', oldPrice: '24,00€/mois', note: 'Accès 24h' },
       { dur: '7 Jours', price: '13,19€', oldPrice: '24,00€/mois', note: 'Accès 7 jours' },
-      { dur: '1 Mois', price: '17,02€', oldPrice: '229,00€/mois', note: 'Accès 30 jours', best: true }
+      { dur: '1 Mois', price: '17,02€', oldPrice: '229,00€/mois', note: 'Accès 30 jours', best: true },
+      { dur: 'ChatGPT Go 12 Mois (Lien)', price: '25€', oldPrice: '240,00€/an', note: 'Lien officiel 12 mois' }
     ]
   },
   {
     id: 'nitro-boost',
     img: '/logos/nitro_boost.png',
     banner: '/logos/paysages/nitro-boost.jpg',
-    cat: 'gaming',
+    cat: 'services',
     name: 'Discord Nitro Boost',
     sub: 'Abonnement Nitro + 2 Boosts',
     badge: 'DISCORD',
@@ -138,7 +139,8 @@ window.YONIX_PRODUCTS = [
     ],
     tiers: [
       { dur: '1 Mois', price: '6,28€', oldPrice: '9,99€/mois', note: 'Boost 1 mois' },
-      { dur: '3 Mois', price: '6,96€', oldPrice: '29,97€', note: 'Boost 3 mois', best: true }
+      { dur: '3 Mois', price: '6,96€', oldPrice: '29,97€', note: 'Boost 3 mois', best: true },
+      { dur: 'Décorations Aléatoires', price: '6,75€', oldPrice: '14,99€', note: 'Décoration Discord aléatoire' }
     ]
   },
   {
@@ -234,6 +236,203 @@ window.YONIX_PRODUCTS = [
     ],
     tiers: [
       { dur: '1 An', price: '15€', oldPrice: '139,90€/an', note: 'Livraison immédiate', best: true }
+    ]
+  },
+  {
+    id: 'deezer',
+    img: '/logos/deezer.png',
+    banner: '/logos/paysages/deezer.jpg',
+    cat: 'streaming',
+    name: 'Deezer Premium',
+    sub: '3 Mois · Tech Deezer FA 2 Mois',
+    badge: 'MUSIQUE',
+    desc: "Abonnement Deezer Premium sans pub ou méthode Tech Deezer FA 2 mois.",
+    feat: [
+      "Audio HiFi sans publicité",
+      "Écoute hors-connexion illimitée",
+      "Choix 3 Mois ou Tech FA 2 Mois",
+      "Livraison rapide sur ticket Discord"
+    ],
+    tiers: [
+      { dur: '3 Mois', price: '5€', oldPrice: '35,97€', note: 'Accès 3 mois', best: true },
+      { dur: 'Tech Deezer FA 2 Mois', price: '35€', oldPrice: '119,88€', note: 'Méthode FA 2 mois' }
+    ]
+  },
+  {
+    id: 'apple-music',
+    img: '/logos/apple-music.png',
+    banner: '/logos/paysages/apple-music.jpg',
+    cat: 'streaming',
+    name: 'Apple Music',
+    sub: '1 Mois · Tech Apple Music',
+    badge: 'MUSIQUE',
+    desc: "Accès Apple Music 1 mois sans pub ou méthode Tech Apple Music.",
+    feat: [
+      "Audio spatial & lossless sans pub",
+      "Compatible iPhone, Android & PC",
+      "Choix 1 Mois ou Tech complète",
+      "Livraison rapide sur ticket Discord"
+    ],
+    tiers: [
+      { dur: '1 Mois', price: '3€', oldPrice: '10,99€', note: 'Accès 1 mois', best: true },
+      { dur: 'Tech Apple Music', price: '25€', oldPrice: '131,88€/an', note: 'Méthode complète' }
+    ]
+  },
+  {
+    id: 'sncf',
+    img: '/logos/sncf.png',
+    banner: '/logos/paysages/sncf.jpg',
+    cat: 'lifestyle',
+    name: 'SNCF -90%',
+    sub: 'Réduction -90% · 1 An',
+    badge: 'VOYAGE',
+    desc: "Accès réduction SNCF -90% valable pendant 1 an.",
+    feat: [
+      "-90% sur vos trajets SNCF",
+      "Valable 12 mois complets",
+      "Livraison sur ticket Discord",
+      "Support réactif 24/7"
+    ],
+    tiers: [
+      { dur: '1 An (-90%)', price: '40€', oldPrice: '490,00€/an', note: 'Valable 1 an', best: true }
+    ]
+  },
+  {
+    id: 'prime-video',
+    img: '/logos/prime-video.png',
+    banner: '/logos/paysages/prime-video.jpg',
+    cat: 'streaming',
+    name: 'Prime Video',
+    sub: 'FA 6 Mois · Tech Free Amazon Prime',
+    badge: 'STREAMING',
+    desc: "Compte Prime Video FA 6 mois ou méthode Tech Free Amazon Prime.",
+    feat: [
+      "Films, séries & Originals en HD/4K",
+      "Compte FA 6 mois garanti",
+      "Option Tech Free Amazon Prime",
+      "Livraison rapide sur ticket Discord"
+    ],
+    tiers: [
+      { dur: 'FA 6 Mois', price: '20€', oldPrice: '41,94€', note: 'Compte FA 6 mois', best: true },
+      { dur: 'Tech Free Amazon Prime', price: '40€', oldPrice: '120,00€/an', note: 'Méthode incluse' }
+    ]
+  },
+  {
+    id: 'fortnite',
+    img: '/logos/fortnite.png',
+    banner: '/logos/paysages/fortnite.jpg',
+    cat: 'services',
+    name: 'Fortnite',
+    sub: 'Comptes Random, 5-10 & 50-300 Skins',
+    badge: 'FORTNITE',
+    desc: "Comptes Fortnite livrés avec accès : Random, 5-10 skins ou 50-300 skins.",
+    feat: [
+      "Livraison rapide après paiement",
+      "3 paliers de skins au choix",
+      "Vérifié avant envoi",
+      "Support Discord 24/7"
+    ],
+    tiers: [
+      { dur: 'Compte Random', price: '2,50€', oldPrice: '15,00€', note: 'Skins aléatoires' },
+      { dur: '5-10 Skins', price: '4,50€', oldPrice: '29,99€', note: '5 à 10 skins', best: true },
+      { dur: '50-300 Skins', price: '8,50€', oldPrice: '79,99€', note: '50 à 300 skins' }
+    ]
+  },
+  {
+    id: 'apple-tv',
+    img: '/logos/apple-tv.png',
+    banner: '/logos/paysages/apple-tv.jpg',
+    cat: 'streaming',
+    name: 'Apple TV+',
+    sub: 'Formules 1 Mois & 12 Mois',
+    badge: 'STREAMING',
+    desc: "Abonnement Apple TV+ en 4K HDR avec tout le catalogue Apple Originals.",
+    feat: [
+      "Séries & films Apple Originals 4K HDR",
+      "Sans publicité · Multi-appareils",
+      "Choix 1 Mois ou 12 Mois",
+      "Livraison rapide sur ticket Discord"
+    ],
+    tiers: [
+      { dur: '1 Mois', price: '5€', oldPrice: '9,99€', note: 'Accès 1 mois' },
+      { dur: '12 Mois', price: '30€', oldPrice: '119,88€/an', note: 'Accès 12 mois', best: true }
+    ]
+  },
+  {
+    id: 'duolingo',
+    img: '/logos/duolingo.png',
+    banner: '/logos/paysages/duolingo.jpg',
+    cat: 'lifestyle',
+    name: 'Duolingo Super',
+    sub: 'Formules 1 Mois & 12 Mois',
+    badge: 'LANGUES',
+    desc: "Abonnement Duolingo Super sans pub avec vies illimitées.",
+    feat: [
+      "Vies illimitées & zéro pub",
+      "Révisions personnalisées incluses",
+      "Choix 1 Mois ou 12 Mois",
+      "Livraison rapide sur ticket Discord"
+    ],
+    tiers: [
+      { dur: '1 Mois', price: '2,50€', oldPrice: '12,99€', note: 'Super 1 mois' },
+      { dur: '12 Mois', price: '25€', oldPrice: '89,99€/an', note: 'Accès 12 mois', best: true }
+    ]
+  },
+  {
+    id: 'twitch-prime',
+    img: '/logos/twitch-prime.png',
+    banner: '/logos/paysages/twitch-prime.jpg',
+    cat: 'streaming',
+    name: 'Twitch Prime FA',
+    sub: 'Accès FA · 1 Mois',
+    badge: 'TWITCH',
+    desc: "Compte Twitch Prime FA actif 1 mois avec abonnement gratuit inclus.",
+    feat: [
+      "Compte Twitch Prime Full Access",
+      "1 sub gratuit inclus",
+      "Badges & récompenses Prime",
+      "Livraison rapide sur ticket Discord"
+    ],
+    tiers: [
+      { dur: '1 Mois', price: '2,50€', oldPrice: '9,99€', note: 'Prime FA 1 mois', best: true }
+    ]
+  },
+  {
+    id: 'vbucks',
+    img: '/logos/vbucks.png',
+    banner: '/logos/paysages/vbucks.jpg',
+    cat: 'services',
+    name: 'V-Bucks Tech',
+    sub: '800 V-Bucks pour 1€',
+    badge: 'TECH',
+    desc: "Méthode exclusive pour obtenir 800 V-Bucks pour seulement 1€.",
+    feat: [
+      "800 V-Bucks pour 1€",
+      "Guide clair & rapide",
+      "Réutilisable instantanément",
+      "Support Discord 24/7"
+    ],
+    tiers: [
+      { dur: 'Tech 800 V-Bucks pour 1€', price: '5€', oldPrice: '29,99€', note: 'Méthode complète', best: true }
+    ]
+  },
+  {
+    id: 'booking',
+    img: '/logos/booking.png',
+    banner: '/logos/paysages/booking.jpg',
+    cat: 'lifestyle',
+    name: 'Tech Booking',
+    sub: 'Méthode exclusive Booking',
+    badge: 'VOYAGE',
+    desc: "Méthode exclusive Booking pour réduire fortement vos réservations d'hôtels.",
+    feat: [
+      "Méthode Booking complète",
+      "Instructions étape par étape",
+      "Rentabilisée dès la 1ère réservation",
+      "Support Discord 24/7"
+    ],
+    tiers: [
+      { dur: 'Tech Booking', price: '45€', oldPrice: '250,00€', note: 'Méthode complète', best: true }
     ]
   }
 ];

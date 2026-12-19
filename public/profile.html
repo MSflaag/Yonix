@@ -2992,7 +2992,7 @@ html[data-theme="dark"] .btn-del-order {
 
               <!-- Category Filter Pills -->
               <div class="admin-cat-bar" id="masterCatBar">
-                <button type="button" class="admin-cat-pill active" data-cat="all" onclick="filterMasterCarousel('all', this)">Tous les services (34)</button>
+                <button type="button" class="admin-cat-pill active" data-cat="all" onclick="filterMasterCarousel('all', this)">Tous les services (35)</button>
                 <button type="button" class="admin-cat-pill" data-cat="services" onclick="filterMasterCarousel('services', this)">Services Premium</button>
                 <button type="button" class="admin-cat-pill" data-cat="jailbreak" onclick="filterMasterCarousel('jailbreak', this)">Jailbreaks IA</button>
               </div>
@@ -3933,6 +3933,7 @@ html[data-theme="dark"] .btn-del-order {
     { id: 'twitch-prime', cat: 'services', catLabel: 'Services Premium', name: 'Twitch Prime FA', img: '/logos/twitch-prime.png', defaultMsg: "Ton compte Twitch Prime FA est activé ! N'hésite pas à repasser commande ou à nous laisser un petit avis juste ici 👇" },
     { id: 'vbucks', cat: 'services', catLabel: 'Services Premium', name: 'V-Bucks Tech (800 pour 1€)', img: '/logos/vbucks.png', defaultMsg: "Ta Tech 800 V-Bucks pour 1€ est livrée ! N'hésite pas à repasser commande ou à nous laisser un petit avis juste ici 👇" },
     { id: 'booking', cat: 'services', catLabel: 'Services Premium', name: 'Tech Booking', img: '/logos/booking.png', defaultMsg: "Ta Tech Booking est livrée ! N'hésite pas à repasser commande ou à nous laisser un petit avis juste ici 👇" },
+    { id: 'iptv', cat: 'services', catLabel: 'Services Premium', name: 'IPTV Premium', img: '/logos/iptv.png', defaultMsg: "Ton accès IPTV Premium est activé ! N'hésite pas à repasser commande ou à nous laisser un petit avis juste ici 👇" },
     { id: 'jb-bundle', cat: 'jailbreak', catLabel: 'Jailbreaks IA', name: 'Bundle Jailbreak Complet (11 IA)', img: '/logos/Yonix.png?v=8', defaultMsg: "Ton Bundle Jailbreak Complet est livré et activé ! N'hésite pas à repasser commande ou à nous laisser un petit avis juste ici 👇" },
     { id: 'jb-gemini', cat: 'jailbreak', catLabel: 'Jailbreaks IA', name: 'Gemini Jailbreak', img: '/logos/gemini.png', defaultMsg: "Ton fichier Gemini Jailbreak est activé et prêt ! N'hésite pas à repasser commande ou à nous laisser un petit avis juste ici 👇", file: 'Gemini_jailbreak.txt' },
     { id: 'jb-claude', cat: 'jailbreak', catLabel: 'Jailbreaks IA', name: 'Claude 4.6 Jailbreak', img: '/logos/claude.png', defaultMsg: "Ton fichier Claude 4.6 Jailbreak est activé et prêt ! N'hésite pas à repasser commande ou à nous laisser un petit avis juste ici 👇", file: 'claude_4.6_jailbreak.txt' },
@@ -3971,6 +3972,7 @@ html[data-theme="dark"] .btn-del-order {
     if (q.includes('duolingo')) return byId('duolingo');
     if (q.includes('vbuck') || q.includes('v-buck')) return byId('vbucks');
     if (q.includes('booking')) return byId('booking');
+    if (q.includes('iptv')) return byId('iptv');
     if (q.includes('nitro') || q.includes('discord') || q.includes('décoration') || q.includes('decoration')) return byId('nitro-boost');
     if (q.includes('bundle')) return byId('jb-bundle');
     if (q.includes('antigravity') && q.includes('claude')) return byId('jb-antigravity-claude');

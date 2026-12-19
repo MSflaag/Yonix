@@ -129,6 +129,7 @@ export function resolveProductLogoPath(serviceIdOrName, fallbackPath) {
   if (q.includes('duolingo')) return '/logos/duolingo.png';
   if (q.includes('vbuck') || q.includes('v-buck')) return '/logos/vbucks.png';
   if (q.includes('booking')) return '/logos/booking.png';
+  if (q.includes('iptv')) return '/logos/iptv.png';
   if (q.includes('snapchat') || q.includes('snap')) return '/logos/snapchat.png';
   if (q.includes('nitro') || q.includes('discord')) return '/logos/nitro_boost.png';
   if (q.includes('claude')) return '/logos/claude.png';

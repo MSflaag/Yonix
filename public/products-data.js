@@ -434,5 +434,26 @@ window.YONIX_PRODUCTS = [
     tiers: [
       { dur: 'Tech Booking', price: '45€', oldPrice: '250,00€', note: 'Méthode complète', best: true }
     ]
+  },
+  {
+    id: 'iptv',
+    img: '/logos/iptv.png',
+    banner: '/logos/paysages/iptv.jpg',
+    cat: 'streaming',
+    name: 'IPTV Premium',
+    sub: '24 Heures · 3 Mois · Tech Lifetime',
+    badge: 'TV 4K',
+    desc: "Accès IPTV 4K (24h ou 3 mois) ou méthode Tech Free IPTV Lifetime.",
+    feat: [
+      "Chaînes TV, sport, films & séries 4K",
+      "Compatible Smart TV, Box, PC & mobile",
+      "Choix 24h, 3 mois ou Tech Lifetime",
+      "Livraison rapide sur ticket Discord"
+    ],
+    tiers: [
+      { dur: 'Account 24 Heures', price: '2,75€', oldPrice: '9,99€', note: 'Accès 24h' },
+      { dur: '3 Mois', price: '15€', oldPrice: '39,99€', note: 'Accès 3 mois', best: true },
+      { dur: 'Tech Free IPTV Lifetime', price: '45€', oldPrice: '240,00€', note: 'Méthode à vie' }
+    ]
   }
 ];

@@ -1938,7 +1938,8 @@ html[data-theme="dark"] .nav-wallet-pill b {
 
 .pcard[data-id="prime-video"] .pcard-logo-img,
 .pcard[data-id="fortnite"] .pcard-logo-img,
-.pcard[data-id="sncf"] .pcard-logo-img {
+.pcard[data-id="sncf"] .pcard-logo-img,
+.pcard[data-id="iptv"] .pcard-logo-img {
   width: 128px;
   max-width: 78%;
 }
@@ -8696,6 +8697,7 @@ RES_IMGS.duolingo = '/logos/duolingo.png';
 RES_IMGS.twitch_prime = '/logos/twitch-prime.png';
 RES_IMGS.vbucks = '/logos/vbucks.png';
 RES_IMGS.booking = '/logos/booking.png';
+RES_IMGS.iptv = '/logos/iptv.png';
 $$('.js-yonix-logo').forEach(el => { el.src = RES_IMGS.Yonix; });
 $$('.js-gemini-logo').forEach(el => { el.src = RES_IMGS.gemini; });
 $$('.js-chatgpt-logo').forEach(el => { el.src = RES_IMGS.chatgpt; });
@@ -9158,6 +9160,28 @@ const PRODUCTS = [
     ],
     tiers: [
       { dur: 'Tech Booking', price: '45€', oldPrice: '250,00€', note: 'Méthode complète', best: true }
+    ],
+    svg: ''
+  },
+  {
+    id: 'iptv',
+    img: RES_IMGS.iptv,
+    cat: 'services',
+    name: 'IPTV Premium',
+    sub: '24 Heures · 3 Mois · Tech Lifetime',
+    badge: 'TV 4K',
+    accent: 'purple',
+    desc: "Accès IPTV 4K (24h ou 3 mois) ou méthode Tech Free IPTV Lifetime. Pour recevoir ton produit, crée un ticket sur notre Discord.",
+    feat: [
+      "Chaînes TV, sport, films & séries 4K",
+      "Compatible Smart TV, Box, PC & mobile",
+      "Choix 24h, 3 mois ou Tech Lifetime",
+      "Livraison rapide sur ticket Discord"
+    ],
+    tiers: [
+      { dur: 'Account 24 Heures', price: '2,75€', oldPrice: '9,99€', note: 'Accès 24h' },
+      { dur: '3 Mois', price: '15€', oldPrice: '39,99€', note: 'Accès 3 mois', best: true },
+      { dur: 'Tech Free IPTV Lifetime', price: '45€', oldPrice: '240,00€', note: 'Méthode à vie' }
     ],
     svg: ''
   }
@@ -11095,6 +11119,7 @@ function resolveLiveLogo(productName, fallbackImg) {
   if (s.includes('duolingo')) return '/logos/duolingo.png';
   if (s.includes('vbuck') || s.includes('v-buck')) return '/logos/vbucks.png';
   if (s.includes('booking')) return '/logos/booking.png';
+  if (s.includes('iptv')) return '/logos/iptv.png';
   if (s.includes('chatgpt') || s.includes('openai')) return '/logos/chatgpt.png';
   if (s.includes('antigravity') && s.includes('claude')) return '/logos/claude_antigravity.png';
   if (s.includes('antigravity')) return '/logos/gemini_antigravity.png';

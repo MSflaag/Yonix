@@ -143,8 +143,10 @@ html[data-theme="dark"] .icon-sun { display: block; } html[data-theme="dark"] .i
   100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
 }
 body.yonix-page-leaving {
-  opacity: 0; transform: scale(0.985) translateY(6px); filter: blur(6px);
-  transition: opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1), transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), filter 0.2s ease;
+  opacity: 0 !important;
+  transform: translate3d(-10px, 0, 0) !important;
+  filter: none !important;
+  transition: opacity 0.14s cubic-bezier(0.22, 1, 0.36, 1), transform 0.14s cubic-bezier(0.22, 1, 0.36, 1) !important;
   pointer-events: none;
 }
 

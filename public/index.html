@@ -10593,8 +10593,12 @@ function setBuyBtnLabel(text) {
 }
 
 function smoothNavigate(url) {
+  if (typeof window.YonixSmoothNavigate === 'function') {
+    window.YonixSmoothNavigate(url, 'forward');
+    return;
+  }
   document.body.classList.add('yonix-page-leaving');
-  setTimeout(() => { window.location.href = url; }, 200);
+  setTimeout(() => { window.location.href = url; }, 190);
 }
 window.smoothNavigate = smoothNavigate;
 window.addEventListener('pageshow', (e) => {

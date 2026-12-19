@@ -124,17 +124,68 @@
       }
       .ynx-bar-glider.is-ready { opacity: 1; }
 
-      /* Page Leave / Enter Transition (mirrors openProduct transition) */
+      /* Native Cross-Document View Transitions (Back / Forward / Link navigation) */
+      @view-transition {
+        navigation: auto;
+      }
+      @keyframes ynxVtFadeOut {
+        to { opacity: 0; transform: scale(0.988); filter: blur(4px); }
+      }
+      @keyframes ynxVtFadeIn {
+        from { opacity: 0; transform: scale(0.992); filter: blur(3px); }
+        to { opacity: 1; transform: none; filter: blur(0); }
+      }
+      ::view-transition-old(root) {
+        animation: ynxVtFadeOut 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+      ::view-transition-new(root) {
+        animation: ynxVtFadeIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+
+      /* Page Leave / Enter Transition (forward & reverse back navigation) */
       body.yonix-page-leaving {
         opacity: 0 !important;
-        transform: scale(0.985) translateY(6px);
-        filter: blur(6px);
-        transition: opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1), transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), filter 0.22s ease;
+        transform: scale(0.986) translate3d(-12px, 0, 0);
+        filter: blur(4px);
+        transition: opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1), transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), filter 0.2s ease;
+        pointer-events: none;
+      }
+      body.yonix-page-leaving-back {
+        opacity: 0 !important;
+        transform: scale(0.986) translate3d(14px, 0, 0);
+        filter: blur(4px);
+        transition: opacity 0.19s cubic-bezier(0.22, 1, 0.36, 1), transform 0.21s cubic-bezier(0.22, 1, 0.36, 1), filter 0.19s ease;
         pointer-events: none;
       }
       @keyframes yonixPageEnter {
         0% { opacity: 0; transform: translateY(14px) scale(0.985); filter: blur(6px); }
         100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+      }
+      @keyframes yonixBackEnter {
+        0% { opacity: 0.18; transform: translate3d(-18px, 0, 0) scale(0.992); filter: blur(4px); }
+        100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0); }
+      }
+      @keyframes yonixFwdEnter {
+        0% { opacity: 0.22; transform: translate3d(14px, 0, 0) scale(0.992); filter: blur(3px); }
+        100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0); }
+      }
+      .ynx-enter-back {
+        animation: yonixBackEnter 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+        will-change: transform, opacity;
+      }
+      .ynx-enter-fwd {
+        animation: yonixFwdEnter 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+        will-change: transform, opacity;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        body.yonix-page-leaving, body.yonix-page-leaving-back,
+        .ynx-enter-back, .ynx-enter-fwd,
+        ::view-transition-old(root), ::view-transition-new(root) {
+          animation: none !important;
+          transition: none !important;
+          transform: none !important;
+          filter: none !important;
+        }
       }
 
       /* Mobile Liquid Glass Top Hamburger & Drawer (shared on Boxes / Product / Checkout / Profile) */
@@ -630,13 +681,91 @@
     if (active) animateGlider(glider, barEl, active, prevRects, animate);
   };
 
-  window.YonixSmoothNavigate = function (url) {
-    document.body.classList.add('yonix-page-leaving');
-    setTimeout(() => { window.location.href = url; }, 200);
+  function getPageDepth(rawUrl) {
+    try {
+      const u = new URL(rawUrl, location.origin);
+      const p = (u.pathname || '/').replace(/\.html$/i, '').replace(/\/+$/, '') || '/';
+      if (p === '/' || p === '/index') return 0;
+      if (p.startsWith('/checkout')) return 3;
+      if (p.startsWith('/product') || p.startsWith('/box/')) return 2;
+      if (p === '/box') return 2;
+      return 1;
+    } catch (e) {
+      return 1;
+    }
+  }
+
+  function getTransitionTargets() {
+    const candidates = [...document.querySelectorAll('main, .page-wrap, .bx-main, .prod-wrap, .ck-wrap, .hero, .sec')];
+    return candidates.filter((el) => {
+      if (el.closest('header, nav, dialog, #ynxAutoMobDrawer')) return false;
+      return !candidates.some((other) => other !== el && other.contains(el));
+    });
+  }
+
+  function playEnterTransition(dir) {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const cls = dir === 'back' ? 'ynx-enter-back' : 'ynx-enter-fwd';
+    const targets = getTransitionTargets();
+    if (!targets.length) return;
+    targets.forEach((el) => {
+      el.classList.remove('ynx-enter-back', 'ynx-enter-fwd');
+      void el.offsetWidth;
+      el.classList.add(cls);
+      const done = () => el.classList.remove(cls);
+      el.addEventListener('animationend', done, { once: true });
+      setTimeout(done, 460);
+    });
+  }
+
+  window.YonixSmoothNavigate = function (url, dir) {
+    let direction = dir;
+    if (!direction) {
+      direction = getPageDepth(url) < getPageDepth(location.href) ? 'back' : 'forward';
+    }
+    try { sessionStorage.setItem('ynx_nav_dir', direction); } catch (e) {}
+    const leaveCls = direction === 'back' ? 'yonix-page-leaving-back' : 'yonix-page-leaving';
+    document.body.classList.remove('yonix-page-leaving', 'yonix-page-leaving-back');
+    document.body.classList.add(leaveCls);
+    setTimeout(() => { window.location.href = url; }, 185);
+  };
+
+  window.YonixSmoothBack = function (fallbackUrl) {
+    try { sessionStorage.setItem('ynx_nav_dir', 'back'); } catch (e) {}
+    document.body.classList.remove('yonix-page-leaving');
+    document.body.classList.add('yonix-page-leaving-back');
+    const hasSameOriginHistory = history.length > 1 && (!document.referrer || document.referrer.startsWith(location.origin));
+    setTimeout(() => {
+      if (hasSameOriginHistory) history.back();
+      else window.location.href = fallbackUrl || '/';
+    }, 185);
   };
 
   window.addEventListener('pageshow', (e) => {
-    if (e.persisted) document.body.classList.remove('yonix-page-leaving');
+    document.body.classList.remove('yonix-page-leaving', 'yonix-page-leaving-back');
+    let storedDir = '';
+    try {
+      storedDir = sessionStorage.getItem('ynx_nav_dir') || '';
+      sessionStorage.removeItem('ynx_nav_dir');
+    } catch (err) {}
+    const navEntry = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || null;
+    const isBackForward = Boolean(e.persisted) || (navEntry && navEntry.type === 'back_forward') || storedDir === 'back';
+    if (isBackForward) {
+      playEnterTransition('back');
+      requestAnimationFrame(() => {
+        document.querySelectorAll('.nav-links, .bx-links').forEach((bar) => {
+          resolveInitialNavLink(bar);
+          window.YonixSyncGlider(bar, 'a.active', false);
+        });
+      });
+    } else if (storedDir === 'forward') {
+      playEnterTransition('forward');
+    }
+  });
+
+  window.addEventListener('popstate', () => {
+    document.body.classList.remove('yonix-page-leaving', 'yonix-page-leaving-back');
+    playEnterTransition('back');
   });
 
   function resolveInitialNavLink(bar) {
@@ -748,7 +877,8 @@
       if (!href || href.startsWith('/api/') || href === location.pathname + location.search) return;
       if (href.startsWith('/#') && (location.pathname === '/' || location.pathname === '/index.html')) return;
       e.preventDefault();
-      window.YonixSmoothNavigate(href);
+      const isExplicitBack = a.matches('[data-nav="back"], .crumb a, .back-link, .bx-back');
+      window.YonixSmoothNavigate(href, isExplicitBack ? 'back' : undefined);
     });
 
     // Inject unified top mobile hamburger button + drawer on subpages lacking #hamBtn

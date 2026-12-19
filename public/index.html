@@ -8698,6 +8698,7 @@ RES_IMGS.twitch_prime = '/logos/twitch-prime.png';
 RES_IMGS.vbucks = '/logos/vbucks.png';
 RES_IMGS.booking = '/logos/booking.png';
 RES_IMGS.iptv = '/logos/iptv.png';
+RES_IMGS.dominos = '/logos/dominos.png';
 $$('.js-yonix-logo').forEach(el => { el.src = RES_IMGS.Yonix; });
 $$('.js-gemini-logo').forEach(el => { el.src = RES_IMGS.gemini; });
 $$('.js-chatgpt-logo').forEach(el => { el.src = RES_IMGS.chatgpt; });
@@ -9182,6 +9183,26 @@ const PRODUCTS = [
       { dur: 'Account 24 Heures', price: '2,75€', oldPrice: '9,99€', note: 'Accès 24h' },
       { dur: '3 Mois', price: '15€', oldPrice: '39,99€', note: 'Accès 3 mois', best: true },
       { dur: 'Tech Free IPTV Lifetime', price: '45€', oldPrice: '240,00€', note: 'Méthode à vie' }
+    ],
+    svg: ''
+  },
+  {
+    id: 'dominos',
+    img: RES_IMGS.dominos,
+    cat: 'services',
+    name: "Domino's Pizza — Tech",
+    sub: 'Méthode pizza gratuite',
+    badge: 'Food',
+    accent: 'purple',
+    desc: "Méthode exclusive Domino's Pizza pour commander vos pizzas gratuitement. Pour recevoir ton produit, crée un ticket sur notre Discord.",
+    feat: [
+      "Méthode pizza gratuite Domino's",
+      "Instructions simples & rapides",
+      "Rentabilisée dès la 1ère commande",
+      "Support Discord 24/7"
+    ],
+    tiers: [
+      { dur: 'Tech Pizza Gratuite', price: '15€', oldPrice: '90,00€', note: 'Méthode complète', best: true }
     ],
     svg: ''
   }
@@ -11120,6 +11141,7 @@ function resolveLiveLogo(productName, fallbackImg) {
   if (s.includes('vbuck') || s.includes('v-buck')) return '/logos/vbucks.png';
   if (s.includes('booking')) return '/logos/booking.png';
   if (s.includes('iptv')) return '/logos/iptv.png';
+  if (s.includes('domino') || s.includes('pizza')) return '/logos/dominos.png';
   if (s.includes('chatgpt') || s.includes('openai')) return '/logos/chatgpt.png';
   if (s.includes('antigravity') && s.includes('claude')) return '/logos/claude_antigravity.png';
   if (s.includes('antigravity')) return '/logos/gemini_antigravity.png';

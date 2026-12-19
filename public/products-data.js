@@ -455,5 +455,24 @@ window.YONIX_PRODUCTS = [
       { dur: '3 Mois', price: '15€', oldPrice: '39,99€', note: 'Accès 3 mois', best: true },
       { dur: 'Tech Free IPTV Lifetime', price: '45€', oldPrice: '240,00€', note: 'Méthode à vie' }
     ]
+  },
+  {
+    id: 'dominos',
+    img: '/logos/dominos.png',
+    banner: '/logos/paysages/dominos.jpg',
+    cat: 'lifestyle',
+    name: "Domino's Pizza — Tech",
+    sub: 'Méthode pizza gratuite',
+    badge: 'FOOD',
+    desc: "Méthode exclusive Domino's Pizza pour commander vos pizzas gratuitement.",
+    feat: [
+      "Méthode pizza gratuite Domino's",
+      "Instructions simples & rapides",
+      "Rentabilisée dès la 1ère commande",
+      "Support Discord 24/7"
+    ],
+    tiers: [
+      { dur: 'Tech Pizza Gratuite', price: '15€', oldPrice: '90,00€', note: 'Méthode complète', best: true }
+    ]
   }
 ];

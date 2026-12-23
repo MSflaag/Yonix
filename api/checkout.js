@@ -7,7 +7,21 @@ import crypto from 'crypto';
 import { buildOrderMessage, sendOwnerDM } from '../lib/notify.js';
 import { getAuthenticatedEmail, validateVerifiedEmail, findUserAccount } from './auth/send-link.js';
 import { validateUserRouletteCode, markUserRouletteCodeUsed } from './roulette.js';
-import { getOrCreateProfileData, persistProfileData, persistCustomOrderToStripe } from './account/orders.js';
+import { getOrCreateProfileData, persistProfileData, persistCustomOrderToStripe, loadCustomOrdersFromStripe } from './account/orders.js';
+import {
+  PAYPAL_EMAIL,
+  PAYPAL_ME_HANDLE,
+  buildPayPalMeUrl,
+  isPayPalApiConfigured,
+  isPayPalGmailConfigured,
+  verifyPayPalGmailSecret,
+  isOfficialPayPalSender,
+  extractPayPalNoteFromText,
+  parseEurAmountCentsFromText,
+  isOutgoingPayPalEmail,
+  generatePayPalNote,
+  findMatchingPayPalTransaction,
+} from '../lib/paypal.js';
 
 const stripeKey = (process.env.STRIPE_SECRET_KEY || '').trim();
 const isRealStripeKey =
@@ -22,6 +36,26 @@ const stripe = isRealStripeKey
 // Stores partagés en mémoire pour les commandes et profils (en complément de Stripe)
 const localOrders = globalThis.__yonixOrders || (globalThis.__yonixOrders = new Map());
 const localProfiles = globalThis.__yonixProfiles || (globalThis.__yonixProfiles = new Map());
+const claimedPaypalTx = globalThis.__yonixPaypalClaimedTx || (globalThis.__yonixPaypalClaimedTx = new Set());
+const claimedPaypalGmailIds = globalThis.__yonixPaypalGmailIds || (globalThis.__yonixPaypalGmailIds = new Set());
+
+function syncClaimedPaypalTxFromOrders() {
+  for (const ord of localOrders.values()) {
+    const txId = String(ord?.metadata?.paypalTxId || '').trim();
+    if (txId) claimedPaypalTx.add(txId);
+    const gmId = String(ord?.metadata?.paypalGmailMsgId || '').trim();
+    if (gmId) claimedPaypalGmailIds.add(gmId);
+  }
+}
+
+function collectExistingPaypalNotes() {
+  const notes = new Set();
+  for (const ord of localOrders.values()) {
+    const n = String(ord?.metadata?.paypalNote || '').trim().toUpperCase();
+    if (n) notes.add(n);
+  }
+  return notes;
+}
 
 function isStripeAccountRestrictedError(err) {
   if (!err) return false;
@@ -135,6 +169,131 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
+  // 0. Webhook sécurisé Google Apps Script (auto-vérification PayPal Entre proches via Gmail)
+  if (req.body && req.body.action === 'paypal_gmail_webhook') {
+    if (!isPayPalGmailConfigured()) {
+      return res.status(503).json({ ok: false, error: 'PAYPAL_GMAIL_SECRET non configuré sur le serveur.' });
+    }
+    const providedSecret = req.headers?.['x-yonix-paypal-secret'] || req.body?.secret || '';
+    if (!verifyPayPalGmailSecret(providedSecret)) {
+      return res.status(401).json({ ok: false, error: 'Secret webhook invalide.' });
+    }
+
+    const from = String(req.body.from || '').trim();
+    if (!isOfficialPayPalSender(from)) {
+      return res.status(200).json({ ok: false, matched: false, reason: 'untrusted_sender' });
+    }
+
+    const subject = String(req.body.subject || '').slice(0, 300);
+    const bodyText = String(req.body.body || '').slice(0, 12000);
+    const combinedText = `${subject}\n${bodyText}`;
+
+    if (isOutgoingPayPalEmail(`${subject}\n${bodyText.slice(0, 1500)}`)) {
+      return res.status(200).json({ ok: false, matched: false, reason: 'outgoing_email' });
+    }
+
+    const cleanNote =
+      extractPayPalNoteFromText(req.body.note || '') ||
+      extractPayPalNoteFromText(combinedText);
+    if (!cleanNote) {
+      return res.status(200).json({ ok: false, matched: false, reason: 'no_note_found' });
+    }
+
+    const cleanMsgId = String(req.body.messageId || '').trim().slice(0, 120);
+    const cleanTxId = String(req.body.txId || '').trim().replace(/[^A-Za-z0-9_-]/g, '').slice(0, 64);
+    const payerEmail = String(req.body.payerEmail || '').trim().toLowerCase().slice(0, 180);
+
+    const amountCents =
+      (req.body.amountEur !== undefined && req.body.amountEur !== ''
+        ? parseEurAmountCentsFromText(String(req.body.amountEur))
+        : null) ||
+      parseEurAmountCentsFromText(combinedText);
+    if (!amountCents || amountCents < 1) {
+      return res.status(200).json({ ok: false, matched: false, reason: 'invalid_eur_amount' });
+    }
+
+    await loadCustomOrdersFromStripe();
+    syncClaimedPaypalTxFromOrders();
+
+    if ((cleanMsgId && claimedPaypalGmailIds.has(cleanMsgId)) || (cleanTxId && claimedPaypalTx.has(cleanTxId))) {
+      return res.status(200).json({ ok: true, matched: false, replay: true, reason: 'already_claimed' });
+    }
+
+    const matchedOrder = Array.from(localOrders.values()).find((ord) => {
+      if (!ord || !String(ord.id || '').startsWith('cs_pp_')) return false;
+      if (ord.payment_status === 'paid') return false;
+      return String(ord.metadata?.paypalNote || '').trim().toUpperCase() === cleanNote;
+    });
+
+    if (!matchedOrder) {
+      return res.status(200).json({ ok: false, matched: false, reason: 'order_not_found', note: cleanNote });
+    }
+
+    if (amountCents < Math.max(1, (matchedOrder.amount_total || 0) - 1)) {
+      sendOwnerDM(
+        `⚠️ **Paiement PayPal Gmail sous-montant — YONIX**\n` +
+        `• Commande : \`${matchedOrder.id}\`\n` +
+        `• Note : \`${cleanNote}\`\n` +
+        `• Reçu : **${(amountCents / 100).toFixed(2)} €** / Attendu : **${((matchedOrder.amount_total || 0) / 100).toFixed(2)} €**\n` +
+        `• Email PayPal : \`${payerEmail || '-'}\``
+      ).catch(() => {});
+      return res.status(200).json({
+        ok: false,
+        matched: false,
+        reason: 'amount_too_low',
+        expectedCents: matchedOrder.amount_total,
+        receivedCents: amountCents,
+      });
+    }
+
+    if (cleanMsgId) claimedPaypalGmailIds.add(cleanMsgId);
+    if (cleanTxId) claimedPaypalTx.add(cleanTxId);
+
+    const m = matchedOrder.metadata || {};
+    matchedOrder.payment_status = 'paid';
+    matchedOrder.payment_method = 'PayPal';
+    matchedOrder.metadata = {
+      ...m,
+      payment_status: 'paid',
+      payment_method: 'PayPal',
+      paypalStatus: 'verified_gmail',
+      ...(cleanTxId ? { paypalTxId: cleanTxId } : {}),
+      ...(cleanMsgId ? { paypalGmailMsgId: cleanMsgId } : {}),
+      ...(payerEmail ? { paypalPayerEmail: payerEmail } : {}),
+      paypalVerifiedAt: new Date().toISOString(),
+    };
+    localOrders.set(matchedOrder.id, matchedOrder);
+    await persistCustomOrderToStripe(matchedOrder);
+    if (m.promoCode && matchedOrder.customer_email) {
+      await markUserRouletteCodeUsed(matchedOrder.customer_email);
+    }
+
+    sendOwnerDM(buildOrderMessage({
+      accountEmail: matchedOrder.customer_email || m.accountEmail || '',
+      productName: (parseInt(m.quantity || '1', 10) || 1) > 1 ? `${m.productName} (×${m.quantity})` : (m.productName || 'Produit'),
+      tierName: m.tierName || '',
+      priceRaw: m.priceRaw || `${(amountCents / 100).toFixed(2)} €`,
+      sessionId: matchedOrder.id,
+      paymentMethod: 'PayPal Entre proches (vérifié automatiquement via Gmail)',
+      paypalNote: cleanNote,
+      paypalEmail: PAYPAL_EMAIL,
+      paypalTxId: cleanTxId,
+      paypalPayerEmail: payerEmail,
+      clientPrenom: m.clientPrenom || '',
+      clientNom: m.clientNom || '',
+      clientDOB: m.clientDOB || '',
+      clientEmail: m.clientEmail || '',
+    })).catch(() => {});
+
+    return res.status(200).json({
+      ok: true,
+      matched: true,
+      verified: true,
+      sessionId: matchedOrder.id,
+      note: cleanNote,
+    });
+  }
+
   // 1. Vérification stricte de la connexion client
   const sessionEmail = getAuthenticatedEmail(req);
   if (!sessionEmail) {
@@ -154,6 +313,10 @@ export default async function handler(req, res) {
   const authEmail = emailCheck.email;
 
   const {
+    action,
+    sessionId: reqSessionId,
+    payerRef,
+    requestManualReview,
     productId,
     productName,
     tierName,
@@ -177,6 +340,251 @@ export default async function handler(req, res) {
     clientEmail,
   } = req.body || {};
 
+  const siteUrl = getSiteUrl(req);
+  const clampQty = (q) => Math.min(10, Math.max(1, parseInt(q, 10) || 1));
+
+  // ── PAYPAL : 1) Création de la note unique YNX-XXXXXX ──
+  if (action === 'paypal_create') {
+    if (!productName || !tierName || !priceRaw) {
+      return res.status(400).json({ error: 'Champs de commande manquants.' });
+    }
+    const ppCents = parsePriceCents(priceRaw);
+    if (!ppCents || ppCents < 50) {
+      return res.status(400).json({ error: 'Montant invalide.' });
+    }
+    const rawPromo = String(promoCode || '').trim().toLowerCase();
+    let cleanPromo = '';
+    let validPromoPct = 0;
+    if (rawPromo) {
+      const promoCheck = await validateUserRouletteCode(authEmail, rawPromo);
+      if (!promoCheck.valid) {
+        return res.status(400).json({ error: promoCheck.error || 'Code promo invalide ou expiré.' });
+      }
+      cleanPromo = promoCheck.code;
+      validPromoPct = promoCheck.pct;
+    }
+
+    await loadCustomOrdersFromStripe();
+    const existingNotes = collectExistingPaypalNotes();
+    const paypalNote = generatePayPalNote(existingNotes);
+    const sessionId = 'cs_pp_' + crypto.randomBytes(10).toString('hex');
+    const createdTs = Math.floor(Date.now() / 1000);
+    const finalQty = clampQty(quantity);
+    const amountFormatted = (ppCents / 100).toFixed(2).replace('.', ',') + ' €';
+
+    const orderRecord = {
+      id: sessionId,
+      created: createdTs,
+      payment_status: 'unpaid',
+      payment_method: 'PayPal',
+      amount_total: ppCents,
+      currency: 'eur',
+      customer_email: authEmail,
+      customer_details: { email: authEmail },
+      metadata: {
+        accountEmail: String(authEmail).slice(0, 320),
+        ...(productId ? { productId: String(productId).slice(0, 120) } : {}),
+        productName: String(productName).slice(0, 500),
+        tierName: String(tierName).slice(0, 500),
+        priceRaw: amountFormatted,
+        ...(basePriceRaw ? { basePriceRaw: String(basePriceRaw).slice(0, 100) } : {}),
+        ...(cleanPromo ? { promoCode: cleanPromo, promoPct: String(validPromoPct), discountCents: String(reqDiscountCents || 0) } : {}),
+        quantity: String(finalQty),
+        deliveryStatus: 'pending',
+        ...(downloadFile ? { downloadFile: String(downloadFile).slice(0, 500) } : {}),
+        ...(clientPrenom ? { clientPrenom: String(clientPrenom).slice(0, 200) } : {}),
+        ...(clientNom ? { clientNom: String(clientNom).slice(0, 200) } : {}),
+        ...(clientDOB ? { clientDOB: String(clientDOB).slice(0, 20) } : {}),
+        ...(clientEmail ? { clientEmail: String(clientEmail).slice(0, 320) } : {}),
+        payment_status: 'unpaid',
+        payment_method: 'PayPal',
+        paypalEmail: PAYPAL_EMAIL,
+        paypalNote,
+        paypalStatus: 'awaiting_payment',
+      },
+    };
+
+    localOrders.set(sessionId, orderRecord);
+    await persistCustomOrderToStripe(orderRecord);
+
+    return res.status(200).json({
+      ok: true,
+      sessionId,
+      paypalNote,
+      paypalEmail: PAYPAL_EMAIL,
+      paypalMeHandle: PAYPAL_ME_HANDLE,
+      paypalMeUrl: buildPayPalMeUrl(ppCents),
+      amountCents: ppCents,
+      amountFormatted,
+      gmailAutoEnabled: isPayPalGmailConfigured(),
+      autoVerifyEnabled: isPayPalApiConfigured() || isPayPalGmailConfigured(),
+    });
+  }
+
+  // ── PAYPAL : 2) Vérification réelle via API PayPal (ou demande de vérification manuelle si API absente) ──
+  if (action === 'paypal_verify') {
+    const sid = String(reqSessionId || '').trim();
+    if (!sid.startsWith('cs_pp_')) {
+      return res.status(400).json({ error: 'Session PayPal invalide. Régénère une note unique.' });
+    }
+
+    let order = localOrders.get(sid);
+    if (!order) {
+      await loadCustomOrdersFromStripe();
+      order = localOrders.get(sid);
+    }
+    if (!order) {
+      return res.status(404).json({ error: 'Session PayPal introuvable. Clique sur « Régénérer la note ».' });
+    }
+
+    const ownerEmail = String(order.customer_email || order.metadata?.accountEmail || '').toLowerCase().trim();
+    if (!ownerEmail || ownerEmail !== authEmail.toLowerCase().trim()) {
+      return res.status(403).json({ error: 'Cette session PayPal appartient à un autre compte.' });
+    }
+
+    // Déjà confirmée (idempotence)
+    if (order.payment_status === 'paid') {
+      return res.status(200).json({
+        ok: true,
+        verified: true,
+        alreadyPaid: true,
+        sessionId: sid,
+        url: `${siteUrl}/success?session_id=${encodeURIComponent(sid)}`,
+      });
+    }
+
+    const m = order.metadata || {};
+    const cleanRef = String(payerRef || '').trim().slice(0, 120);
+    const isEmailRef = cleanRef.includes('@');
+    const payerEmailHint = isEmailRef ? cleanRef.toLowerCase() : String(m.paypalPayerEmail || '').trim();
+    const optionalTxId = !isEmailRef && cleanRef ? cleanRef.replace(/[^A-Za-z0-9_-]/g, '') : '';
+
+    await loadCustomOrdersFromStripe();
+    syncClaimedPaypalTxFromOrders();
+
+    const submitManualVerification = async (reasonNote = '') => {
+      order.payment_status = 'pending_verification';
+      order.payment_method = 'PayPal';
+      order.metadata = {
+        ...m,
+        payment_status: 'pending_verification',
+        payment_method: 'PayPal',
+        paypalStatus: 'pending_manual_verification',
+        paypalEmail: PAYPAL_EMAIL,
+        ...(payerEmailHint ? { paypalPayerEmail: payerEmailHint } : {}),
+        ...(optionalTxId ? { paypalClaimedTxId: optionalTxId } : {}),
+        paypalSubmittedAt: new Date().toISOString(),
+      };
+      const alreadyNotified = order.metadata.paypalManualNotified === 'true';
+      if (!alreadyNotified) {
+        order.metadata.paypalManualNotified = 'true';
+        const ownerId = process.env.DISCORD_OWNER_ID;
+        const ping = ownerId ? `<@${ownerId}>` : '@owner';
+        sendOwnerDM(
+          `${ping} ⏳ **VÉRIFICATION PAYPAL REQUISE — YONIX**\n\n` +
+          `📧 **Compte client :** ${authEmail}\n` +
+          `📦 **Produit :** ${m.productName || 'Produit'} — ${m.tierName || ''}\n` +
+          `💰 **Montant attendu :** ${m.priceRaw || ((order.amount_total || 0) / 100).toFixed(2) + ' €'}\n` +
+          `🏦 **Compte PayPal :** \`${PAYPAL_EMAIL}\`\n` +
+          `📝 **Note unique attendue :** \`${m.paypalNote || '-'}\`\n` +
+          (payerEmailHint ? `👤 **Email PayPal indiqué :** \`${payerEmailHint}\`\n` : '') +
+          (optionalTxId ? `🧾 **ID transaction indiqué :** \`${optionalTxId}\`\n` : '') +
+          (reasonNote ? `ℹ️ **Mode :** ${reasonNote}\n` : '') +
+          `🔗 **Session :** \`${sid}\`\n\n` +
+          `Vérifie la réception exacte sur PayPal puis clique **Valider PayPal** dans Admin → Commandes.`
+        ).catch(() => {});
+      }
+      localOrders.set(sid, order);
+      await persistCustomOrderToStripe(order);
+      return res.status(200).json({
+        ok: true,
+        verified: false,
+        manualReview: true,
+        sessionId: sid,
+        url: `${siteUrl}/success?session_id=${encodeURIComponent(sid)}`,
+        message: 'Demande transmise pour vérification manuelle PayPal.',
+      });
+    };
+
+    if (!isPayPalApiConfigured()) {
+      const modeLabel = isPayPalGmailConfigured()
+        ? 'En attente de l’email Gmail PayPal (auto-vérification sous 1–2 min)'
+        : 'API PayPal non configurée (vérification manuelle)';
+      return await submitManualVerification(modeLabel);
+    }
+
+    const searchRes = await findMatchingPayPalTransaction({
+      note: m.paypalNote,
+      expectedCents: order.amount_total,
+      createdTs: order.created,
+      claimedTxIds: claimedPaypalTx,
+      optionalTxId,
+    });
+
+    if (searchRes.found && searchRes.transaction) {
+      const tx = searchRes.transaction;
+      claimedPaypalTx.add(tx.id);
+      order.payment_status = 'paid';
+      order.payment_method = 'PayPal';
+      order.metadata = {
+        ...m,
+        payment_status: 'paid',
+        payment_method: 'PayPal',
+        paypalStatus: 'verified',
+        paypalTxId: tx.id,
+        paypalPayerEmail: tx.payerEmail || payerEmailHint || '',
+        paypalVerifiedAt: new Date().toISOString(),
+      };
+      localOrders.set(sid, order);
+      await persistCustomOrderToStripe(order);
+      if (m.promoCode) await markUserRouletteCodeUsed(authEmail);
+
+      sendOwnerDM(buildOrderMessage({
+        accountEmail: authEmail,
+        productName: (parseInt(m.quantity || '1', 10) || 1) > 1 ? `${m.productName} (×${m.quantity})` : (m.productName || 'Produit'),
+        tierName: m.tierName || '',
+        priceRaw: m.priceRaw || `${tx.amountValue} €`,
+        sessionId: sid,
+        paymentMethod: 'PayPal (vérifié automatiquement)',
+        paypalNote: m.paypalNote,
+        paypalEmail: PAYPAL_EMAIL,
+        paypalTxId: tx.id,
+        paypalPayerEmail: tx.payerEmail || payerEmailHint || '',
+        clientPrenom: m.clientPrenom || '',
+        clientNom: m.clientNom || '',
+        clientDOB: m.clientDOB || '',
+        clientEmail: m.clientEmail || '',
+      })).catch(() => {});
+
+      return res.status(200).json({
+        ok: true,
+        verified: true,
+        sessionId: sid,
+        transactionId: tx.id,
+        url: `${siteUrl}/success?session_id=${encodeURIComponent(sid)}`,
+      });
+    }
+
+    if (searchRes.apiError) {
+      if (requestManualReview) {
+        return await submitManualVerification(searchRes.reason || 'API PayPal indisponible');
+      }
+      return res.status(200).json({
+        ok: false,
+        verified: false,
+        apiError: true,
+        error: searchRes.reason || 'Vérification automatique temporairement indisponible.',
+      });
+    }
+
+    return res.status(200).json({
+      ok: false,
+      verified: false,
+      pending: true,
+      error: `Paiement pas encore détecté sur PayPal avec la note ${m.paypalNote}. Vérifie que le montant exact (${m.priceRaw}) et la note ont bien été envoyés à ${PAYPAL_EMAIL}, puis réessaie dans 30 à 60 secondes.`,
+    });
+  }
+
   if (!productName || !tierName || !priceRaw) {
     return res.status(400).json({ error: 'Champs de commande manquants.' });
   }
@@ -197,9 +605,7 @@ export default async function handler(req, res) {
     cleanPromo = promoCheck.code;
     validPromoPct = promoCheck.pct;
   }
-  const clampQty = (q) => Math.min(10, Math.max(1, parseInt(q, 10) || 1));
   const finalQty = clampQty(quantity);
-  const siteUrl = getSiteUrl(req);
 
   // Build metadata
   const metadata = {

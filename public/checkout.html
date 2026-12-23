@@ -165,17 +165,17 @@ html[data-theme="dark"] .icon-sun { display: block; } html[data-theme="dark"] .i
 }
 .glass-input:focus { border-color: var(--blue); }
 
-/* 2-Tab Liquid Switcher (Carte bancaire | Stripe) */
+/* 3-Tab Liquid Switcher (Carte bancaire | Stripe | PayPal) */
 .method-tabs {
   position: relative;
-  display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 0;
   padding: 4px; border-radius: 14px;
   background: var(--glass-bg-2); border: var(--glass-border-sub);
   margin-bottom: 16px; overflow: hidden; isolation: isolate;
 }
 .method-glider {
   position: absolute; top: 4px; bottom: 4px; left: 4px;
-  width: calc(50% - 4px); border-radius: 10px;
+  width: calc((100% - 8px) / 3); border-radius: 10px;
   background: var(--blue-soft); border: 1.5px solid var(--blue);
   box-shadow: 0 3px 14px rgba(78, 124, 255, 0.24);
   z-index: 0; pointer-events: none;
@@ -187,14 +187,73 @@ html[data-theme="dark"] .icon-sun { display: block; } html[data-theme="dark"] .i
   border-color: #635BFF;
   background: rgba(99, 91, 255, 0.16);
 }
+.method-tabs.is-paypal .method-glider {
+  transform: translate3d(200%, 0, 0);
+  border-color: #0070BA;
+  background: rgba(0, 112, 186, 0.18);
+  box-shadow: 0 3px 14px rgba(0, 112, 186, 0.28);
+}
 .method-tab {
   position: relative; z-index: 1;
-  display: flex; align-items: center; justify-content: center; gap: 7px;
-  padding: 10px 8px; border-radius: 10px;
-  font-size: 13px; font-weight: 700; color: var(--ink-sec);
-  transition: color 0.2s ease;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 10px 6px; border-radius: 10px;
+  font-size: 12.5px; font-weight: 700; color: var(--ink-sec);
+  transition: color 0.2s ease; white-space: nowrap; min-width: 0;
 }
 .method-tab.active { color: var(--ink); }
+@media (max-width: 440px) {
+  .method-tab { font-size: 11.5px; gap: 4px; padding: 9px 4px; }
+  .method-tab svg.stripe-wordmark { width: 32px; height: 13px; }
+}
+
+.pp-box {
+  display: flex; flex-direction: column; gap: 10px;
+}
+.pp-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 10px 12px; border-radius: 11px;
+  background: rgba(0, 112, 186, 0.08); border: 1px solid rgba(0, 112, 186, 0.26);
+}
+.pp-row.note-row {
+  background: rgba(0, 112, 186, 0.14); border-color: rgba(0, 112, 186, 0.48);
+}
+.pp-row-meta { min-width: 0; }
+.pp-row-lbl { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-sec); }
+.pp-row-val { font-size: 13.5px; font-weight: 800; color: var(--ink); word-break: break-all; }
+.pp-row.note-row .pp-row-val { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 15.5px; letter-spacing: 0.06em; color: #38BDF8; }
+html:not([data-theme="dark"]) .pp-row.note-row .pp-row-val { color: #003087; }
+.pp-copy {
+  padding: 6px 11px; border-radius: 9px; flex-shrink: 0;
+  background: var(--glass-bg); border: var(--glass-border);
+  font-size: 11.5px; font-weight: 700; color: var(--ink);
+  transition: all 0.18s ease;
+}
+.pp-copy:hover { border-color: #0070BA; color: #0070BA; }
+.pp-status {
+  display: none; padding: 9px 12px; border-radius: 10px; font-size: 12.5px; font-weight: 600; line-height: 1.45;
+  background: rgba(0, 112, 186, 0.12); border: 1px solid rgba(0, 112, 186, 0.35); color: var(--ink);
+}
+.pp-status.warn { background: rgba(245, 158, 11, 0.14); border-color: rgba(245, 158, 11, 0.4); }
+.pp-status.ok { background: rgba(34, 197, 94, 0.14); border-color: rgba(34, 197, 94, 0.4); color: var(--green); }
+.pp-open-btn {
+  display: flex; align-items: center; justify-content: center; gap: 7px;
+  width: 100%; padding: 10px 14px; border-radius: 11px;
+  background: linear-gradient(135deg, #0070BA, #003087);
+  color: #FFFFFF; font-size: 13px; font-weight: 700; text-decoration: none;
+  box-shadow: 0 5px 16px rgba(0, 112, 186, 0.30);
+  transition: transform 0.16s ease, opacity 0.16s ease;
+}
+.pp-open-btn:hover { transform: translateY(-1px); opacity: 0.95; }
+.pp-manual-btn {
+  display: none; width: 100%; padding: 10px 14px; border-radius: 12px; margin-bottom: 10px;
+  background: var(--glass-bg-2); border: 1px solid rgba(245, 158, 11, 0.45);
+  color: var(--ink); font-size: 12.5px; font-weight: 700;
+}
+.pp-manual-btn:hover { border-color: #F59E0B; }
+.pay-btn.is-paypal {
+  background: linear-gradient(135deg, #0070BA, #003087);
+  box-shadow: 0 8px 24px rgba(0, 112, 186, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
 
 .panel-fluid {
   animation: panelLiquidIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -373,15 +432,19 @@ html[data-theme="dark"] .icon-sun { display: block; } html[data-theme="dark"] .i
       <label class="field-lbl" for="ckEmail">Adresse e-mail</label>
       <input class="glass-input" type="email" id="ckEmail" placeholder="toi@exemple.com" autocomplete="email">
 
-      <!-- 2-Tab Liquid Switcher: Carte bancaire | Stripe -->
+      <!-- 3-Tab Liquid Switcher: Carte bancaire | Stripe | PayPal -->
       <div class="method-tabs" id="methodTabs" role="tablist">
         <div class="method-glider" aria-hidden="true"></div>
         <button type="button" class="method-tab active" data-m="direct_card" onclick="selectPayTab('direct_card', this)">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
-          <span>Carte bancaire</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+          <span>Carte</span>
         </button>
         <button type="button" class="method-tab" data-m="stripe" onclick="selectPayTab('stripe', this)">
-          <svg width="36" height="15" viewBox="0 0 60 25" fill="currentColor" aria-label="Stripe"><path d="M59.64 14.28h-8.06c.19 1.93 1.6 2.55 3.2 2.55 1.64 0 2.96-.37 4.05-.95v3.32a8.33 8.33 0 0 1-4.56 1.1c-4.01 0-6.83-2.5-6.83-7.48 0-4.19 2.39-7.52 6.3-7.52 3.92 0 5.96 3.28 5.96 7.5 0 .4-.04 1.26-.06 1.48zm-5.92-5.62c-1.03 0-2.17.73-2.17 2.58h4.25c0-1.85-1.07-2.58-2.08-2.58zM40.95 20.3c-1.44 0-2.32-.6-2.9-1.04l-.02 4.63-4.12.87V5.57h3.76l.08 1.02a4.7 4.7 0 0 1 3.23-1.29c2.9 0 5.62 2.6 5.62 7.4 0 5.23-2.7 7.6-5.65 7.6zM40 8.95c-.95 0-1.54.34-1.97.81l.02 6.12c.4.44.98.78 1.95.78 1.52 0 2.54-1.65 2.54-3.87 0-2.15-1.04-3.84-2.54-3.84zM28.24 5.57h4.13v14.44h-4.13V5.57zm0-4.7L32.37 0v3.36l-4.13.88V.88zm-4.32 9.35v9.79H19.8V5.57h3.7l.12 1.22c1-1.77 3.07-1.41 3.62-1.22v3.79c-.52-.17-2.29-.43-3.32.86zm-8.55 4.72c0 2.43 2.6 1.68 3.12 1.46v3.36c-.55.3-1.54.54-2.89.54a4.15 4.15 0 0 1-4.27-4.24l.01-13.17 4.02-.86v3.54h3.14V9.1h-3.13v5.85zm-4.91.7c0 2.97-2.31 4.66-5.73 4.66a11.2 11.2 0 0 1-4.46-.93v-3.93c1.38.75 3.1 1.31 4.46 1.31.92 0 1.53-.24 1.53-1C6.26 13.77 0 14.51 0 9.95 0 7.04 2.28 5.3 5.62 5.3c1.36 0 2.72.2 4.09.75v3.88a9.23 9.23 0 0 0-4.1-1.06c-.86 0-1.44.25-1.44.9 0 1.85 6.29.97 6.29 5.88z"/></svg>
+          <svg class="stripe-wordmark" width="36" height="15" viewBox="0 0 60 25" fill="currentColor" aria-label="Stripe"><path d="M59.64 14.28h-8.06c.19 1.93 1.6 2.55 3.2 2.55 1.64 0 2.96-.37 4.05-.95v3.32a8.33 8.33 0 0 1-4.56 1.1c-4.01 0-6.83-2.5-6.83-7.48 0-4.19 2.39-7.52 6.3-7.52 3.92 0 5.96 3.28 5.96 7.5 0 .4-.04 1.26-.06 1.48zm-5.92-5.62c-1.03 0-2.17.73-2.17 2.58h4.25c0-1.85-1.07-2.58-2.08-2.58zM40.95 20.3c-1.44 0-2.32-.6-2.9-1.04l-.02 4.63-4.12.87V5.57h3.76l.08 1.02a4.7 4.7 0 0 1 3.23-1.29c2.9 0 5.62 2.6 5.62 7.4 0 5.23-2.7 7.6-5.65 7.6zM40 8.95c-.95 0-1.54.34-1.97.81l.02 6.12c.4.44.98.78 1.95.78 1.52 0 2.54-1.65 2.54-3.87 0-2.15-1.04-3.84-2.54-3.84zM28.24 5.57h4.13v14.44h-4.13V5.57zm0-4.7L32.37 0v3.36l-4.13.88V.88zm-4.32 9.35v9.79H19.8V5.57h3.7l.12 1.22c1-1.77 3.07-1.41 3.62-1.22v3.79c-.52-.17-2.29-.43-3.32.86zm-8.55 4.72c0 2.43 2.6 1.68 3.12 1.46v3.36c-.55.3-1.54.54-2.89.54a4.15 4.15 0 0 1-4.27-4.24l.01-13.17 4.02-.86v3.54h3.14V9.1h-3.13v5.85zm-4.91.7c0 2.97-2.31 4.66-5.73 4.66a11.2 11.2 0 0 1-4.46-.93v-3.93c1.38.75 3.1 1.31 4.46 1.31.92 0 1.53-.24 1.53-1C6.26 13.77 0 14.51 0 9.95 0 7.04 2.28 5.3 5.62 5.3c1.36 0 2.72.2 4.09.75v3.88a9.23 9.23 0 0 0-4.1-1.06c-.86 0-1.44.25-1.44.9 0 1.85 6.29.97 6.29 5.88z"/></svg>
+        </button>
+        <button type="button" class="method-tab" data-m="paypal" onclick="selectPayTab('paypal', this)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.076 21.337H2.47a.641.641 0 0 1-.633-.74L4.944.901C5.026.382 5.474 0 5.998 0h7.46c2.57 0 4.578.543 5.69 1.81 1.01 1.15 1.304 2.42 1.012 4.287-.023.143-.047.288-.077.437-.983 5.05-4.349 6.797-8.647 6.797h-2.19c-.524 0-.968.382-1.05.9l-1.12 7.106zm14.146-14.42a3.35 3.35 0 0 0-.607-.541c-.013.076-.026.175-.041.254-.93 4.778-4.005 7.201-9.138 7.201h-2.19a.563.563 0 0 0-.556.479l-1.187 7.527h-.506l-.24 1.516a.56.56 0 0 0 .554.647h3.882c.46 0 .85-.334.922-.788.06-.26.76-4.852.816-5.09a.932.932 0 0 1 .923-.788h.58c3.76 0 6.705-1.528 7.565-5.946.36-1.847.174-3.388-.777-4.471z"/></svg>
+          <span>PayPal</span>
         </button>
       </div>
 
@@ -415,6 +478,48 @@ html[data-theme="dark"] .icon-sun { display: block; } html[data-theme="dark"] .i
         Tu seras redirigé vers la page sécurisée <strong>Stripe</strong> pour finaliser ton paiement en toute sécurité.
       </div>
 
+      <div class="info-panel panel-fluid" id="paypalPanel">
+        <div class="pp-box">
+          <div style="font-size:12.5px;color:var(--ink);font-weight:700">
+            Envoie le montant exact sur PayPal avec la note unique ci-dessous :
+          </div>
+          <div class="pp-row">
+            <div class="pp-row-meta">
+              <div class="pp-row-lbl">Email PayPal</div>
+              <div class="pp-row-val" id="ppEmailVal">willenben8@gmail.com</div>
+            </div>
+            <button type="button" class="pp-copy" onclick="copyPpField('ppEmailVal', this)">Copier</button>
+          </div>
+          <div class="pp-row">
+            <div class="pp-row-meta">
+              <div class="pp-row-lbl">Montant exact</div>
+              <div class="pp-row-val" id="ppAmountVal">0,00 €</div>
+            </div>
+            <button type="button" class="pp-copy" onclick="copyPpField('ppAmountVal', this)">Copier</button>
+          </div>
+          <div class="pp-row note-row">
+            <div class="pp-row-meta">
+              <div class="pp-row-lbl">Note unique obligatoire</div>
+              <div class="pp-row-val" id="ppNoteVal">Génération…</div>
+            </div>
+            <button type="button" class="pp-copy" id="ppCopyNoteBtn" onclick="copyPpField('ppNoteVal', this)" disabled>Copier</button>
+          </div>
+          <div style="font-size:11.5px;color:var(--ink-sec);line-height:1.45">
+            Choisis <strong>Entre proches</strong>, colle exactement cette note dans le message PayPal, puis clique sur <strong>J'ai envoyé — Vérifier le paiement</strong>.
+            <button type="button" onclick="createPaypalIntent(true)" style="color:var(--blue);font-weight:700;text-decoration:underline;margin-left:4px">Nouvelle note</button>
+          </div>
+          <a class="pp-open-btn" id="ppOpenLink" href="https://www.paypal.com/myaccount/transfer/homepage/pay" target="_blank" rel="noopener noreferrer">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.076 21.337H2.47a.641.641 0 0 1-.633-.74L4.944.901C5.026.382 5.474 0 5.998 0h7.46c2.57 0 4.578.543 5.69 1.81 1.01 1.15 1.304 2.42 1.012 4.287-.023.143-.047.288-.077.437-.983 5.05-4.349 6.797-8.647 6.797h-2.19c-.524 0-.968.382-1.05.9l-1.12 7.106zm14.146-14.42a3.35 3.35 0 0 0-.607-.541c-.013.076-.026.175-.041.254-.93 4.778-4.005 7.201-9.138 7.201h-2.19a.563.563 0 0 0-.556.479l-1.187 7.527h-.506l-.24 1.516a.56.56 0 0 0 .554.647h3.882c.46 0 .85-.334.922-.788.06-.26.76-4.852.816-5.09a.932.932 0 0 1 .923-.788h.58c3.76 0 6.705-1.528 7.565-5.946.36-1.847.174-3.388-.777-4.471z"/></svg>
+            <span id="ppOpenLinkTxt">Ouvrir PayPal</span>
+          </a>
+          <div>
+            <label class="field-lbl" for="ckPaypalRef" style="margin-bottom:5px">Ton email PayPal ou ID de transaction (optionnel)</label>
+            <input class="glass-input" type="text" id="ckPaypalRef" placeholder="ex: monemail@gmail.com ou 8AB12345CD6789" style="margin-bottom:0">
+          </div>
+          <div class="pp-status" id="ckPaypalStatus"></div>
+        </div>
+      </div>
+
       <label class="cgv-row">
         <input type="checkbox" id="ckCgv" checked>
         <span>J'accepte les <a href="/cgv" target="_blank">CGV</a> et la livraison numérique immédiate.</span>
@@ -444,6 +549,7 @@ html[data-theme="dark"] .icon-sun { display: block; } html[data-theme="dark"] .i
       <div class="err-box" id="ckError"></div>
 
       <button type="button" class="pay-btn" id="ckPayBtn" onclick="submitCheckout()">Payer 0,00 €</button>
+      <button type="button" class="pp-manual-btn" id="ckPpManualBtn" onclick="submitPaypalVerify(true)">Demander une vérification manuelle</button>
 
       <div class="foot-note">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
@@ -470,6 +576,8 @@ html[data-theme="dark"] .icon-sun { display: block; } html[data-theme="dark"] .i
   let useWallet = false;
   let walletBalance = 0;
   let appliedPromo = null;
+  let paypalSession = null;
+  let paypalCreating = false;
 
   const MIAOUSS_JOKES = [
     "Miaouss ! Même Giovanni n'a jamais négocié un prix pareil… et pas besoin de voler Pikachu cette fois !",
@@ -559,11 +667,25 @@ html[data-theme="dark"] .icon-sun { display: block; } html[data-theme="dark"] .i
       `;
     }).join('');
 
+    const errEl = document.getElementById('ckError');
     const t = computeTotals();
+    if (paypalSession && paypalSession.amountCents !== t.totalCents) {
+      paypalSession = null;
+      const nv = document.getElementById('ppNoteVal');
+      const nb = document.getElementById('ppCopyNoteBtn');
+      if (nv) nv.textContent = 'Actualisation…';
+      if (nb) nb.disabled = true;
+    }
+    const ppAmtEl = document.getElementById('ppAmountVal');
+    if (ppAmtEl) ppAmtEl.textContent = fmtCents(t.totalCents);
+
     if (useWallet && Math.round((Number(walletBalance) || 0) * 100) < t.totalCents) {
-      errEl.textContent = 'Solde insuffisant : impossible d’acheter ce produit ou de combler avec un autre paiement.';
-      errEl.style.display = 'block';
-      return;
+      if (errEl) {
+        errEl.textContent = 'Solde insuffisant : impossible d’acheter ce produit ou de combler avec un autre paiement.';
+        errEl.style.display = 'block';
+      }
+    } else if (errEl && errEl.textContent.startsWith('Solde insuffisant')) {
+      errEl.style.display = 'none';
     }
     document.getElementById('ckSubVal').textContent = fmtCents(t.subCents);
     const dRow = document.getElementById('ckDiscRow');
@@ -577,8 +699,12 @@ html[data-theme="dark"] .icon-sun { display: block; } html[data-theme="dark"] .i
     document.getElementById('ckTotalVal').textContent = fmtCents(t.totalCents);
 
     const payBtn = document.getElementById('ckPayBtn');
+    const ppManualBtn = document.getElementById('ckPpManualBtn');
     const walletInfoBox = document.getElementById('walletInfoBox');
     const balCents = Math.round((Number(walletBalance) || 0) * 100);
+
+    payBtn.classList.toggle('is-paypal', !useWallet && payMethod === 'paypal');
+    if (ppManualBtn && (useWallet || payMethod !== 'paypal')) ppManualBtn.style.display = 'none';
 
     if (useWallet) {
       const hasEnough = balCents >= t.totalCents;
@@ -592,12 +718,198 @@ html[data-theme="dark"] .icon-sun { display: block; } html[data-theme="dark"] .i
       payBtn.textContent = hasEnough
         ? `Payer ${fmtCents(t.totalCents)} (Solde Yonix)`
         : 'Solde insuffisant';
+    } else if (payMethod === 'paypal') {
+      if (walletInfoBox) walletInfoBox.style.display = 'none';
+      payBtn.disabled = paypalCreating || !paypalSession;
+      payBtn.textContent = paypalCreating
+        ? 'Génération de la note…'
+        : (paypalSession ? "J'ai envoyé — Vérifier le paiement" : 'Préparation PayPal…');
     } else {
       if (walletInfoBox) walletInfoBox.style.display = 'none';
       payBtn.disabled = false;
       payBtn.textContent = `Payer ${fmtCents(t.totalCents)}`;
     }
   }
+
+  function buildOrderMetaPayload() {
+    const t = computeTotals();
+    const isMulti = items.length > 1;
+    const combinedName = isMulti
+      ? items.map(i => `${i.name}${i.quantity > 1 ? ' ×' + i.quantity : ''}`).join(' + ')
+      : items[0].name;
+    const combinedTier = isMulti ? `${items.length} articles` : (items[0].tier || 'Accès officiel');
+    return {
+      productId: isMulti ? items.map(i => i.productId).join(',') : items[0].productId,
+      productName: combinedName,
+      tierName: combinedTier,
+      priceRaw: fmtCents(t.totalCents),
+      basePriceRaw: fmtCents(t.subCents),
+      quantity: isMulti ? 1 : (parseInt(items[0].quantity, 10) || 1),
+      promoCode: appliedPromo ? appliedPromo.code : '',
+      discountCents: t.discCents,
+      stripeFeeCents: 0,
+      downloadFile: items.map(i => i.downloadFile).filter(Boolean).join(','),
+      clientPrenom: items[0].clientPrenom || '',
+      clientNom: items[0].clientNom || '',
+      clientDOB: items[0].clientDOB || '',
+      clientEmail: items[0].clientEmail || document.getElementById('ckEmail').value.trim(),
+    };
+  }
+
+  function setPaypalStatus(text, kind) {
+    const el = document.getElementById('ckPaypalStatus');
+    if (!el) return;
+    if (!text) { el.style.display = 'none'; el.textContent = ''; return; }
+    el.className = 'pp-status' + (kind ? ' ' + kind : '');
+    el.textContent = text;
+    el.style.display = 'block';
+  }
+
+  window.copyPpField = async function(elId, btn) {
+    const txt = String(document.getElementById(elId)?.textContent || '').trim();
+    if (!txt || txt.includes('…')) return;
+    try {
+      await navigator.clipboard.writeText(txt);
+    } catch (e) {
+      const ta = document.createElement('textarea');
+      ta.value = txt;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (_) {}
+      ta.remove();
+    }
+    if (btn) {
+      const prev = btn.textContent;
+      btn.textContent = 'Copié !';
+      setTimeout(() => { btn.textContent = prev; }, 1400);
+    }
+  };
+
+  window.createPaypalIntent = async function(forceNew) {
+    if (!items.length || paypalCreating) return;
+    const t = computeTotals();
+    if (!forceNew && paypalSession && paypalSession.amountCents === t.totalCents) return;
+    paypalCreating = true;
+    paypalSession = null;
+    const noteEl = document.getElementById('ppNoteVal');
+    const copyBtn = document.getElementById('ppCopyNoteBtn');
+    const manualBtn = document.getElementById('ckPpManualBtn');
+    if (noteEl) noteEl.textContent = 'Génération…';
+    if (copyBtn) copyBtn.disabled = true;
+    if (manualBtn) manualBtn.style.display = 'none';
+    setPaypalStatus('', '');
+    render();
+    try {
+      const r = await fetch('/api/checkout', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json', 'x-yonix-token': getToken() },
+        body: JSON.stringify({ action: 'paypal_create', ...buildOrderMetaPayload() })
+      });
+      const data = await r.json();
+      if (r.status === 401 || data.requireAuth) {
+        window.location.href = '/login.html?redirect=' + encodeURIComponent(window.location.pathname + window.location.search);
+        return;
+      }
+      if (!r.ok || !data.ok) {
+        if (noteEl) noteEl.textContent = 'Erreur';
+        setPaypalStatus(data.error || 'Impossible de générer la note PayPal.', 'warn');
+        return;
+      }
+      paypalSession = data;
+      document.getElementById('ppEmailVal').textContent = data.paypalEmail || 'willenben8@gmail.com';
+      document.getElementById('ppAmountVal').textContent = data.amountFormatted || fmtCents(t.totalCents);
+      if (noteEl) noteEl.textContent = data.paypalNote;
+      if (copyBtn) copyBtn.disabled = false;
+      const openLink = document.getElementById('ppOpenLink');
+      const openTxt = document.getElementById('ppOpenLinkTxt');
+      if (openLink && openTxt) {
+        if (data.paypalMeUrl) {
+          openLink.href = data.paypalMeUrl;
+          openTxt.textContent = `Ouvrir PayPal.me (${data.amountFormatted || fmtCents(t.totalCents)})`;
+        } else {
+          openLink.href = 'https://www.paypal.com/myaccount/transfer/homepage/pay';
+          openTxt.textContent = 'Ouvrir PayPal';
+        }
+      }
+      if (data.gmailAutoEnabled) {
+        setPaypalStatus('Vérification automatique via email PayPal active (1 à 2 min après l’envoi).', '');
+      } else if (data.autoVerifyEnabled) {
+        setPaypalStatus('Vérification automatique PayPal active dès l’envoi de la note.', '');
+      } else {
+        setPaypalStatus('Une fois envoyé avec cette note, ta demande est vérifiée par notre équipe avant livraison.', 'warn');
+      }
+    } catch (e) {
+      if (noteEl) noteEl.textContent = 'Erreur';
+      setPaypalStatus('Erreur réseau. Clique sur « Nouvelle note » pour réessayer.', 'warn');
+    } finally {
+      paypalCreating = false;
+      render();
+    }
+  };
+
+  window.submitPaypalVerify = async function(requestManualReview) {
+    const errEl = document.getElementById('ckError');
+    const btn = document.getElementById('ckPayBtn');
+    const manualBtn = document.getElementById('ckPpManualBtn');
+    errEl.style.display = 'none';
+    if (!items.length) return;
+    if (!document.getElementById('ckCgv').checked) {
+      errEl.textContent = 'Accepte les CGV pour continuer.';
+      errEl.style.display = 'block';
+      return;
+    }
+    if (!paypalSession?.sessionId) {
+      await window.createPaypalIntent(true);
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'Vérification PayPal…';
+    if (manualBtn) manualBtn.disabled = true;
+    setPaypalStatus('Vérification de ta note ' + paypalSession.paypalNote + ' sur PayPal…', '');
+
+    try {
+      const payerRef = String(document.getElementById('ckPaypalRef')?.value || '').trim();
+      const res = await fetch('/api/checkout', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json', 'x-yonix-token': getToken() },
+        body: JSON.stringify({
+          action: 'paypal_verify',
+          sessionId: paypalSession.sessionId,
+          payerRef,
+          requestManualReview: Boolean(requestManualReview),
+        })
+      });
+      const data = await res.json();
+      if (res.status === 401 || data.requireAuth) {
+        window.location.href = '/login.html?redirect=' + encodeURIComponent(window.location.pathname + window.location.search);
+        return;
+      }
+      if (data.verified || data.manualReview) {
+        setPaypalStatus(data.verified ? 'Paiement PayPal confirmé ! Redirection…' : 'Demande transmise ! Redirection…', 'ok');
+        if (mode !== 'direct') {
+          try { localStorage.removeItem('yonix_cart'); } catch (e) {}
+        } else {
+          try { sessionStorage.removeItem('yonix_direct_checkout'); } catch (e) {}
+        }
+        window.location.href = data.url || (`/success?session_id=${encodeURIComponent(data.sessionId || paypalSession.sessionId)}`);
+        return;
+      }
+      if (data.apiError) {
+        setPaypalStatus(data.error || 'Vérification automatique temporairement indisponible.', 'warn');
+        if (manualBtn) manualBtn.style.display = 'block';
+      } else {
+        setPaypalStatus(data.error || 'Paiement pas encore détecté. Réessaie dans 30 à 60 secondes.', 'warn');
+      }
+    } catch (e) {
+      setPaypalStatus('Erreur réseau pendant la vérification. Réessaie.', 'warn');
+    } finally {
+      if (manualBtn) manualBtn.disabled = false;
+      render();
+    }
+  };
 
   window.removeCkItem = function(idx) {
     items.splice(idx, 1);
@@ -607,7 +919,9 @@ html[data-theme="dark"] .icon-sun { display: block; } html[data-theme="dark"] .i
     } else {
       try { sessionStorage.setItem('yonix_direct_checkout', JSON.stringify(items)); } catch (e) {}
     }
+    paypalSession = null;
     render();
+    if (!useWallet && payMethod === 'paypal' && items.length) window.createPaypalIntent(true);
   };
 
   window.selectPayTab = function(m, btn) {
@@ -616,17 +930,23 @@ html[data-theme="dark"] .icon-sun { display: block; } html[data-theme="dark"] .i
     document.getElementById('walletToggleBtn')?.classList.remove('active');
     const tabs = document.getElementById('methodTabs');
     tabs.classList.toggle('is-stripe', m === 'stripe');
+    tabs.classList.toggle('is-paypal', m === 'paypal');
     document.querySelectorAll('.method-tab').forEach(b => b.classList.toggle('active', b === btn));
 
     const cardBox = document.getElementById('cardFieldsBox');
     const extBox = document.getElementById('extPayInfo');
+    const ppBox = document.getElementById('paypalPanel');
     cardBox.style.display = m === 'direct_card' ? 'block' : 'none';
     extBox.style.display = m === 'stripe' ? 'block' : 'none';
-    const activePanel = m === 'direct_card' ? cardBox : extBox;
-    activePanel.classList.remove('panel-fluid');
-    void activePanel.offsetWidth;
-    activePanel.classList.add('panel-fluid');
+    if (ppBox) ppBox.style.display = m === 'paypal' ? 'block' : 'none';
+    const activePanel = m === 'direct_card' ? cardBox : (m === 'stripe' ? extBox : ppBox);
+    if (activePanel) {
+      activePanel.classList.remove('panel-fluid');
+      void activePanel.offsetWidth;
+      activePanel.classList.add('panel-fluid');
+    }
     render();
+    if (m === 'paypal') window.createPaypalIntent(false);
   };
 
   window.toggleWalletMode = function() {
@@ -636,6 +956,8 @@ html[data-theme="dark"] .icon-sun { display: block; } html[data-theme="dark"] .i
       document.querySelectorAll('.method-tab').forEach(b => b.classList.remove('active'));
       document.getElementById('cardFieldsBox').style.display = 'none';
       document.getElementById('extPayInfo').style.display = 'none';
+      const ppBox = document.getElementById('paypalPanel');
+      if (ppBox) ppBox.style.display = 'none';
       const wBox = document.getElementById('walletInfoBox');
       if (wBox) {
         wBox.style.display = 'block';
@@ -655,7 +977,13 @@ html[data-theme="dark"] .icon-sun { display: block; } html[data-theme="dark"] .i
     const code = String(document.getElementById('ckPromoInput').value || '').trim().toLowerCase();
     const errEl = document.getElementById('ckError');
     errEl.style.display = 'none';
-    if (!code) { appliedPromo = null; render(); return; }
+    if (!code) {
+      appliedPromo = null;
+      paypalSession = null;
+      render();
+      if (!useWallet && payMethod === 'paypal' && items.length) window.createPaypalIntent(true);
+      return;
+    }
     try {
       const r = await fetch('/api/roulette', {
         method: 'POST',
@@ -670,7 +998,9 @@ html[data-theme="dark"] .icon-sun { display: block; } html[data-theme="dark"] .i
         return;
       }
       appliedPromo = { code: data.code, pct: data.pct };
+      paypalSession = null;
       render();
+      if (!useWallet && payMethod === 'paypal' && items.length) window.createPaypalIntent(true);
       // Open Miaouss Team Rocket Joke Pop-up
       const jokeModal = document.getElementById('miaoussJokeModal');
       if (jokeModal) {
@@ -706,32 +1036,17 @@ html[data-theme="dark"] .icon-sun { display: block; } html[data-theme="dark"] .i
     }
 
     const t = computeTotals();
+    if (!useWallet && payMethod === 'paypal') {
+      await window.submitPaypalVerify(false);
+      return;
+    }
     if (useWallet && Math.round((Number(walletBalance) || 0) * 100) < t.totalCents) {
       errEl.textContent = 'Solde insuffisant : impossible d’acheter ce produit ou de combler avec un autre paiement.';
       errEl.style.display = 'block';
       return;
     }
-    const isMulti = items.length > 1;
-    const combinedName = isMulti
-      ? items.map(i => `${i.name}${i.quantity > 1 ? ' ×' + i.quantity : ''}`).join(' + ')
-      : items[0].name;
-    const combinedTier = isMulti ? `${items.length} articles` : (items[0].tier || 'Accès officiel');
-
     const payload = {
-      productId: isMulti ? items.map(i => i.productId).join(',') : items[0].productId,
-      productName: combinedName,
-      tierName: combinedTier,
-      priceRaw: fmtCents(t.totalCents),
-      basePriceRaw: fmtCents(t.subCents),
-      quantity: isMulti ? 1 : (parseInt(items[0].quantity, 10) || 1),
-      promoCode: appliedPromo ? appliedPromo.code : '',
-      discountCents: t.discCents,
-      stripeFeeCents: 0,
-      downloadFile: items.map(i => i.downloadFile).filter(Boolean).join(','),
-      clientPrenom: items[0].clientPrenom || '',
-      clientNom: items[0].clientNom || '',
-      clientDOB: items[0].clientDOB || '',
-      clientEmail: items[0].clientEmail || document.getElementById('ckEmail').value.trim(),
+      ...buildOrderMetaPayload(),
       paymentMode: useWallet ? 'wallet' : (payMethod === 'stripe' ? 'stripe' : 'direct_card')
     };
 

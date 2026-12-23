@@ -32,9 +32,15 @@ export default async function handler(req, res) {
 
   const localDeliv = localDeliveries.get(session_id) || {};
 
-  // 1. Check direct card / wallet orders in memory first (and reload custom orders from Stripe on cold start)
+  // 1. Check direct card / wallet / PayPal orders in memory first (and reload custom orders from Stripe on cold start)
   let directOrder = localOrders.get(session_id);
-  if (!directOrder && (String(session_id).startsWith('cs_wallet_') || String(session_id).startsWith('cs_live_') || String(session_id).startsWith('cs_direct_'))) {
+  if (
+    !directOrder &&
+    (String(session_id).startsWith('cs_wallet_') ||
+      String(session_id).startsWith('cs_live_') ||
+      String(session_id).startsWith('cs_direct_') ||
+      String(session_id).startsWith('cs_pp_'))
+  ) {
     await loadCustomOrdersFromStripe();
     directOrder = localOrders.get(session_id);
   }
@@ -48,12 +54,14 @@ export default async function handler(req, res) {
     const productLogo = resolveProductLogoPath(m.serviceId || m.productId || m.serviceName || m.productName, m.serviceImage);
 
     return res.status(200).json({
-      status: directOrder.payment_status || 'paid',
+      status: directOrder.payment_status || m.payment_status || 'paid',
+      paymentMethod: directOrder.payment_method || m.payment_method || '',
       amount: directOrder.amount_total || 0,
       currency: directOrder.currency || 'eur',
       created: directOrder.created || Math.floor(Date.now() / 1000),
       metadata: {
         ...m,
+        paymentMethod: directOrder.payment_method || m.payment_method || '',
         productLogo,
         ...(deliveredProduct ? { deliveredProduct } : {}),
         ...(downloadFile ? { downloadFile } : {}),

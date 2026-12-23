@@ -564,11 +564,15 @@ function formatSessionOrder(s) {
       ? local.customMessage
       : (m.customMessage || '');
 
+  const paymentStatus = s.payment_status || m.payment_status || 'paid';
+  const isUnpaidReview = paymentStatus !== 'paid';
+
   const isExplicitPending =
-    m.deliveryStatus === 'pending' &&
-    !deliveredProduct &&
-    !customMessage &&
-    !local.deliveredAt;
+    isUnpaidReview ||
+    (m.deliveryStatus === 'pending' &&
+      !deliveredProduct &&
+      !customMessage &&
+      !local.deliveredAt);
 
   const deliveryStatus = isExplicitPending
     ? 'pending'
@@ -594,6 +598,13 @@ function formatSessionOrder(s) {
     priceRaw: m.priceRaw || '',
     amount: s.amount_total,
     currency: s.currency || 'eur',
+    paymentStatus,
+    paymentMethod: s.payment_method || m.payment_method || '',
+    paypalNote: m.paypalNote || '',
+    paypalEmail: m.paypalEmail || '',
+    paypalStatus: m.paypalStatus || '',
+    paypalTxId: m.paypalTxId || '',
+    paypalPayerEmail: m.paypalPayerEmail || '',
     downloadFile,
     deliveredProduct: deliveredProduct || '',
     deliveredAt,
@@ -717,12 +728,18 @@ export async function persistCustomOrderToStripe(orderRecord) {
       created: String(orderRecord.created || Math.floor(Date.now() / 1000)),
       amount_total: String(orderRecord.amount_total || 0),
       currency: String(orderRecord.currency || 'eur').slice(0, 10),
+      payment_status: String(orderRecord.payment_status || m.payment_status || 'paid').slice(0, 32),
+      payment_method: String(orderRecord.payment_method || m.payment_method || '').slice(0, 60),
       customer_email: String(orderRecord.customer_email || m.accountEmail || m.clientEmail || '').slice(0, 200),
     };
     for (const [k, v] of Object.entries(m)) {
       if (v !== undefined && v !== null && typeof v !== 'object') {
         cleanMeta[String(k).slice(0, 40)] = String(v).slice(0, 490);
       }
+    }
+    cleanMeta.payment_status = String(orderRecord.payment_status || m.payment_status || 'paid').slice(0, 32);
+    if (orderRecord.payment_method) {
+      cleanMeta.payment_method = String(orderRecord.payment_method).slice(0, 60);
     }
 
     const custs = await stripe.customers.list({ email: 'order@yonix.store', limit: 60 });
@@ -762,7 +779,8 @@ export async function loadCustomOrdersFromStripe() {
       const reconstructed = {
         id: sid,
         created: createdTs,
-        payment_status: 'paid',
+        payment_status: m.payment_status || 'paid',
+        payment_method: m.payment_method || '',
         amount_total: amountTotal,
         currency: m.currency || 'eur',
         customer_email: cEmail,
@@ -770,9 +788,13 @@ export async function loadCustomOrdersFromStripe() {
         metadata: { ...m },
       };
       const cur = localOrders.get(sid);
+      const curPaid = cur?.payment_status === 'paid';
+      const recPaid = reconstructed.payment_status === 'paid';
       const curDelivered = cur?.metadata?.deliveryStatus === 'delivered' || Boolean(cur?.metadata?.deliveredProduct);
       const recDelivered = m.deliveryStatus === 'delivered' || Boolean(m.deliveredProduct);
-      if (!cur || recDelivered || !curDelivered) {
+      const curRank = (cur?.metadata?.paypalStatus === 'pending_manual_verification' ? 1 : 0) + (curPaid ? 2 : 0) + (curDelivered ? 4 : 0);
+      const recRank = (m.paypalStatus === 'pending_manual_verification' ? 1 : 0) + (recPaid ? 2 : 0) + (recDelivered ? 4 : 0);
+      if (!cur || recRank >= curRank) {
         localOrders.set(sid, reconstructed);
       }
     }
@@ -911,7 +933,7 @@ export default async function handler(req, res) {
       });
     }
 
-    // 1. Actions d'administration (list_all, deliver, send_service_email, delete_review, admin_credit_wallet, admin_delete_order, admin_clear_orders)
+    // 1. Actions d'administration (list_all, deliver, send_service_email, delete_review, admin_credit_wallet, admin_delete_order, admin_clear_orders, admin_confirm_paypal)
     if (
       action === 'list_all' ||
       action === 'deliver' ||
@@ -919,10 +941,42 @@ export default async function handler(req, res) {
       action === 'delete_review' ||
       action === 'admin_credit_wallet' ||
       action === 'admin_delete_order' ||
-      action === 'admin_clear_orders'
+      action === 'admin_clear_orders' ||
+      action === 'admin_confirm_paypal'
     ) {
       if (!isAuthorizedAdmin(email, adminKey)) {
         return res.status(403).json({ error: 'Code administrateur invalide.' });
+      }
+
+      if (action === 'admin_confirm_paypal') {
+        const orderId = String(body.orderId || '').trim();
+        if (!orderId.startsWith('cs_pp_')) {
+          return res.status(400).json({ error: 'Identifiant de commande PayPal invalide.' });
+        }
+        await loadCustomOrdersFromStripe();
+        const ord = localOrders.get(orderId);
+        if (!ord) {
+          return res.status(404).json({ error: 'Commande PayPal introuvable.' });
+        }
+        ord.payment_status = 'paid';
+        ord.payment_method = 'PayPal';
+        ord.metadata = {
+          ...(ord.metadata || {}),
+          payment_status: 'paid',
+          payment_method: 'PayPal',
+          paypalStatus: 'verified_manual',
+          paypalVerifiedAt: new Date().toISOString(),
+        };
+        localOrders.set(orderId, ord);
+        await persistCustomOrderToStripe(ord);
+        sendOwnerDM(
+          `✅ **Paiement PayPal validé manuellement — YONIX**\n` +
+          `• Commande : \`${orderId}\`\n` +
+          `• Note : \`${ord.metadata?.paypalNote || '-'}\`\n` +
+          `• Client : \`${ord.customer_email || '-'}\`\n` +
+          `• Montant : **${ord.metadata?.priceRaw || ((ord.amount_total || 0) / 100).toFixed(2) + ' €'}**`
+        ).catch(() => {});
+        return res.status(200).json({ ok: true, order: formatSessionOrder(ord) });
       }
 
       if (action === 'admin_delete_order' || action === 'admin_clear_orders') {
@@ -1016,8 +1070,12 @@ export default async function handler(req, res) {
         await loadCustomOrdersFromStripe();
         await loadAdminHiddenOrders();
         const notHidden = (o) => !adminHiddenOrders.has(shortOrderHash(o.id));
+        const isVisibleOrder = (s) =>
+          s.payment_status === 'paid' ||
+          s.payment_status === 'pending_verification' ||
+          s.metadata?.paypalStatus === 'pending_manual_verification';
         const directList = Array.from(localOrders.values())
-          .filter((s) => s.payment_status === 'paid')
+          .filter(isVisibleOrder)
           .map(formatSessionOrder)
           .filter(notHidden);
 
@@ -1163,7 +1221,7 @@ export default async function handler(req, res) {
           return res.status(400).json({ error: 'Entre le message ou le produit (clé, accès, lien) à envoyer au client.' });
         }
 
-        const isCustomSession = /^cs_(direct|live)_/.test(String(sessionId));
+        const isCustomSession = /^cs_(direct|live|pp)_/.test(String(sessionId));
         if (!localOrders.has(sessionId) && isCustomSession) {
           await loadCustomOrdersFromStripe();
         }
@@ -1636,9 +1694,14 @@ export default async function handler(req, res) {
   const target = email.toLowerCase().trim();
   await loadCustomOrdersFromStripe();
 
+  const isVisibleUserOrder = (s) =>
+    s.payment_status === 'paid' ||
+    s.payment_status === 'pending_verification' ||
+    s.metadata?.paypalStatus === 'pending_manual_verification';
+
   const directUserOrders = Array.from(localOrders.values())
     .filter((s) => {
-      if (s.payment_status !== 'paid') return false;
+      if (!isVisibleUserOrder(s)) return false;
       const mEmail = (s.metadata?.accountEmail || '').toLowerCase().trim();
       const cEmail = (s.customer_details?.email || s.customer_email || '').toLowerCase().trim();
       return mEmail === target || cEmail === target;

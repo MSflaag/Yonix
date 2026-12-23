@@ -4373,6 +4373,7 @@ html[data-theme="dark"] .btn-del-order {
   let adminOrderFilter = 'all';
 
   function isOrderDelivered(o) {
+    if (o && o.paymentStatus && o.paymentStatus !== 'paid') return false;
     const isExplicitPending = o.deliveryStatus === 'pending' && !o.deliveredProduct && !o.customMessage;
     return !isExplicitPending && Boolean(o.deliveredProduct || o.downloadFile || o.customMessage || o.deliveryStatus === 'delivered');
   }
@@ -4398,9 +4399,15 @@ html[data-theme="dark"] .btn-del-order {
       const displayProdName = o.serviceName || o.productName || matchedSvc.name;
       const cleanTierName = String(o.tierName || '').replace(/\s*\(1\s*Clé\s*\/\s*IP[^)]*\)/gi, '').trim();
       const isDelivered = isOrderDelivered(o);
-      const statusBadge = isDelivered
-        ? `<span class="badge-pill badge-active">✓ Livré</span>`
-        : `<span class="badge-pill badge-email">En cours de préparation</span>`;
+      const isPendingPayPal = Boolean(o.paymentStatus && o.paymentStatus !== 'paid');
+      const statusBadge = isPendingPayPal
+        ? `<span class="badge-pill badge-phone-warn">Vérif. PayPal en attente</span>`
+        : (isDelivered
+            ? `<span class="badge-pill badge-active">✓ Livré</span>`
+            : `<span class="badge-pill badge-email">En cours de préparation</span>`);
+      const paypalChip = o.paypalNote
+        ? `<span class="badge-pill" style="background:rgba(0,112,186,0.14);color:#38BDF8;border:1px solid rgba(0,112,186,0.35)">PayPal · ${escHtml(o.paypalNote)}</span>`
+        : '';
 
       return `
       <div class="order-card" id="uord-${escHtml(o.id)}">
@@ -4420,6 +4427,7 @@ html[data-theme="dark"] .btn-del-order {
                 <span class="order-date">${formatDate(o.date)}</span>
                 <span class="order-price">${formatAmount(o.amount, o.currency)}</span>
                 ${statusBadge}
+                ${paypalChip}
               </div>
             </div>
           </div>
@@ -4738,6 +4746,37 @@ html[data-theme="dark"] .btn-del-order {
     } catch (e) {}
   };
 
+  window.confirmAdminPaypalOrder = async function(orderId, btn) {
+    if (!orderId) return;
+    if (!confirm('Confirmer que le paiement PayPal avec la note unique a bien été reçu sur willenben8@gmail.com ?')) return;
+    const adminKey = document.getElementById('adminKeyInput').value.trim() || sessionStorage.getItem('yonix_admin_key') || localStorage.getItem('yonix_admin_key') || '';
+    const prev = btn ? btn.textContent : '';
+    if (btn) { btn.disabled = true; btn.textContent = 'Validation…'; }
+    try {
+      const r = await fetch('/api/account/orders', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json', 'x-yonix-token': localStorage.getItem('yonix_token') || sessionStorage.getItem('yonix_token') || '' },
+        body: JSON.stringify({
+          action: 'admin_confirm_paypal',
+          adminKey,
+          orderId,
+        }),
+      });
+      const data = await r.json();
+      if (!r.ok || !data.ok) {
+        alert(data.error || 'Impossible de valider cette commande PayPal.');
+        if (btn) { btn.disabled = false; btn.textContent = prev; }
+        return;
+      }
+      cachedAdminOrders = cachedAdminOrders.map(o => o.id === orderId ? { ...o, ...(data.order || {}), paymentStatus: 'paid', paypalStatus: 'verified_manual' } : o);
+      renderAdminOrders(cachedAdminOrders);
+    } catch (e) {
+      alert('Erreur réseau.');
+      if (btn) { btn.disabled = false; btn.textContent = prev; }
+    }
+  };
+
   function renderAdminOrders(orders){
     cachedAdminOrders = Array.isArray(orders) ? orders : [];
     const pendingList = cachedAdminOrders.filter(o => !isOrderDelivered(o));
@@ -4763,6 +4802,10 @@ html[data-theme="dark"] .btn-del-order {
       orderCatFilterMap[o.id] = 'all';
 
       const isDelivered = isOrderDelivered(o);
+      const isPendingPayPal = Boolean(o.paymentStatus && o.paymentStatus !== 'paid');
+      const paypalAdminMeta = (o.paypalNote || o.paymentMethod === 'PayPal')
+        ? `<div style="margin-top:6px;font-size:12px;color:#38BDF8;font-weight:700">PayPal : Note <code>${escHtml(o.paypalNote || '-')}</code>${o.paypalPayerEmail ? ` · De: ${escHtml(o.paypalPayerEmail)}` : ''}${o.paypalTxId ? ` · TX: ${escHtml(o.paypalTxId)}` : ''}${o.paypalEmail ? ` · Reçu sur: ${escHtml(o.paypalEmail)}` : ''}</div>`
+        : '';
       const defaultMsg = o.customMessage || matched.defaultMsg;
       const bfDetails = (o.clientPrenom || o.clientNom || o.clientDOB)
         ? `<div style="margin-top:6px;font-size:12.5px;color:var(--amber);font-weight:600">Infos Basic Fit : ${escHtml(o.clientPrenom)} ${escHtml(o.clientNom)} · Né(e): ${escHtml(o.clientDOB)} · Email: ${escHtml(o.clientEmail)}</div>`
@@ -4776,6 +4819,7 @@ html[data-theme="dark"] .btn-del-order {
             <div>
               <div class="order-name">${escHtml(o.productName)} ${o.tierName ? `<span style="color:var(--gray);font-weight:500">— ${escHtml(o.tierName)}</span>` : ''}</div>
               <div style="font-size:13.5px;color:var(--blue-active);margin-top:3px">Client : <strong>${escHtml(o.customerEmail || o.clientEmail || 'Non renseigné')}</strong></div>
+              ${paypalAdminMeta}
               ${bfDetails}
               <div class="order-meta">
                 <span class="order-date">${formatDate(o.date)}</span>
@@ -4786,10 +4830,17 @@ html[data-theme="dark"] .btn-del-order {
           </div>
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
             <div id="admStatusBadge_${escHtml(o.id)}">
-              ${isDelivered
-                ? `<span class="badge-pill badge-active">✓ Livré</span>`
-                : `<span class="badge-pill badge-phone-warn">En attente</span>`}
+              ${isPendingPayPal
+                ? `<span class="badge-pill badge-phone-warn">Vérif. PayPal</span>`
+                : (isDelivered
+                    ? `<span class="badge-pill badge-active">✓ Livré</span>`
+                    : `<span class="badge-pill badge-phone-warn">En attente</span>`)}
             </div>
+            ${isPendingPayPal && o.id.startsWith('cs_pp_') ? `
+              <button type="button" class="btn-blue" style="padding:7px 12px;font-size:12.5px;background:linear-gradient(135deg,#0070BA,#003087)" onclick="confirmAdminPaypalOrder('${escHtml(o.id)}', this)">
+                ✓ Valider PayPal
+              </button>
+            ` : ''}
             <button type="button" class="btn-outline" style="padding:7px 12px;font-size:12.5px" onclick="toggleAdminOrderEditor('${escHtml(o.id)}')">
               ${isDelivered ? 'Modifier' : 'Livrer'}
             </button>

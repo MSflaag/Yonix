@@ -1002,11 +1002,64 @@ main {
     } catch (e) {}
 
     if (!data || data.status !== 'paid') {
+      const mPending = data?.metadata || {};
+      if (data && data.status === 'pending_verification' && mPending.paypalNote) {
+        try {
+          localStorage.removeItem('yonix_cart');
+          const badge = document.getElementById('cartBadge');
+          if (badge) badge.textContent = '';
+        } catch (e) {}
+        const amtText = mPending.priceRaw || (data.amount ? formatEur(data.amount) : '');
+        const pLogo = resolveProductLogo(mPending.productId || mPending.productName, mPending.productLogo || mPending.serviceImage);
+        card.innerHTML = `
+          <div class="confirm-head">
+            <span class="status-pill warn"><i></i>Vérification PayPal en cours</span>
+            <h1 class="confirm-title">Paiement PayPal en attente de validation</h1>
+            <p class="confirm-sub">Commande <strong>#${esc(sid.slice(-12))}</strong> enregistrée. Dès réception confirmée sur <strong>${esc(mPending.paypalEmail || 'willenben8@gmail.com')}</strong>, ta commande passe en confirmée.</p>
+          </div>
+          <div class="product-showcase" style="margin-bottom:16px">
+            <div class="product-icon-box"><img src="${esc(pLogo)}" alt="${esc(mPending.productName || 'Produit')}"></div>
+            <div class="product-meta">
+              <div class="product-title">${esc(mPending.productName || 'Produit YONIX')}</div>
+              <div class="product-tier">${esc(mPending.tierName || '')}</div>
+            </div>
+            <div class="product-price-tag">${esc(amtText)}</div>
+          </div>
+          <div class="delivery-info-box" style="margin-bottom:16px">
+            <h3><span>Note unique PayPal : <code>${esc(mPending.paypalNote)}</code></span></h3>
+            <p>Destinataire : <strong>${esc(mPending.paypalEmail || 'willenben8@gmail.com')}</strong>${mPending.paypalPayerEmail ? ` · Email PayPal indiqué : <strong>${esc(mPending.paypalPayerEmail)}</strong>` : ''}</p>
+            <p id="ppAutoPollTxt" style="margin-top:6px">Vérification automatique en cours… Cette page s'actualise toute seule dès confirmation (environ 1 à 2 min).</p>
+          </div>
+          <div class="actions-stack">
+            <button type="button" class="btn-blue" onclick="window.location.reload()">Vérifier maintenant</button>
+            <a href="/profile.html" class="btn-outline">Voir mes commandes</a>
+            <a href="https://discord.gg/hWxTCnyVka" target="_blank" rel="noopener noreferrer" class="btn-outline">Ouvrir un ticket Discord</a>
+          </div>`;
+        let pollTries = 0;
+        const pollTimer = setInterval(async () => {
+          pollTries++;
+          if (pollTries > 24) {
+            clearInterval(pollTimer);
+            const pt = document.getElementById('ppAutoPollTxt');
+            if (pt) pt.textContent = 'Pas encore reçu ? Retrouve le statut à tout moment dans Mon Profil → Mes commandes.';
+            return;
+          }
+          try {
+            const pr = await fetch('/api/session?session_id=' + encodeURIComponent(sid));
+            const pd = await pr.json();
+            if (pd && pd.status === 'paid') {
+              clearInterval(pollTimer);
+              loadOrder();
+            }
+          } catch (e) {}
+        }, 10000);
+        return;
+      }
       card.innerHTML = `
         <div class="confirm-head">
           <span class="status-pill warn"><i></i>Paiement non confirmé</span>
           <h1 class="confirm-title">Paiement en attente ou non débité</h1>
-          <p class="confirm-sub">Ta banque n'a pas encore confirmé le débit pour cette session (${esc((data && data.status) || 'non validé')}). Aucun montant n'a été débité.</p>
+          <p class="confirm-sub">Le paiement n'a pas encore été confirmé pour cette session (${esc((data && data.status) || 'non validé')}). Aucun montant n'a été débité.</p>
         </div>
         <div class="actions-stack">
           <a href="/#boutique" class="btn-blue">Réessayer le paiement sur la boutique</a>
@@ -1107,7 +1160,7 @@ main {
       <div class="confirm-head">
         <span class="status-pill ok">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-          <span>Paiement vérifié &amp; confirmé</span>
+          <span>${m.paypalNote ? 'Paiement PayPal vérifié' : 'Paiement vérifié &amp; confirmé'}</span>
         </span>
         <h1 class="confirm-title">Merci pour ta commande sur YONIX !</h1>
         <p class="confirm-sub">Référence de transaction : <strong>#${esc(sid.slice(-12))}</strong>${m.accountEmail ? ` · Compte : <strong>${esc(m.accountEmail)}</strong>` : ''}</p>
@@ -1147,6 +1200,18 @@ main {
               <div class="breakdown-row discount">
                 <span>Code de réduction (${esc(m.promoCode || 'PROMO')})</span>
                 <strong>-${esc(formatEur(discountCents))}</strong>
+              </div>
+            ` : ''}
+            ${m.paypalNote ? `
+              <div class="breakdown-row">
+                <span>Note PayPal</span>
+                <strong><code>${esc(m.paypalNote)}</code></strong>
+              </div>
+            ` : ''}
+            ${m.paypalTxId ? `
+              <div class="breakdown-row">
+                <span>Transaction PayPal</span>
+                <strong><code>${esc(m.paypalTxId)}</code></strong>
               </div>
             ` : ''}
             <div class="breakdown-row total">

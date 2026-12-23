@@ -167,6 +167,107 @@
         .nav-right { gap: 6px !important; }
         .nav-login { padding: 6px 10px !important; font-size: 12px !important; }
       }
+      /* Unified fixed floating Liquid Glass pill navbar on all subpages (mirrors index.html) */
+      html.ynx-sub-fixed-nav body {
+        padding-top: var(--ynx-nav-h, 66px) !important;
+      }
+      html.ynx-sub-fixed-nav header.nav,
+      html.ynx-sub-fixed-nav header.bx-nav {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        width: 100% !important;
+        z-index: 950 !important;
+        height: auto !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        pointer-events: none !important;
+        overflow: visible !important;
+        transition: padding 0.42s cubic-bezier(0.16, 1, 0.3, 1), top 0.42s cubic-bezier(0.16, 1, 0.3, 1) !important;
+      }
+      html.ynx-sub-fixed-nav header.nav.scrolled,
+      html.ynx-sub-fixed-nav header.bx-nav.scrolled {
+        top: max(10px, env(safe-area-inset-top, 10px)) !important;
+        padding: 0 16px !important;
+      }
+      html.ynx-sub-fixed-nav header.nav > .nav-in,
+      html.ynx-sub-fixed-nav header.bx-nav > .bx-nav-in {
+        width: 100% !important;
+        max-width: 100vw !important;
+        height: var(--ynx-nav-h, 66px) !important;
+        margin-inline: auto !important;
+        padding: 0 max(24px, calc((100vw - 1200px) / 2)) !important;
+        border-radius: 0px !important;
+        background: rgba(255, 255, 255, 0.82) !important;
+        backdrop-filter: blur(24px) saturate(190%) !important;
+        -webkit-backdrop-filter: blur(24px) saturate(190%) !important;
+        border: 1px solid transparent !important;
+        border-bottom: 1px solid rgba(226, 232, 240, 0.65) !important;
+        box-shadow: 0 1px 2px 0 rgba(15, 23, 42, 0.03), inset 0 1px 1px 0 rgba(255, 255, 255, 0.95) !important;
+        pointer-events: auto !important;
+        transition:
+          max-width 0.44s cubic-bezier(0.16, 1, 0.3, 1),
+          width 0.44s cubic-bezier(0.16, 1, 0.3, 1),
+          height 0.44s cubic-bezier(0.16, 1, 0.3, 1),
+          padding 0.44s cubic-bezier(0.16, 1, 0.3, 1),
+          border-radius 0.44s cubic-bezier(0.16, 1, 0.3, 1),
+          background 0.35s ease,
+          border-color 0.35s ease,
+          box-shadow 0.35s ease !important;
+      }
+      html.ynx-sub-fixed-nav[data-theme="dark"] header.nav > .nav-in,
+      html.ynx-sub-fixed-nav[data-theme="dark"] header.bx-nav > .bx-nav-in {
+        background: rgba(17, 24, 39, 0.82) !important;
+        border-bottom-color: rgba(255, 255, 255, 0.08) !important;
+        box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.35), inset 0 1px 0 0 rgba(255, 255, 255, 0.14) !important;
+      }
+      html.ynx-sub-fixed-nav header.nav.scrolled > .nav-in,
+      html.ynx-sub-fixed-nav header.bx-nav.scrolled > .bx-nav-in {
+        width: min(1160px, 100%) !important;
+        max-width: 1160px !important;
+        height: 58px !important;
+        padding: 0 14px 0 18px !important;
+        border-radius: 40px !important;
+        background: rgba(255, 255, 255, 0.84) !important;
+        border: 1px solid rgba(255, 255, 255, 0.92) !important;
+        box-shadow:
+          0 18px 45px -8px rgba(15, 23, 42, 0.16),
+          0 4px 16px rgba(78, 124, 255, 0.12),
+          inset 0 1px 1px 0 rgba(255, 255, 255, 0.95) !important;
+      }
+      html.ynx-sub-fixed-nav[data-theme="dark"] header.nav.scrolled > .nav-in,
+      html.ynx-sub-fixed-nav[data-theme="dark"] header.bx-nav.scrolled > .bx-nav-in {
+        background: rgba(17, 24, 39, 0.84) !important;
+        border: 1px solid rgba(255, 255, 255, 0.14) !important;
+        box-shadow:
+          0 22px 55px -10px rgba(0, 0, 0, 0.85),
+          0 0 28px rgba(78, 124, 255, 0.16),
+          inset 0 1px 0 0 rgba(255, 255, 255, 0.18) !important;
+      }
+      @media (max-width: 860px) {
+        html.ynx-sub-fixed-nav header.nav > .nav-in,
+        html.ynx-sub-fixed-nav header.bx-nav > .bx-nav-in {
+          padding: 0 14px !important;
+        }
+      }
+      @media (max-width: 640px) {
+        html.ynx-sub-fixed-nav header.nav.scrolled,
+        html.ynx-sub-fixed-nav header.bx-nav.scrolled {
+          padding: 0 10px !important;
+        }
+        html.ynx-sub-fixed-nav header.nav.scrolled > .nav-in,
+        html.ynx-sub-fixed-nav header.bx-nav.scrolled > .bx-nav-in {
+          height: 54px !important;
+          padding: 0 10px 0 14px !important;
+        }
+      }
+
       #ynxAutoMobBackdrop {
         position: fixed;
         inset: 0;
@@ -673,7 +774,41 @@
     return target;
   }
 
+  function initSubpageFloatingNav() {
+    const isHome = Boolean(document.getElementById('boutique') || document.querySelector('.hero'));
+    if (isHome) return;
+    const header = document.querySelector('header.bx-nav, header.nav');
+    if (!header) return;
+    const baseH = Math.max(54, Math.min(80, Math.round(header.getBoundingClientRect().height || 66)));
+    document.documentElement.style.setProperty('--ynx-nav-h', baseH + 'px');
+    document.documentElement.classList.add('ynx-sub-fixed-nav');
+
+    const syncScroll = () => {
+      const sc = (window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0) > 24;
+      header.classList.toggle('scrolled', sc);
+    };
+    syncScroll();
+    window.addEventListener('scroll', syncScroll, { passive: true });
+    window.addEventListener('resize', () => {
+      if (!header.classList.contains('scrolled')) {
+        const nextH = Math.max(54, Math.min(80, Math.round(header.getBoundingClientRect().height || baseH)));
+        document.documentElement.style.setProperty('--ynx-nav-h', nextH + 'px');
+      }
+      syncScroll();
+    }, { passive: true });
+    const inner = header.querySelector('.nav-in, .bx-nav-in');
+    if (inner) {
+      inner.addEventListener('transitionend', (ev) => {
+        if (ev.propertyName === 'max-width' || ev.propertyName === 'padding-left') {
+          const bar = inner.querySelector('.nav-links, .bx-links');
+          if (bar) window.YonixSyncGlider(bar, 'a.active', false);
+        }
+      });
+    }
+  }
+
   function initNavbarLiquid() {
+    initSubpageFloatingNav();
     const ro = typeof ResizeObserver !== 'undefined'
       ? new ResizeObserver((entries) => {
           entries.forEach((en) => {

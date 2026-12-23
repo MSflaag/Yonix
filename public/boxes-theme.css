@@ -86,7 +86,7 @@ html[data-theme="dark"] {
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; max-width: 100%; overflow-x: hidden; }
+html { scroll-behavior: smooth; max-width: 100%; overflow-x: clip; }
 body {
   font-family: var(--bx-font);
   color: var(--bx-ink);
@@ -94,7 +94,7 @@ body {
   max-width: 100%;
   background: var(--bx-body-bg);
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
@@ -112,9 +112,11 @@ button { cursor: pointer; border: none; background: none; }
 
 /* Navbar Liquid Glass — identical to YONIX Store */
 .bx-nav {
-  position: sticky;
+  position: fixed;
   top: 0;
-  z-index: 200;
+  left: 0;
+  right: 0;
+  z-index: 950;
   height: 66px;
   background: var(--bx-nav-bg);
   backdrop-filter: var(--bx-blur);

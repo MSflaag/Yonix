@@ -630,7 +630,7 @@ html:not([data-theme="dark"]) .pp-row.note-row .pp-row-val { color: #003087; }
       subCents += unitC * q;
     });
     const discCents = appliedPromo ? Math.round(subCents * (appliedPromo.pct / 100)) : 0;
-    const totalCents = Math.max(10, subCents - discCents);
+    const totalCents = Math.max(50, subCents - discCents);
     return { subCents, discCents, feeCents: 0, totalCents };
   }
 

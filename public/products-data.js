@@ -1,23 +1,6 @@
 // public/products-data.js — Catalogue officiel YONIX partagé
 window.YONIX_PRODUCTS = [
   {
-    id: 'test-paypal',
-    img: '/logos/Yonix.png?v=8',
-    banner: '/logos/paysages/chatgpt-fa.jpg',
-    cat: 'services',
-    name: 'Test',
-    sub: 'Article temporaire de test (0,10 €)',
-    badge: 'TEST',
-    desc: "Produit temporaire de 0,10 € pour tester le paiement PayPal et la vérification automatique.",
-    feat: [
-      "Montant test : 0,10 €",
-      "Vérification PayPal automatique"
-    ],
-    tiers: [
-      { dur: 'Test 0,10 €', price: '0,10€', oldPrice: '', note: 'Test temporaire', best: true }
-    ]
-  },
-  {
     id: 'gta-6',
     img: '/logos/gta6.png',
     banner: '/logos/paysages/gta-6.jpg',

@@ -481,6 +481,12 @@ main {
   color: var(--red);
 }
 
+.status-pill.pending {
+  background: var(--amber-soft);
+  border: 1px solid var(--amber-border);
+  color: var(--amber);
+}
+
 .status-pill i {
   width: 8px;
   height: 8px;
@@ -795,10 +801,22 @@ main {
 
 @media (max-width: 860px) {
   .confirm-grid { grid-template-columns: 1fr; }
+  .nav-links { display: none; }
+  .nav-in { grid-template-columns: 1fr auto; gap: 12px; }
 }
 
 @media (max-width: 640px) {
-  .s-card { padding: 18px 16px; }
+  .wrap { width: calc(100% - 24px); }
+  .nav-in { height: 60px; gap: 8px; }
+  .brand { font-size: 1.12rem; gap: 8px; }
+  .brand-mark { width: 32px; height: 32px; border-radius: 9px; }
+  .nav-right { gap: 7px; flex-wrap: nowrap; }
+  .theme-toggle, #cartBubble { width: 36px; height: 36px; }
+  .theme-toggle svg, #cartBubble svg { width: 17px; height: 17px; }
+  .nav-login { width: 36px; height: 36px; padding: 0; justify-content: center; }
+  .nav-login span { display: none; }
+  main { padding: 18px 0 max(110px, calc(84px + env(safe-area-inset-bottom, 0px))); }
+  .s-card { padding: 20px 16px; border-radius: 18px; }
   .product-showcase { flex-direction: column; text-align: center; }
   .steps-grid { grid-template-columns: 1fr; }
   .actions-row { grid-template-columns: 1fr; }
@@ -833,8 +851,9 @@ main {
 
     <nav class="nav-links" aria-label="Navigation principale">
       <a href="/#boutique">Boutique</a>
+      <a href="/minijeux">Mini-Jeux</a>
+      <a href="/inventory">Inventaire</a>
       <a href="/#avis">Avis</a>
-      <a href="/#faq">FAQ</a>
     </nav>
 
     <div class="nav-right">
@@ -1013,7 +1032,7 @@ main {
         const pLogo = resolveProductLogo(mPending.productId || mPending.productName, mPending.productLogo || mPending.serviceImage);
         card.innerHTML = `
           <div class="confirm-head">
-            <span class="status-pill warn"><i></i>Vérification PayPal en cours</span>
+            <span class="status-pill pending"><i></i>Vérification PayPal en cours</span>
             <h1 class="confirm-title">Paiement PayPal en attente de validation</h1>
             <p class="confirm-sub">Commande <strong>#${esc(sid.slice(-12))}</strong> enregistrée. Dès réception confirmée sur <strong>${esc(mPending.paypalEmail || 'willenben8@gmail.com')}</strong>, ta commande passe en confirmée.</p>
           </div>

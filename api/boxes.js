@@ -1,7 +1,18 @@
 // api/boxes.js — Miaouss Boxes catalog, CSPRNG server-side opening (1x/3x/5x/10x), Stripe real-money only & Admin CRUD
 import crypto from 'crypto';
 import { getAuthenticatedEmail, validateVerifiedEmail, findUserAccount } from './auth/send-link.js';
-import { getOrCreateProfileData, isAuthorizedAdmin } from './account/orders.js';
+import { getOrCreateProfileData, isAuthorizedAdmin, persistCustomOrderToStripe, loadCustomOrdersFromStripe } from './account/orders.js';
+import {
+  PAYPAL_EMAIL,
+  buildPayPalMeUrl,
+  isPayPalApiConfigured,
+  isPayPalGmailConfigured,
+  generatePayPalNote,
+  findMatchingPayPalTransaction,
+} from '../lib/paypal.js';
+
+const localOrders = globalThis.__yonixOrders || (globalThis.__yonixOrders = new Map());
+const claimedPaypalTx = globalThis.__yonixPaypalClaimedTx || (globalThis.__yonixPaypalClaimedTx = new Set());
 import { validateCardInput } from './checkout.js';
 import { sendOwnerDM } from '../lib/notify.js';
 import { handleInventoryRequest } from '../lib/inventoryHandler.js';
@@ -346,12 +357,225 @@ export default async function handler(req, res) {
     });
   }
 
+  // ── PAYPAL : 1) CRÉATION DE NOTE UNIQUE POUR UNE MIAOUSS BOX ──
+  if (action === 'paypal_create') {
+    const boxId = String(body.boxId || '').trim();
+    const count = parseInt(body.count, 10);
+    const fastSpin = Boolean(body.fastSpin);
+    if (![1, 3, 5, 10].includes(count)) {
+      return res.status(400).json({ error: 'Multiplicateur invalide (x1, x3, x5 ou x10 uniquement).' });
+    }
+    return withUserBoxLock(authEmail, async () => {
+      const boxes = await getBoxesCatalog();
+      const box = boxes.find((b) => b.id === boxId && b.active !== false);
+      if (!box) return res.status(404).json({ error: 'Cette Miaouss Box n’est plus disponible.' });
+
+      const activeRewards = (box.rewards || []).filter((r) => r.active !== false && (r.stock === -1 || Number(r.stock) > 0));
+      if (!activeRewards.length) return res.status(400).json({ error: 'Tous les lots de cette box sont en rupture de stock.' });
+      const hasUnlimited = activeRewards.some((r) => r.stock === -1);
+      if (!hasUnlimited) {
+        const totalStock = activeRewards.reduce((s, r) => s + Math.max(0, Number(r.stock) || 0), 0);
+        if (totalStock < count) return res.status(400).json({ error: `Stock restant insuffisant pour ouvrir ${count}x (reste ${totalStock} lot(s)).` });
+      }
+
+      const ust = await getUserBoxState(authEmail);
+      if (!ust.ageVerified) {
+        return res.status(403).json({ error: 'Tu dois valider la prévention Miaouss (18+) avant d’ouvrir une box.', requireWarning: true });
+      }
+
+      const unitPrice = Number(box.price) || 1;
+      const totalEuros = parseFloat((unitPrice * count).toFixed(2));
+      const totalCents = Math.round(totalEuros * 100);
+      if (totalCents < 50) return res.status(400).json({ error: 'Montant minimum : 0,50 €.' });
+      if (ust.dailySpent + totalEuros > ust.dailyLimit) {
+        return res.status(400).json({ error: `Limite journalière atteinte (${ust.dailySpent.toFixed(2)}€ / ${ust.dailyLimit.toFixed(2)}€).` });
+      }
+
+      await loadCustomOrdersFromStripe();
+      const existingNotes = new Set();
+      for (const ord of localOrders.values()) {
+        const n = String(ord?.metadata?.paypalNote || '').trim().toUpperCase();
+        if (n) existingNotes.add(n);
+      }
+      const paypalNote = generatePayPalNote(existingNotes);
+      const sessionId = 'cs_pp_box_' + crypto.randomBytes(8).toString('hex');
+      const amountFormatted = (totalCents / 100).toFixed(2).replace('.', ',') + ' €';
+
+      const orderRecord = {
+        id: sessionId,
+        created: Math.floor(Date.now() / 1000),
+        payment_status: 'unpaid',
+        payment_method: 'PayPal',
+        amount_total: totalCents,
+        currency: 'eur',
+        customer_email: authEmail,
+        customer_details: { email: authEmail },
+        metadata: {
+          type: 'miaouss_box',
+          accountEmail: authEmail,
+          boxId: box.id,
+          boxName: String(box.name || 'Miaouss Box').slice(0, 120),
+          count: String(count),
+          fastSpin: fastSpin ? '1' : '0',
+          productName: `${box.name} (${count}x Miaouss Box)`,
+          tierName: `Box ×${count}`,
+          priceRaw: amountFormatted,
+          deliveryStatus: 'pending',
+          payment_status: 'unpaid',
+          payment_method: 'PayPal',
+          paypalEmail: PAYPAL_EMAIL,
+          paypalNote,
+          paypalStatus: 'awaiting_payment',
+        },
+      };
+
+      localOrders.set(sessionId, orderRecord);
+      await persistCustomOrderToStripe(orderRecord);
+
+      return res.status(200).json({
+        ok: true,
+        sessionId,
+        paypalNote,
+        paypalEmail: PAYPAL_EMAIL,
+        paypalMeUrl: buildPayPalMeUrl(totalCents),
+        amountCents: totalCents,
+        amountFormatted,
+        gmailAutoEnabled: isPayPalGmailConfigured(),
+        autoVerifyEnabled: isPayPalApiConfigured() || isPayPalGmailConfigured(),
+      });
+    });
+  }
+
+  // ── PAYPAL : 2) VÉRIFICATION & OUVERTURE AUTOMATIQUE DE LA BOX ──
+  if (action === 'paypal_verify_open') {
+    const sessionId = String(body.sessionId || '').trim();
+    if (!sessionId.startsWith('cs_pp_box_')) {
+      return res.status(400).json({ error: 'Session PayPal invalide. Régénère une note.' });
+    }
+    const notifyManual = Boolean(body.notifyManual);
+    const payerRef = String(body.payerRef || '').trim().slice(0, 120);
+
+    return withUserBoxLock(authEmail, async () => {
+      const ust = await getUserBoxState(authEmail);
+      if (isSessionClaimed(sessionId) || ust.claimedSessions.includes(sessionId)) {
+        return res.status(409).json({ error: 'Cette ouverture PayPal a déjà été créditée à ton inventaire.' });
+      }
+
+      await loadCustomOrdersFromStripe();
+      for (const o of localOrders.values()) {
+        const tx = String(o?.metadata?.paypalTxId || '').trim();
+        if (tx) claimedPaypalTx.add(tx);
+      }
+
+      const order = localOrders.get(sessionId);
+      if (!order) {
+        return res.status(404).json({ error: 'Session PayPal introuvable. Clique sur « Nouvelle note ».' });
+      }
+      const m = order.metadata || {};
+      if (m.type !== 'miaouss_box' || String(order.customer_email || m.accountEmail || '').toLowerCase() !== authEmail) {
+        return res.status(403).json({ error: 'Cette session PayPal appartient à un autre compte.' });
+      }
+
+      // Déjà confirmé par le script Gmail (ou validation admin) → on ouvre immédiatement !
+      let confirmed = order.payment_status === 'paid';
+
+      if (!confirmed && isPayPalApiConfigured()) {
+        const optionalTxId = payerRef && !payerRef.includes('@') ? payerRef.replace(/[^A-Za-z0-9_-]/g, '') : '';
+        const searchRes = await findMatchingPayPalTransaction({
+          note: m.paypalNote,
+          expectedCents: order.amount_total,
+          createdTs: order.created,
+          claimedTxIds: claimedPaypalTx,
+          optionalTxId,
+        });
+        if (searchRes.found && searchRes.transaction) {
+          claimedPaypalTx.add(searchRes.transaction.id);
+          order.payment_status = 'paid';
+          order.metadata = {
+            ...m,
+            payment_status: 'paid',
+            paypalStatus: 'verified',
+            paypalTxId: searchRes.transaction.id,
+            paypalVerifiedAt: new Date().toISOString(),
+          };
+          localOrders.set(sessionId, order);
+          await persistCustomOrderToStripe(order);
+          confirmed = true;
+        }
+      }
+
+      if (!confirmed) {
+        if (notifyManual && order.metadata?.paypalManualNotified !== 'true') {
+          const isEmailRef = payerRef.includes('@');
+          order.payment_status = 'pending_verification';
+          order.metadata = {
+            ...m,
+            payment_status: 'pending_verification',
+            paypalStatus: 'pending_manual_verification',
+            ...(isEmailRef ? { paypalPayerEmail: payerRef.toLowerCase() } : {}),
+            ...(payerRef && !isEmailRef ? { paypalClaimedTxId: payerRef } : {}),
+            paypalManualNotified: 'true',
+            paypalSubmittedAt: new Date().toISOString(),
+          };
+          localOrders.set(sessionId, order);
+          await persistCustomOrderToStripe(order);
+
+          const ownerId = process.env.DISCORD_OWNER_ID;
+          const ping = ownerId ? `<@${ownerId}>` : '@owner';
+          sendOwnerDM(
+            `${ping} ⏳ **VÉRIFICATION PAYPAL BOX — YONIX**\n\n` +
+            `📧 **Client :** ${authEmail}\n` +
+            `🎁 **Box :** ${m.productName || m.boxId}\n` +
+            `💰 **Montant attendu :** ${m.priceRaw}\n` +
+            `🏦 **Compte PayPal :** \`${PAYPAL_EMAIL}\`\n` +
+            `📝 **Note unique :** \`${m.paypalNote}\`\n` +
+            (payerRef ? `👤 **Réf. indiquée :** \`${payerRef}\`\n` : '') +
+            `🔗 **Session :** \`${sessionId}\`\n\n` +
+            `Auto-vérification Gmail en cours (ou valide manuellement dans Admin → Commandes).`
+          ).catch(() => {});
+        }
+        return res.status(200).json({
+          ok: false,
+          pending: true,
+          verified: false,
+          message: `Paiement PayPal (${m.paypalNote}) pas encore détecté. Vérification automatique toutes les 5 s (compte ~1 min après l’envoi).`,
+        });
+      }
+
+      const boxes = await getBoxesCatalog();
+      const box = boxes.find((b) => b.id === m.boxId);
+      if (!box) return res.status(404).json({ error: 'Box introuvable.' });
+
+      const count = [1, 3, 5, 10].includes(Number(m.count)) ? Number(m.count) : 1;
+      const fastSpin = m.fastSpin === '1';
+      try {
+        const result = await executeServerBoxOpen({
+          email: authEmail,
+          box,
+          count,
+          fastSpin,
+          paymentRef: sessionId,
+        });
+        order.metadata = {
+          ...(order.metadata || {}),
+          deliveryStatus: 'delivered',
+          deliveredAt: String(Math.floor(Date.now() / 1000)),
+        };
+        localOrders.set(sessionId, order);
+        await persistCustomOrderToStripe(order);
+        return res.status(200).json({ ...result, verified: true });
+      } catch (err) {
+        return res.status(400).json({ error: err.message });
+      }
+    });
+  }
+
   // ── REAL-MONEY BOX OPENING (NO WALLET CREDITS ALLOWED) ──
   if (action === 'open') {
     const paymentMode = String(body.paymentMode || 'direct_card').trim();
     if (paymentMode === 'wallet' || body.useWallet) {
       return res.status(400).json({
-        error: 'Seul l’argent réel (Carte bancaire ou Stripe) peut être misé. Le solde boutique n’est pas utilisable sur les Miaouss Boxes.',
+        error: 'Seul l’argent réel (Carte bancaire, Stripe ou PayPal) peut être misé. Le solde boutique n’est pas utilisable sur les Miaouss Boxes.',
       });
     }
 

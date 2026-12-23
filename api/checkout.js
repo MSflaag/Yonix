@@ -349,7 +349,7 @@ export default async function handler(req, res) {
       return res.status(400).json({ error: 'Champs de commande manquants.' });
     }
     const ppCents = parsePriceCents(priceRaw);
-    if (!ppCents || ppCents < 50) {
+    if (!ppCents || ppCents < 10) {
       return res.status(400).json({ error: 'Montant invalide.' });
     }
     const rawPromo = String(promoCode || '').trim().toLowerCase();
